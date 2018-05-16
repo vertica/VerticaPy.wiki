@@ -3,7 +3,7 @@
 <br>
 <b>Louis Pasteur</b>
 
-# [[Prerequires]]
+# Prerequires
 
 ## Python Version
 
