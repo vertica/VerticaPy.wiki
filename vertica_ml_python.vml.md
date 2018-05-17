@@ -1,3 +1,35 @@
+- [Functions](#functions)
+  * [accuracy](#accuracy)
+  * [auc](#auc)
+  * [champion_challenger_binomial](#champion_challenger_binomial)
+  * [confusion_matrix](#confusion_matrix)
+  * [drop_model](#drop_model)
+  * [elbow](#elbow)
+  * [error_rate](#error_rate)
+  * [features_importance](#features_importance)
+  * [lift_table](#lift_table)
+  * [load_model](#load_model)
+  * [logloss](#logloss)
+  * [metric_rf_curve_ntree](#metric_rf_curve_ntree)
+  * [metric_rf_curve_depth](#metric_rf_curve_depth)
+  * [mse](#mse)
+  * [reg_metrics](#reg_metrics)
+  * [rsquared](#rsquared)
+  * [roc](#roc)
+  * [summarize_model](#summarize_model)
+  * [tree](#tree)
+- [Machine Learning Models](#machine-learning-models)
+  * [Cross Validation](#cross-validation)
+  * [Kmeans](#kmeans)
+  * [Linear Regression](#linear-regression)
+  * [Logistic Regression](#logistic-regression)
+  * [Naive Bayes](#naive-bayes)
+  * [Random Forest Classifier](#random-forest-classifier)
+  * [Random Forest Regressor](#random-forest-regressor)
+  * [SVM Classifier](#svm-classifier)
+  * [SVM Regressor](#svm-regressor)
+<br>
+<br>
 VML (Vertica Machine Learning) is a package containing a set of functions for Machine Learning. Each Machine Learning algorithm is an object easy to explore. The user can see the performance of each algorithm. He will be able to see which algorithm is the best for the case and he will have all he needs to try to build a better one. He can also add the prediction to the RVD in order to use all the RVD methods.
 
 ## Functions
@@ -838,16 +870,16 @@ Tree Depth: 3
 Tree Breadth: 3
 --------------------------------------------------------------------------------
 +
-??? (title=Mr)
-?   ??? 0 (probability=0.869301)
-??? (title!=Mr)
-    ??? (title=Mrs)
-    ?   ??? 1 (probability=0.825)
-    ??? (title!=Mrs)
-        ??? (pclass<2.0625)
-        ?   ??? 1 (probability=0.852941)
-        ??? (pclass>=2.0625)
-            ??? 0 (probability=0.630952)
+|-- (title=Mr)
+|   --- 0 (probability=0.869301)
+|-- (title!=Mr)
+    |-- (title=Mrs)
+    |   --- 1 (probability=0.825)
+    |-- (title!=Mrs)
+        |-- (pclass<2.0625)
+        |   --- 1 (probability=0.852941)
+        |-- (pclass>=2.0625)
+            --- 0 (probability=0.630952)
 Tree0
 NodeID      Node Depth    isLeaf    isSplitCategorical    split on   \\
 1                    0         0                     1       title   \\
@@ -881,7 +913,7 @@ NodeID      probability
 
 Each machine learning model is represented by an object. This object has many methods and can sometimes call one of the ML functions described before. If it is the case, please refer directly to the function to know the parameters significations.
 
-### Cross Validation (cross_validate)
+### Cross Validation
 
 #### initialization
 
@@ -976,7 +1008,7 @@ A list of two objects named column_matrix containing the roc information (the in
 		Attribute name.
 </ul>
 
-### Kmeans (kmeans)
+### Kmeans
 
 #### initialization
 
@@ -1081,7 +1113,7 @@ kmeans.within_cluster_SS()
 # Returns the kmeans within cluster SS
 ```
 
-### Linear Regression (linear_reg)
+### Linear Regression
 
 #### initialization
 
@@ -1196,7 +1228,7 @@ linear_reg.rsquared()
 # Returns the model rsquared.
 ```
 
-### Logistic Regression (logistic_reg)
+### Logistic Regression
 
 #### initialization
 
@@ -1333,7 +1365,7 @@ logistic_reg.roc(num_bins=100, color=["dodgerblue","#444444"], show=True)
 # Draw model roc.
 ```
 
-### Naive Bayes (naive_bayes)
+### Naive Bayes
 
 #### initialization
 
@@ -1435,7 +1467,7 @@ naive_bayes.roc(num_bins=100, color=["dodgerblue","#444444"], show=True, input_c
 # Draw the model roc.
 ```
 
-### Random Forest Classifier (rf_classifier)
+### Random Forest Classifier
 
 #### initialization
 
@@ -1558,7 +1590,7 @@ rf_classifier.tree(n=0)
 # Print the Tree with the corresponding ID.
 ```
 
-### Random Forest Regressor (rf_regressor)
+### Random Forest Regressor
 
 #### initialization
 
@@ -1663,7 +1695,7 @@ rf_regressor.tree(n=0)
 # Print the Tree with the corresponding ID.
 ```
 
-### SVM Classifier (svm_classifier)
+### SVM Classifier
 
 #### initialization
 
@@ -1780,7 +1812,7 @@ svm_classifier.roc(color=["dodgerblue","#444444"], show=True)
 # Draw model roc.
 ```
 
-### SVM Regressor (svm_regressor)
+### SVM Regressor
 
 #### initialization
 
