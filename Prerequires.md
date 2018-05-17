@@ -1,10 +1,10 @@
 ## Python Version
 
-<b>vertica-ml-python</b> works with Python2 and Python3 and it will try to be adapted for both if it is possible.
+<b>Vertica-ML-Python</b> works with Python2 and Python3 and it will try to be adapted for both if it is possible.
 
 ## Standard Libraries
 
-<b>vertica-ml-python</b> library is only using the standard <b>Python</b> libraries such as <b>pyodbc</b>, <b>matplotlib</b>, <b>time</b>, <b>shutil</b> (only for Python3) and <b>numpy</b>. If one is missing, you can use the following command in your terminal to install it:
+<b>Vertica-ML-Python</b> library is only using the standard <b>Python</b> libraries such as <b>pyodbc</b>, <b>matplotlib</b>, <b>time</b>, <b>shutil</b> (only for Python3) and <b>numpy</b>. If one is missing, you can use the following command in your terminal to install it:
 ``` 
 root@ubuntu:~$ pip install pyodbc
 ```
@@ -12,8 +12,8 @@ Other libraries can be used as <b>anytree</b> for tree visualization or <b>sqlpa
 
 ## Installation
 
-<b>vertica-ml-python</b> doesn't really need installation. <br>
-To import easily the <b>vertica-ml-python</b> library from anywhere in your computer just copy paste the ENTIRE <b>vertica_ml_python</b> folder in the <b>site-package</b> folder of the Python framework. In the MAC environment, you can find it in: <br> <b>/Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages</b> <br>
+<b>Vertica-ML-Python</b> doesn't really need installation. <br>
+To import easily the <b>Vertica-ML-Python</b> library from anywhere in your computer just copy paste the ENTIRE <b>vertica_ml_python</b> folder in the <b>site-package</b> folder of the Python framework. In the MAC environment, you can find it in: <br> <b>/Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages</b> <br>
 
 Another way is to call the library from where it is located. <br>
 
@@ -33,13 +33,13 @@ This step is useless if <b>pyodbc</b> is already installed and you have a DSN in
 
 ### ODBC
 
-To connect to the database, the user can use an ODBC connection to the <b>Vertica</b> database. <b>pyodbc</b> provides a cursor that will point to the database. It will be used by the <b>vertica-ml-python</b> to create all its objects.
+To connect to the database, the user can use an ODBC connection to the <b>Vertica</b> database. <b>pyodbc</b> provides a cursor that will point to the database. It will be used by the <b>Vertica-ML-Python</b> to create all its objects.
 ```
 import pyodbc
 
 # Connection using all the DSN information
 driver="/Library/Vertica/ODBC/lib/libverticaodbc.dylib"
-server="10.211.55.14"
+server="xx.xxx.xx.xx"
 database="testdb"
 port="5433"
 uid="dbadmin"
@@ -55,7 +55,7 @@ cur=pyodbc.connect(dsn).cursor()
 
 ### JDBC
 
-The user can also use a JDBC connection to the <b>Vertica</b> database. For example, <b>jaydebeapi</b> provides the cursor used by <b>vertica-ml-python</b>.
+The user can also use a JDBC connection to the <b>Vertica</b> database. For example, <b>jaydebeapi</b> provides the cursor used by <b>Vertica-ML-Python</b>.
 ```
 import jaydebeapi
 
