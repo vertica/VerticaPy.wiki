@@ -11,7 +11,7 @@ All the results of this section are obtained using a single node machine (to hav
 
 Vertica-ML-Python has no limitation as it uses Vertica to compute all the aggregation it needs. If we want to increase the speed, we can increase the number of nodes or their memory.
 
-### pandas+scikit
+### pandas
 
 pandas has real limitation. It loads data in memory and we can not increase it indefinitely.
 
@@ -21,7 +21,7 @@ pandas has real limitation. It loads data in memory and we can not increase it i
 
 If the data is inside a Vertica database, no operation is needed. In the other case, we need to transfer the data to Vertica. It is highly recommended to already have the data inside Vertica even if the time to create the table is still largely lower than the time to create the pandas.Dataframe.
 
-### pandas+scikit
+### pandas
 
 The data must be loaded in memory. It can take a lot of time depending on where the data is. To give a first idea, you can see the following result.
 
@@ -70,7 +70,7 @@ print(sys.getsizeof(expedia_rvd))
 56
 ```
 
-### pandas+scikit
+### pandas
 
 The size of a pandas.Dataframe can become really big.
 ```
@@ -153,7 +153,7 @@ print(time.time()-start_time)
 0.3278229236602783
 ```
 
-### pandas+scikit
+### pandas
 
 And now for pandas.
 
