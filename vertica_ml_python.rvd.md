@@ -1,8 +1,125 @@
+- [Warning](#warning)
+- [Resilient Vertica Dataset](#resilient-vertica-dataset)
+  * [RVD initialization](#rvd-initialization)
+  * [RVD attributes](#rvd-attributes)
+  * [RVD methods](#rvd-methods)
+    + [add_feature](#add_feature)
+    + [bar](#bar)
+    + [corr](#corr)
+    + [corr_log](#corr_log)
+    + [count](#count)
+    + [current_table](#current_table)
+    + [describe](#describe)
+    + [drop_columns](#drop_columns)
+    + [dsn_restart](#dsn_restart)
+    + [dtypes](#dtypes)
+    + [filter](#filter)
+    + [fully_stacked_bar](#fully_stacked_bar)
+    + [group_by](#group_by)
+    + [head](#head)
+    + [help](#help)
+    + [hexbin](#hexbin)
+    + [hist](#hist)
+    + [history](#history)
+    + [missing](#missing)
+    + [multiple_hist](#multiple_hist)
+    + [normalize](#normalize)
+    + [pivot_table](#pivot_table)
+    + [save](#save)
+    + [scatter](#scatter)
+    + [scatter_matrix](#scatter_matrix)
+    + [select](#select)
+    + [set_colors](#set_colors)
+    + [set_cursor](#set_cursor)
+    + [set_dsn](#set_dsn)
+    + [set_figure_size](#set_figure_size)
+    + [set_legend_loc](#set_legend_loc)
+    + [set_limit](#set_limit)
+    + [set_offset](#set_offset)
+    + [sql_on_off](#sql_on_off)
+    + [stacked_bar](#stacked_bar)
+    + [stacked_hist](#stacked_hist)
+    + [time_on_off](#time_on_off)
+    + [train_test_split](#train_test_split)
+    + [undo_all_filters](#undo_all_filters)
+    + [undo_filter](#undo_filter)
+    + [version](#version)
+- [Resilient Vertica Column](#resilient-vertica-column)
+  * [RVC attributes](#rvc-attributes)
+  * [RVC methods](#rvc-methods)
+    + [abs](#abs)
+    + [acos](#acos)
+    + [add](#add)
+    + [asin](#asin)
+    + [atan](#atan)
+    + [bar](#bar)
+    + [boxplot](#boxplot)
+    + [cardinality](#cardinality)
+    + [category](#category)
+    + [convert_to_num](#convert_to_num)
+    + [count](#count)
+    + [cos](#cos)
+    + [cosh](#cosh)
+    + [cot](#cot)
+    + [date_part](#date_part)
+    + [decode](#decode)
+    + [degrees](#degrees)
+    + [density](#density)
+    + [describe](#describe)
+    + [distinct](#distinct)
+    + [div](#div)
+    + [donut](#donut)
+    + [drop_column](#drop_column)
+    + [dropna](#dropna)
+    + [dtype](#dtype)
+    + [duplicate](#duplicate)
+    + [enum](#enum)
+    + [exp](#exp)
+    + [fillna](#fillna)
+    + [final_transformation](#final_transformation)
+    + [floor](#floor)
+    + [head](#head)
+    + [hist](#hist)
+    + [label_encode](#label_encode)
+    + [log](#log)
+    + [max](#max)
+    + [mean](#mean)
+    + [mean_encode](#mean_encode)
+    + [median](#median)
+    + [min](#min)
+    + [mod](#mod)
+    + [mult](#mult)
+    + [normalize](#normalize)
+    + [one_hot_encoder](#one_hot_encoder)
+    + [outliers](#outliers)
+    + [percentile_cont](#percentile_cont)
+    + [pie](#pie)
+    + [pow](#pow)
+    + [radians](#radians)
+    + [regexp_substr](#regexp_substr)
+    + [rename](#rename)
+    + [round](#round)
+    + [sign](#sign)
+    + [sin](#sin)
+    + [sinh](#sinh)
+    + [sqrt](#sqrt)
+    + [std](#std)
+    + [sub](#sub)
+    + [tan](#tan)
+    + [tanh](#tanh)
+    + [undo_impute](#undo_impute)
+    + [value_counts](#value_counts)
+- [Functions](#functions)
+  * [drop_table](#drop_table)
+  * [drop_view](#drop_view)
+  * [read_csv](#read_csv)
+  * [run_query](#run_query)
+
 ## Warning
 
 &#9888; <b>Before creating a RVD be sure that the names of your table/view columns do not contain illegal characters such as space ' ', dot '.', comma ','... Be sure to have the required libraries installed and check your Vertica version. You can have information about what you can do using the <i>RVD.version()</i> method.</b>
 
-## Resilient Vertica Dataset (RVD)
+## Resilient Vertica Dataset
 
 The RVD is a <b>Python</b> object which will keep in mind all the user modifications in order to use an optimized SQL query. It will send the query to the database which will use its aggregations to compute fast results. It is created using a view or a table stored in the user database and a database cursor. It will create for each column of the table a RVC (Resilient Vertica Column) which will store for each column its name, its imputations and allows to do easy modifications and explorations. 
 
@@ -113,7 +230,7 @@ It is normal to ask the question. When we look at the definition of resilience, 
 
 As all the data are inside Vertica, we can call it Vertica Dataset. We can even call the object RVVD (Resilient Virtual Vertica Dataset) as none of the modifications are made in the table. The RVD will just send SQL queries to get the information it needs.
 
-### initialization
+### RVD initialization
 
 To instantiate a new RVD, the user can use a database cursor and the name of a relation (table or view).
 ```
@@ -178,7 +295,7 @@ iris=RVD("iris",cursor)
 expedia=RVD("expedia",cursor)
 ```
 
-### attributes
+### RVD attributes
 
 When the RVD is created, it will creates as many RVC as there are columns in the input relation (<b>columns</b> attribute). It will keep in minds the cursor, the input relation and the dsn if this connection method is used. It will also create 8 other attributes in order to keep in mind the user modifications. 
 <ul>
@@ -194,7 +311,7 @@ When the RVD is created, it will creates as many RVC as there are columns in the
 
 For example, when the user wants to create a new column in the RVD. The RVD will create a new RVC and will add it in the list of RVC (<b>columns</b> attribute). If it wants to delete a column, the RVD will simply delete it from the list of RVC. The table initial is then never changed !
 
-### methods
+### RVD methods
 
 #### add_feature
 
@@ -1575,7 +1692,7 @@ titanic.version()
 
 ## Resilient Vertica Column (RVC)
 
-### attributes
+### RVC attributes
 
 When the RVD is created, it will creates as many RVC as there are columns in the input relation. The RVC has only 3 attributes.
 <ul>
@@ -1584,7 +1701,7 @@ When the RVD is created, it will creates as many RVC as there are columns in the
 	<li> <b>transformations</b>: list of all the transformations since the beginning with their types and categories.
 </ul>
 
-### methods
+### RVC methods
 
 #### abs
 
