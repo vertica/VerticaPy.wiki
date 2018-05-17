@@ -1,5 +1,3 @@
-# Prerequires
-
 ## Python Version
 
 <b>vertica-ml-python</b> works with Python2 and Python3 and it will try to be adapted for both if it is possible.
