@@ -29,7 +29,6 @@
   * [SVM Classifier](#svm-classifier)
   * [SVM Regressor](#svm-regressor)
 <br>
-<br>
 VML (Vertica Machine Learning) is a package containing a set of functions for Machine Learning. Each Machine Learning algorithm is an object easy to explore. The user can see the performance of each algorithm. He will be able to see which algorithm is the best for the case and he will have all he needs to try to build a better one. He can also add the prediction to the RVD in order to use all the RVD methods.
 
 ## Functions
