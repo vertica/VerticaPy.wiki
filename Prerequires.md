@@ -1,3 +1,10 @@
+- [Python Version](#python-version)
+- [Standard Libraries](#standard-libraries)
+- [Installation](#installation)
+- [Connection to the Database](#connection-to-the-database)
+  * [ODBC](#odbc)
+  * [JDBC](#jdbc)
+
 ## Python Version
 
 <b>Vertica-ML-Python</b> works with Python2 and Python3 and it will try to be adapted for both if it is possible.
