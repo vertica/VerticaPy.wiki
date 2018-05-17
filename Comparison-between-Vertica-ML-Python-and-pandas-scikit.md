@@ -1,3 +1,8 @@
+- [Limitations](#limitations)
+- [Time to load the data](#time-to-load-the-data)
+- [Object Size](#object-size)
+- [Time to execute some queries](#time-to-execute-some-queries)
+
 All the results of this section are obtained using a single node machine (to have a real comparison) with 128Gb of memory. As pandas is highly distributed, the comparison using this machine is really fare and significant.
 
 ## Limitations
