@@ -427,7 +427,7 @@ lift_table(logit)
 ```
 load_model(model_name, cursor, input_relation=None)
 ```
-Load the ML model. <br>
+Load the ML model with the model name present in Vertica database. This function allows us to load a same model in Vertica with different tables resulting in two different python model objects  <br>
 
 <b>Parameters</b> 
 

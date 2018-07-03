@@ -73,3 +73,26 @@ url='jdbc:vertica://10.211.55.14:5433/'
 name='com.vertica.jdbc.Driver'
 cur=jaydebeapi.connect(name,[url,uid,pwd],driver).cursor()
 ```
+
+<b> Sample Code for Windows </b>
+
+```
+import jaydebeapi
+connection = jaydebeapi.connect('com.vertica.jdbc.Driver', 'jdbc:vertica://<server_address>:<server_port>/<database_name>',['dbadmin','xxxxxxx'], 'C:/Users/Downloads/vertica-jdbc-9.1.0-0.jar') #Path to JDBC Driver
+cur = connection.cursor()
+cur.execute("select * from tables;")
+result = cur.fetchall()
+print(result)
+connection.close()
+
+```
+
+## Connection parameters to be set
+
+Two important parameters to set in creation connection is '''ConnectionLoadBalance''' and '''BackupServerNode'''.
+
+Details about these parameters can be found in the below link 
+
+[JDBC Connection Properties](https://my.vertica.com/docs/9.1.x/HTML/index.htm#Authoring/ConnectingToVertica/ClientJDBC/JDBCConnectionProperties.htm)
+
+[ODBC Connection Properties](https://my.vertica.com/docs/9.1.x/HTML/index.htm#Authoring/ConnectingToVertica/ClientODBC/DSNParameters.htm)

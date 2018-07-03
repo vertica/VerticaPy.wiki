@@ -3046,8 +3046,12 @@ The table titanic has been successfully created.
 
 ### run_query
 
+This function can return the output of select statement in 3 ways
+
+
+
 ```
-run_query(query, cursor, limit=1000)
+run_query(query, cursor, limit=1000,pandas_rtn=False,table_name=None)
 ```
 Return a query result (only for a select statement). <br>
 
@@ -3060,11 +3064,17 @@ Return a query result (only for a select statement). <br>
 		The database cursor.
 	<li> <b>limit: </b> &#60;positive int&#62;, <i>optional</i> <br>
 		The maximum number of element to return.
+	<li> <b>pandas_rtn: </b> &#60;boolean&#62; <br>
+		Set this parameter true to return a pandas dataframe
+	<li> <b>table_name: </b> &#60;str&#62; <br>
+		This option returns a RVD if the table_name parameter value is set 
 </ul>
 
 <b>Returns</b> 
 
-An object named column_matrix containing the query result (the information will be stored in the data_columns attribute).  <br>
+1. An object named column_matrix containing the query result (the information will be stored in the data_columns attribute).
+2. Convert the select query output to pandas and return a pandas dataframe object if pandas_rtn parameter is set true
+3. Convert the select query output to RVD if the table_name parameter is passed.  <br>
 
 <b>Example</b> <br>
 
@@ -3089,4 +3099,10 @@ run_query("select survived, pclass, sex, count(*) from titanic group by sex, pcl
 10           1         1    female      139  
 11           0         1    female        5 
 count=12 rows, elapsed_time=0.0224916934967041
+
+pd_dataframe=run_query("select survived, pclass, sex, count(*) from titanic group by sex, pclass, survived;", cur,1000,True)
+
+survived_rvd=run_query("select survived, pclass, sex, count(*) from titanic group by sex, pclass, survived;", cur,1000,False,"Survived_List")
+
+
 ```
