@@ -4691,12 +4691,11 @@ Name: sex, Number of rows: 1234, dtype: int
 #### density
 
 ```
-vColumn.density(
-				self,
-				a = None,
-				kernel: str = "gaussian",
-				smooth: int = 200,
-				color: str = 'dodgerblue')
+vColumn.density(self,
+		a = None,
+	        kernel: str = "gaussian",
+		smooth: int = 200,
+		color: str = 'dodgerblue')
 ```
 Draw the column density plot. <br>
 
@@ -4855,12 +4854,11 @@ Name: x, Number of rows: 4, dtype: numeric(36,18)
 #### donut
 
 ```
-vColumn.donut(
-			  self,
-			  method: str = "density",
-			  of: str = "",
-			  max_cardinality: int = 6,
-			  h: float = 0)
+vColumn.donut(self,
+	      method: str = "density",
+	      of: str = "",
+	      max_cardinality: int = 6,
+	      h: float = 0)
 ```
 Draw the column donut chart. <br>
 
@@ -5115,12 +5113,11 @@ Name: x, Number of rows: 4, dtype: boolean
 #### fillna
 
 ```
-vDataframe.fillna(
-						self, 
-						val = None, 
-						method: str = "auto", 
-						by: list = [], 
-						order_by: list = [])
+vDataframe.fillna(self, 
+		  val = None, 
+		  method: str = "auto", 
+		  by: list = [], 
+		  order_by: list = [])
 ```
 Fill the missing values using the input method. If the parameters val and method are empty, all the missing values will be filled automatically (using the average of the column for the numerical columns and the mode for the categorical ones) <br>
 
@@ -5280,12 +5277,11 @@ Name: x, Number of rows: 4, dtype: boolean
 #### get_dummies
 
 ```
-vColumn.get_dummies(
-					self, 
-					prefix: str = "", 
-					prefix_sep: str = "_", 
-					drop_first: bool = False, 
-					use_numbers_as_suffix: bool = False)
+vColumn.get_dummies(self, 
+		    prefix: str = "", 
+		    prefix_sep: str = "_", 
+		    drop_first: bool = False, 
+		    use_numbers_as_suffix: bool = False)
 ```
 Compute the different columns dummies and add them to the vDataframe. <br>
 
@@ -6123,12 +6119,11 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 3
 #### pie
 
 ```
-vColumn.donut(
-			  self,
-			  method: str = "density",
-			  of: str = "",
-			  max_cardinality: int = 6,
-			  h: float = 0)
+vColumn.donut(self,
+	      method: str = "density",
+	      of: str = "",
+	      max_cardinality: int = 6,
+	      h: float = 0)
 ```
 Draw the column pie chart. <br>
 
