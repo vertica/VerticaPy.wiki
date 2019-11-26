@@ -1022,21 +1022,13 @@ titanic = load_titanic(cur)
 titanic.bar(columns = ["age", "pclass"], method = "avg", of = "survived")
 ```
 
-<p align="center">
-
-	
-	<img src="images/bar2D.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/bar2D.png" width="400" /></p>
 
 ```
 titanic.bar(columns = ["age", "pclass"], method = "density", hist_type = "fully_stacked")
 ```
 
-<p align="center">
-
-	
-	<img src="images/fully_stacked_bar.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/fully_stacked_bar.png" width="400"/></p>
 
 #### beta
 
@@ -1147,11 +1139,7 @@ iris = load_iris(cur)
 iris.boxplot(columns = ["PetalLengthCm", "PetalWidthCm", "SepalLengthCm"])
 ```
 
-<p align="center">
-
-	
-	<img src="images/boxplot.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/boxplot.png" width="400" /></p>
 
 #### catcol
 
@@ -1241,11 +1229,7 @@ titanic = load_titanic(cur)
 titanic.corr()
 ```
 
-<p align="center">
-
-	
-	<img src="images/corr.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/corr.png" width="400" /></p>
 
 #### cov
 
@@ -2277,11 +2261,7 @@ titanic = load_titanic(cur)
 titanic.hexbin(columns = ["age", "parch"], method = "avg", of = "survived")
 ```
 
-<p align="center">
-
-	
-	<img src="images/hexbin.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/hexbin.png" width="400" /></p>
 
 #### hist
 
@@ -2332,21 +2312,13 @@ titanic = load_titanic(cur)
 titanic.hist(columns = ["age", "pclass"], method = "avg", of = "survived")
 ```
 
-<p align="center">
-
-	
-	<img src="images/hist2D.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/hist2D.png" width="400" /></p>
 
 ```
 titanic.hist(columns = ["age", "fare"], hist_type = "multi")
 ```
 
-<p align="center">
-
-	
-	<img src="images/multiple_hist.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/multiple_hist.png" width="400" /></p>
 
 #### info
 
@@ -2752,6 +2724,41 @@ object             687
 "sibsp"            184  
 total             3267                   
 ```
+#### min
+
+```
+vDataframe.min(self, columns: list = [])
+```
+Aggregate the different columns by computing the min of each one. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>columns: </b> &#60;list&#62;, optional <br>
+		List of the vDataframe columns. If this parameter is empty, the method will consider all the numerical columns.
+</ul>
+
+<b>Returns</b> 
+
+The <b>tablesample</b> type containing the min (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method.  <br>
+
+<b>Example</b> <br>
+
+```
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic.min()
+
+#Output
+                 min  
+"age"           0.33  
+"body"           1.0  
+"survived"       0.0  
+"pclass"         1.0  
+"parch"          0.0  
+"fare"           0.0  
+"sibsp"          0.0
+```
 
 #### nlargest
 
@@ -2957,11 +2964,7 @@ titanic.pivot_table(columns = ["fare", "survived"])
 6            [470;517]             4  
 ```
 
-<p align="center">
-
-	
-	<img src="images/pivot_table.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/pivot_table.png" width="400" /></p>
 
 #### plot
 
@@ -3007,11 +3010,7 @@ sm.eval("id2", "DECODE(id, 2, val, NULL)")
 sm.plot(ts = "time", columns = ["id0", "id1", "id2"], start_date = "2014-02-01 00:00:00", end_date = "2014-03-01 00:00:00")
 ```
 
-<p align="center">
-
-	
-	<img src="images/plot.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/plot.png" width="400" /></p>
 
 #### product / prod
 
@@ -3340,21 +3339,13 @@ iris = load_iris(cur)
 iris.scatter(columns = ["PetalLengthCm", "SepalLengthCm"], catcol = "Species")
 ```
 
-<p align="center">
-
-	
-	<img src="images/scatter1.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/scatter1.png" width="400" /></p>
 
 ```
 iris.scatter(columns = ["PetalLengthCm", "SepalLengthCm", "PetalWidthCm"], catcol = "Species")
 ```
 
-<p align="center">
-
-	
-	<img src="images/scatter2.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/scatter2.png" width="400" /></p>
 
 #### scatter_matrix
 
@@ -3378,11 +3369,7 @@ iris = load_iris(cur)
 iris.scatter_matrix(columns = ["PetalLengthCm", "SepalLengthCm", "PetalWidthCm"])
 ```
 
-<p align="center">
-
-	
-	<img src="images/scatter_matrix.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/scatter_matrix.png" width="400" /></p>
 
 #### select
 
@@ -4475,11 +4462,7 @@ titanic = load_titanic(cur)
 titanic["fare"].bar()
 ```
 
-<p align="center">
-
-	
-	<img src="images/bar.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/bar.png" width="400" /></p>
 
 #### boxplot
 
@@ -4518,21 +4501,13 @@ titanic = load_titanic(cur)
 titanic["age"].boxplot()
 ```
 
-<p align="center">
-
-	
-	<img src="images/boxplot1.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/boxplot1.png" width="400" /></p>
 
 ```
 titanic["age"].boxplot(by = "pclass")
 ```
 
-<p align="center">
-
-	
-	<img src="images/boxplot2.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/boxplot2.png" width="400" /></p>
 
 #### category
 
@@ -4751,11 +4726,7 @@ titanic = load_titanic(cur)
 titanic["age"].density()
 ```
 
-<p align="center">
-
-	
-	<img src="images/density.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/density.png" width="400" /></p>
 
 #### describe
 
@@ -4921,11 +4892,7 @@ titanic = load_titanic(cur)
 titanic["age"].donut()
 ```
 
-<p align="center">
-
-	
-	<img src="images/donut.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/donut.png" width="400" /></p>
 
 #### drop
 
@@ -5098,11 +5065,7 @@ sm["id0"].ema(ts = "time", by = ["id"])
 sm["id0"].plot(ts = "time")
 ```
 
-<p align="center">
-
-	
-	<img src="images/plot3.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/plot3.png" width="400" /></p>
 
 #### equals / eq
 
@@ -5492,11 +5455,7 @@ titanic = load_titanic(cur)
 titanic["age"].hist()
 ```
 
-<p align="center">
-
-	
-	<img src="images/hist.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/hist.png" width="400" /></p>
 
 #### isdate
 
@@ -6197,11 +6156,7 @@ titanic = load_titanic(cur)
 titanic["pclass"].pie()
 ```
 
-<p align="center">
-
-	
-	<img src="images/pie.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/pie.png" width="400" /></p>
 
 #### plot
 
@@ -6251,21 +6206,13 @@ sm.eval("id0", "DECODE(id, 0, val_cumsum, NULL)")
 sm["id0"].plot(ts = "time")
 ```
 
-<p align="center">
-
-	
-	<img src="images/plot2.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/plot2.png" width="400" /></p>
 
 ```
 sm["id0"].plot(ts = "time", area = True)
 ```
 
-<p align="center">
-
-	
-	<img src="images/plot4.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/plot4.png" width="400" /></p>
 
 ```
 # Plot by grouping by id
@@ -6273,11 +6220,7 @@ sm.cumsum(name = "val_cumsum", column = "val", by = ["id"], order_by = ["time"])
 sm["val_cumsum"].plot(ts = "time", by = "id")
 ```
 
-<p align="center">
-
-	
-	<img src="images/plot5.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/plot5.png" width="400" /></p>
 
 #### pow
 
