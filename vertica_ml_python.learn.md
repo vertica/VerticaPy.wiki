@@ -19,7 +19,7 @@
   * [LogisticRegression](#LogisticRegression)
   * [Ridge](#Ridge)
 - [vertica_ml_python.learn.metrics](#vertica_ml_python.learn.metrics)
-Regression:
+  * Regression:
   * [explained_variance](#explained_variance)
   * [max_error](#max_error)
   * [median_absolute_error](#median_absolute_error)
@@ -28,7 +28,7 @@ Regression:
   * [mean_squared_log_error](#mean_squared_log_error)
   * [regression_report](#regression_report)
   * [r2_score](#r2_score)
-Classification:
+  * Classification:
   * [accuracy_score](#accuracy_score)
   * [auc](#auc)
   * [classification_report](#classification_report)
@@ -101,12 +101,11 @@ Create a DBSCAN object by using the DBSCAN algorithm as defined by Martin Ester,
 <b>initialization</b> 
 
 ```
-class DBSCAN(
-	name: str, 
-	cursor, 
-	eps: float = 0.5,
-	min_samples: int = 5,
-	p: int = 2)
+class DBSCAN(name: str, 
+	     cursor, 
+	     eps: float = 0.5,
+	     min_samples: int = 5,
+	     p: int = 2)
 ```
 
 <b>Parameters</b> 
@@ -182,11 +181,7 @@ If you are not happy with the result, do not forget to normalize the data before
 model.plot()
 ```
 
-<p align="center">
-
-	
-	<img src="images/DBSCAN.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/DBSCAN.png" width="400" /></p>
 
 ### KMeans
 
@@ -195,13 +190,12 @@ Create a KMEANS object by using the Vertica Highly Distributed and Scalable KMEA
 <b>initialization</b>
 
 ```
-class KMEANS(
-	name: str,
-	cursor,
-	n_cluster: int = 8,
-	init = "kmeanspp",
-	max_iter: int = 300,
-	tol: float = 1e-4)
+class KMEANS(name: str,
+	     cursor,
+	     n_cluster: int = 8,
+	     init = "kmeanspp",
+	     max_iter: int = 300,
+	     tol: float = 1e-4)
 ```
 
 <b>Parameters</b> 
@@ -273,11 +267,7 @@ converged                                              True
 model.plot()
 ```
 
-<p align="center">
-
-	
-	<img src="images/KMEANS.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/KMEANS.png" width="400" /></p>
 
 ## vertica_ml_python.learn.datasets
 
@@ -322,12 +312,11 @@ Create a PCA object by using the Vertica Highly Distributed and Scalable PCA on 
 <b>initialization</b>
 
 ```
-class PCA(
-		name: str,
-		cursor,
-		n_components: int = 0,
-		scale: bool = False, 
-		method: str = "Lapack")
+class PCA(name: str,
+	  cursor,
+	  n_components: int = 0,
+          scale: bool = False, 
+	  method: str = "Lapack")
 ```
 
 <b>Parameters</b> 
@@ -414,11 +403,10 @@ Create a SVD object by using the Vertica Highly Distributed and Scalable SVD on 
 <b>initialization</b>
 
 ```
-class SVD(
-		name: str,
-		cursor,
-		n_components: int = 0,
-		method: str = "Lapack")
+class SVD(name: str,
+	  cursor,
+          n_components: int = 0,
+	  method: str = "Lapack")
 ```
 
 <b>Parameters</b> 
@@ -505,17 +493,16 @@ Create a RandomForestClassifier object by using the Vertica Highly Distributed a
 <b>initialization</b>
 
 ```
-class RandomForestClassifier(
-		name: str,
-		cursor,
-		n_estimators: int = 10,
-		max_features = "auto",
-		max_leaf_nodes: int = 1e9, 
-		sample: float = 0.632, 
-		max_depth: int = 5,
-		min_samples_leaf: int = 1,
-		min_info_gain: float = 0.0,
-		nbins: int = 32)
+class RandomForestClassifier(name: str,
+		             cursor,
+		             n_estimators: int = 10,
+		             max_features = "auto",
+		             max_leaf_nodes: int = 1e9, 
+		             sample: float = 0.632, 
+		             max_depth: int = 5,
+		             min_samples_leaf: int = 1,
+		             min_info_gain: float = 0.0,
+		             nbins: int = 32)
 ```
 
 <b>Parameters</b> 
@@ -632,22 +619,14 @@ model.plot_tree(pic_path = "tree0.png")
         |-- [15] => Iris-virginica (probability = 1.0)
 ```
 
-<p align="center">
-
-	
-	<img src="images/tree0.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/tree0.png" width="400" /></p>
 
 ```
 # We can also look at the Iris-virginica ROC curve
 model.roc_curve(pos_label = 'Iris-virginica')
 ```
 
-<p align="center">
-
-	
-	<img src="images/ROC.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/ROC.png" width="400" /></p>
 
 ### RandomForestRegressor
 
@@ -656,17 +635,16 @@ Create a RandomForestRegressor object by using the Vertica Highly Distributed an
 <b>initialization</b>
 
 ```
-class RandomForestRegressor(
-		name: str,
-		cursor,
-		n_estimators: int = 10,
-		max_features = "auto",
-		max_leaf_nodes: int = 1e9, 
-		sample: float = 0.632, 
-		max_depth: int = 5,
-		min_samples_leaf: int = 1,
-		min_info_gain: float = 0.0,
-		nbins: int = 32)
+class RandomForestRegressor(name: str,
+		            cursor,
+		            n_estimators: int = 10,
+		            max_features = "auto",
+		            max_leaf_nodes: int = 1e9, 
+		            sample: float = 0.632, 
+		            max_depth: int = 5,
+		            min_samples_leaf: int = 1,
+		            min_info_gain: float = 0.0,
+		            nbins: int = 32)
 ```
 
 <b>Parameters</b> 
@@ -796,13 +774,12 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 <b>initialization</b>
 
 ```
-def LinearRegression(
-			name: str,
-		  	cursor,
-		  	tol: float = 1e-4, 
-		  	C: float = 1.0, 
-		  	max_iter: int = 100, 
-		  	solver: str = 'Newton')
+def LinearRegression(name: str,
+		     cursor,
+		     tol: float = 1e-4, 
+		     C: float = 1.0, 
+		     max_iter: int = 100, 
+		     solver: str = 'Newton')
 ```
 
 ### ElasticNet
@@ -812,15 +789,14 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 <b>initialization</b>
 
 ```
-class ElasticNet(
-		name: str,
-		cursor,
-		penalty: str = 'ENet', 
-		tol: float = 1e-4, 
-		C: float = 1.0, 
-		max_iter: int = 100, 
-		solver: str = 'CGD', 
-		l1_ratio: float = 0.5)
+class ElasticNet(name: str,
+		 cursor,
+		 penalty: str = 'ENet', 
+		 tol: float = 1e-4, 
+		 C: float = 1.0, 
+		 max_iter: int = 100, 
+		 solver: str = 'CGD', 
+		 l1_ratio: float = 0.5)
 ```
 
 <b>Parameters</b> 
@@ -907,11 +883,7 @@ r2                         0.452452439026074
 model.plot()
 ```
 
-<p align="center">
-
-	
-	<img src="images/ENET.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/ENET.png" width="400" /></p>
 
 ### Lasso
 
@@ -920,12 +892,11 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 <b>initialization</b>
 
 ```
-def Lasso(
-		  name: str,
-		  cursor,
-		  tol: float = 1e-4, 
-		  max_iter: int = 100, 
-		  solver: str = 'CGD')
+def Lasso(name: str,
+	  cursor,
+	  tol: float = 1e-4, 
+	  max_iter: int = 100, 
+	  solver: str = 'CGD')
 ```
 
 ### LogisticRegression
@@ -935,15 +906,14 @@ Create a LogisticRegression object by using the Vertica Highly Distributed and S
 <b>initialization</b>
 
 ```
-class LogisticRegression(self,
-		name: str,
-		cursor,
-		penalty: str = 'L2', 
-		tol: float = 1e-4, 
-		C: int = 1, 
-		max_iter: int = 100, 
-		solver: str = 'CGD', 
-		l1_ratio: float = 0.5)
+class LogisticRegression(name: str,
+		         cursor,
+		         penalty: str = 'L2', 
+		         tol: float = 1e-4, 
+		         C: int = 1, 
+		         max_iter: int = 100, 
+		         solver: str = 'CGD', 
+		         l1_ratio: float = 0.5)
 ```
 
 <ul>
@@ -1051,11 +1021,7 @@ csi               0.8771929824561403
 model.plot()
 ```
 
-<p align="center">
-
-	
-	<img src="images/Logit.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/Logit.png" width="400" /></p>
 
 ```
 # We can build a new model
@@ -1066,11 +1032,7 @@ model.fit("iris_dummy", ["PetalLengthCm", "PetalWidthCm",  "SepalLengthCm", "Sep
 model.features_importance()
 ```
 
-<p align="center">
-
-	
-	<img src="images/features_importance.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/features_importance.png" width="400" /></p>
 
 
 ### Ridge
@@ -1080,12 +1042,11 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 <b>initialization</b>
 
 ```
-def Ridge(
-		  name: str,
-		  cursor,
-		  tol: float = 1e-4, 
-		  max_iter: int = 100, 
-		  solver: str = 'Newton')
+def Ridge(name: str,
+	  cursor,
+	  tol: float = 1e-4, 
+	  max_iter: int = 100, 
+	  solver: str = 'Newton')
 ```
 
 ## vertica_ml_python.learn.metrics
@@ -1097,88 +1058,80 @@ Many metrics are available to evaluate a model efficiency. These functions can b
 #### explained_variance
 
 ```
-def explained_variance(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def explained_variance(y_true: str, 
+		       y_score: str, 
+		       input_relation: str,
+		       cursor)
 ```
 Compute the explain variance of 2 input columns.
 
 #### max_error
 
 ```
-def max_error(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def max_error(y_true: str, 
+              y_score: str, 
+	      input_relation: str,
+	      cursor)
 ```
 Compute the max error of 2 input columns.
 
 #### median_absolute_error
 
 ```
-def median_absolute_error(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def median_absolute_error(y_true: str, 
+		          y_score: str, 
+		          input_relation: str,
+		          cursor)
 ```
 Compute the median absolute error of 2 input columns.
 
 #### mean_absolute_error
 
 ```
-def mean_absolute_error(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def mean_absolute_error(y_true: str, 
+		        y_score: str, 
+		        input_relation: str,
+		        cursor)
 ```
 Compute the mean absolute error of 2 input columns.
 
 #### mean_squared_error
 
 ```
-def mean_squared_error(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def mean_squared_error(y_true: str, 
+		       y_score: str, 
+		       input_relation: str,
+		       cursor)
 ```
 Compute the mean squared error of 2 input columns.
 
 #### mean_squared_log_error
 
 ```
-def mean_squared_log_error(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def mean_squared_log_error(y_true: str, 
+		           y_score: str, 
+		           input_relation: str,
+		           cursor)
 ```
 Compute the mean squared log error of 2 input columns.
 
 #### regression_report
 
 ```
-def regression_report(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def regression_report(y_true: str, 
+		      y_score: str, 
+		      input_relation: str,
+		      cursor)
 ```
 Compute different regression metrics of 2 input columns.
 
 #### r2_score
 
 ```
-def r2_score(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def r2_score(y_true: str, 
+	     y_score: str, 
+	     input_relation: str,
+	     cursor)
 ```
 Compute the r2 score of 2 input columns.
 
@@ -1187,164 +1140,150 @@ Compute the r2 score of 2 input columns.
 #### accuracy_score
 
 ```
-def accuracy_score(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor)
+def accuracy_score(y_true: str, 
+		   y_score: str, 
+		   input_relation: str,
+		   cursor)
 ```
 Compute the accuracy of 2 input columns.
 
 #### auc
 
 ```
-auc(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+auc(y_true: str, 
+    y_score: str, 
+    input_relation: str,
+    cursor,
+    pos_label = 1)
 ```
 Compute the AUC (Area Under the ROC) of 2 input columns.
 
 #### classification_report
 
 ```
-classification_report(
-		y_true: str = "", 
-		y_score: str = "", 
-		input_relation: str = "",
-		cursor = None,
-		labels: list = [],
-		cutoff: float = 0.5)
+classification_report(y_true: str = "", 
+		      y_score: str = "", 
+		      input_relation: str = "",
+		      cursor = None,
+		      labels: list = [],
+		      cutoff: float = 0.5)
 ```
 Compute different classification metrics of 2 input columns.
 
 #### confusion_matrix
 
 ```
-confusion_matrix(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+confusion_matrix(y_true: str, 
+		 y_score: str, 
+		 input_relation: str,
+		 cursor,
+		 pos_label = 1)
 ```
 Compute the Confusion Matrix of 2 input columns.
 
 #### critical_success_index
 
 ```
-critical_success_index(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+critical_success_index(y_true: str, 
+		       y_score: str, 
+		       input_relation: str,
+		       cursor,
+		       pos_label = 1)
 ```
 Compute the Critical Success Index of 2 input columns.
 
 #### f1_score
 
 ```
-f1_score(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+f1_score(y_true: str, 
+	 y_score: str, 
+	 input_relation: str,
+	 cursor,
+	 pos_label = 1)
 ```
 Compute the F1 Score of 2 input columns.
 
 #### informedness
 
 ```
-informedness(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+informedness(y_true: str, 
+	     y_score: str, 
+	     input_relation: str,
+	     cursor,
+	     pos_label = 1)
 ```
 Compute the Informedness of 2 input columns.
 
 #### log_loss
 
 ```
-log_loss(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+log_loss(y_true: str, 
+	 y_score: str, 
+	 input_relation: str,
+	 cursor,
+	 pos_label = 1)
 ```
 Compute the Log Loss of 2 input columns.
 
 #### markedness
 
 ```
-log_loss(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+log_loss(y_true: str, 
+	 y_score: str, 
+	 input_relation: str,
+	 cursor,
+	 pos_label = 1)
 ```
 Compute the Markedness of 2 input columns.
 
 #### matthews_corrcoef
 
 ```
-matthews_corrcoef(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+matthews_corrcoef(y_true: str, 
+		  y_score: str, 
+		  input_relation: str,
+		  cursor,
+		  pos_label = 1)
 ```
 Compute the Matthews Correlation Coefficient of 2 input columns.
 
 #### multilabel_confusion_matrix
 
 ```
-multilabel_confusion_matrix(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		labels: list)
+multilabel_confusion_matrix(y_true: str, 
+		            y_score: str, 
+		            input_relation: str,
+		            cursor,
+		            labels: list)
 ```
 Compute the Confusion Matrix of 2 input columns in case of Multi Classification.
 
 #### negative_predictive_score
 
 ```
-negative_predictive_score(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+negative_predictive_score(y_true: str, 
+		          y_score: str, 
+		          input_relation: str,
+		          cursor,
+		          pos_label = 1)
 ```
 Compute the Negative Predictive Score of 2 input columns.
 
 #### prc_auc
 
 ```
-prc_auc(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+prc_auc(y_true: str, 
+	y_score: str, 
+	input_relation: str,
+	cursor,
+	pos_label = 1)
 ```
 Compute the PRC AUC of 2 input columns.
 
 #### precision_score
 
 ```
-precision_score(
-		y_true: str, 
+precision_score(y_true: str, 
 		y_score: str, 
 		input_relation: str,
 		cursor,
@@ -1355,24 +1294,22 @@ Compute the Precision Score of 2 input columns.
 #### recall_score
 
 ```
-recall_score(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+recall_score(y_true: str, 
+	     y_score: str, 
+	     input_relation: str,
+	     cursor,
+	     pos_label = 1)
 ```
 Compute the Recall Score of 2 input columns.
 
 #### specificity_score
 
 ```
-specificity_score(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1)
+specificity_score(y_true: str, 
+		  y_score: str, 
+		  input_relation: str,
+		  cursor,
+		  pos_label = 1)
 ```
 Compute the Specificity Score of 2 input columns.
 
@@ -1381,15 +1318,14 @@ Compute the Specificity Score of 2 input columns.
 ### best_k
 
 ```
-def best_k(
-		  X: list,
-		  input_relation: str,
-		  cursor,
-		  n_cluster = (1, 100),
-		  init = "kmeanspp",
-		  max_iter: int = 50,
-		  tol: float = 1e-4,
-		  elbow_score_stop = 0.8)
+def best_k(X: list,
+	   input_relation: str,
+	   cursor,
+	   n_cluster = (1, 100),
+	   init = "kmeanspp",
+	   max_iter: int = 50,
+	   tol: float = 1e-4,
+	   elbow_score_stop = 0.8)
 ```
 
 Find the KMeans K by using a score threshold.
@@ -1435,14 +1371,13 @@ Compute the K-Fold cross validation of an estimator.
 <b>initialization</b>
 
 ```
-def cross_validate(
-		estimator, 
-		input_relation: str, 
-		X: list, 
-		y: str, 
-		cv: int = 3, 
-		pos_label = None, 
-		cutoff: float = 0.5)
+def cross_validate(estimator, 
+		   input_relation: str, 
+		   X: list, 
+		   y: str, 
+		   cv: int = 3, 
+		   pos_label = None, 
+		   cutoff: float = 0.5)
 ```
 
 <b>Parameters</b> 
@@ -1638,11 +1573,7 @@ csi               0.19230769230769232
 model.prc_curve()
 ```
 
-<p align="center">
-
-	
-	<img src="images/PRC.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/PRC.png" width="400" /></p>
 
 ## vertica_ml_python.learn.neighbors
 
@@ -1653,11 +1584,10 @@ Create a KNeighborsClassifier object by using the K Nearest Neighbors Algorithm.
 <b>initialization</b>
 
 ```
-class KNeighborsClassifier(
-	name: str, 
-	cursor, 
-	n_neighbors: int = 20,
-	p: int = 2)
+class KNeighborsClassifier(name: str, 
+	                   cursor, 
+	                   n_neighbors: int = 20,
+	                   p: int = 2)
 ```
 
 <b>Parameters</b> 
@@ -1750,11 +1680,10 @@ Create a KNeighborsRegressor object by using the K Nearest Neighbors Algorithm. 
 <b>initialization</b>
 
 ```
-class KNeighborsRegressor(
-	name: str, 
-	cursor, 
-	n_neighbors: int = 20,
-	p: int = 2)
+class KNeighborsRegressor(name: str, 
+	                  cursor, 
+	                  n_neighbors: int = 20,
+	                  p: int = 2)
 ```
 
 <b>Parameters</b> 
@@ -1817,11 +1746,10 @@ Create a NearestCentroid object by using the K Nearest Centroid Algorithm. This 
 <b>initialization</b>
 
 ```
-class NearestCentroid(
-	name: str, 
-	cursor, 
-	n_neighbors: int = 20,
-	p: int = 2)
+class NearestCentroid(name: str, 
+	              cursor, 
+	              n_neighbors: int = 20,
+	              p: int = 2)
 ```
 
 <b>Parameters</b> 
@@ -1920,11 +1848,10 @@ Create a LocalOutlierFactor object by using the Local Outlier Factor algorithm a
 <b>initialization</b>
 
 ```
-class LocalOutlierFactor(
-	name: str, 
-	cursor, 
-	n_neighbors: int = 20,
-	p: int = 2)
+class LocalOutlierFactor(name: str, 
+	                 cursor, 
+	                 n_neighbors: int = 20,
+	                 p: int = 2)
 ```
 
 <b>Parameters</b> 
@@ -1996,25 +1923,20 @@ All the LOF scores were computed.
 model.plot()
 ```
 
-<p align="center">
-
-	
-	<img src="images/LOF.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/LOF.png" width="400" /></p>
 
 ## vertica_ml_python.learn.plot
 
 ### elbow
 
 ```
-def elbow(
-		  X: list,
-		  input_relation: str,
-		  cursor,
-		  n_cluster = (1, 15),
-		  init = "kmeanspp",
-		  max_iter: int = 50,
-		  tol: float = 1e-4)
+def elbow(X: list,
+	  input_relation: str,
+	  cursor,
+	  n_cluster = (1, 15),
+	  init = "kmeanspp",
+	  max_iter: int = 50,
+	  tol: float = 1e-4)
 ```
 
 Draw the Elbow Curve. This curve is helpful to find the number of clusters of a KMeans model.
@@ -2048,22 +1970,17 @@ from vertica_ml_python.learn.plot import elbow
 elbow(["PetalLengthCm", "SepalWidthCm", "SepalLengthCm"], "iris", cur)
 ```
 
-<p align="center">
-
-	
-	<img src="images/elbow.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/elbow.png" width="400" /></p>
 
 ### lift_chart
 
 ```
-def lift_chart(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1, 
-		nbins: int = 1000)
+def lift_chart(y_true: str, 
+	       y_score: str, 
+	       input_relation: str,
+	       cursor,
+	       pos_label = 1, 
+	       nbins: int = 1000)
 ```
 
 Draw the Lift Curve. 
@@ -2088,13 +2005,12 @@ Draw the Lift Curve.
 ### prc_curve
 
 ```
-def prc_curve(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1, 
-		nbins: int = 1000)
+def prc_curve(y_true: str, 
+	      y_score: str, 
+	      input_relation: str,
+	      cursor,
+	      pos_label = 1, 
+	      nbins: int = 1000)
 ```
 
 Draw the PRC Curve. 
@@ -2119,13 +2035,12 @@ Draw the PRC Curve.
 ### roc_curve
 
 ```
-def roc_curve(
-		y_true: str, 
-		y_score: str, 
-		input_relation: str,
-		cursor,
-		pos_label = 1, 
-		nbins: int = 1000)
+def roc_curve(y_true: str, 
+	      y_score: str, 
+	      input_relation: str,
+	      cursor,
+	      pos_label = 1, 
+	      nbins: int = 1000)
 ```
 
 Draw the ROC Curve. 
@@ -2152,13 +2067,12 @@ Draw the ROC Curve.
 ### Balance
 
 ```
-def Balance(
-		name: str, 
-		input_relation: str, 
-		cursor, 
-		y: str, 
-		method: str, 
-		ratio = 0.5)
+def Balance(name: str, 
+	    input_relation: str, 
+	    cursor, 
+	    y: str, 
+	    method: str, 
+	    ratio = 0.5)
 ```
 
 Build a view with an equal distribution of the input data based on the response column.
@@ -2190,15 +2104,14 @@ Create a CountVectorizer object which creates the dictionary of the different te
 <b>initialization</b>
 
 ```
-class CountVectorizer(
-		name: str,
-		cursor,
-		lowercase: bool = True,
-		max_df: float = 1.0,
-		min_df: float = 0.0,
-		max_features: int = -1,
-		ignore_special: bool = True,
-		max_text_size: int = 2000)
+class CountVectorizer(name: str,
+		      cursor,
+		      lowercase: bool = True,
+		      max_df: float = 1.0,
+		      min_df: float = 0.0,
+		      max_features: int = -1,
+		      ignore_special: bool = True,
+		      max_text_size: int = 2000)
 ```
 
 <b>Parameters</b> 
@@ -2351,12 +2264,11 @@ Create a OneHotEncoder object which can be used to encode the data using dummies
 <b>initialization</b>
 
 ```
-class OneHotEncoder(
-		name: str,
-		cursor, 
-		extra_levels: dict = {},
-		drop_first: bool = True,
-		ignore_null: bool = True)
+class OneHotEncoder(name: str,
+		    cursor, 
+		    extra_levels: dict = {},
+		    drop_first: bool = True,
+		    ignore_null: bool = True)
 ```
 
 <b>Parameters</b> 
@@ -2438,8 +2350,7 @@ Create a LinearSVC object by using the Vertica Highly Distributed and Scalable S
 <b>initialization</b>
 
 ```
-class LinearSVC(
-		name: str,
+class LinearSVC(name: str,
 		cursor,
 		tol: float = 1e-4, 
 		C: float = 1.0, 
@@ -2542,22 +2453,14 @@ model.fit("iris_dummy", ["PetalLengthCm", "SepalWidthCm", "SepalLengthCm"], "Spe
 model.lift_chart()
 ```
 
-<p align="center">
-
-	
-	<img src="images/Lift.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/Lift.png" width="400" /></p>
 
 ```
 # We can also draw the model
 model.plot()
 ```
 
-<p align="center">
-
-	
-	<img src="images/SVC.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/SVC.png" width="400" /></p>
 
 ### LinearSVR
 
@@ -2566,8 +2469,7 @@ Create a LinearSVR object by using the Highly Distributed and Scalable SVM on th
 <b>initialization</b>
 
 ```
-class LinearSVR(
-		name: str,
+class LinearSVR(name: str,
 		cursor,
 		tol: float = 1e-4, 
 		C: float = 1.0, 
@@ -2676,30 +2578,28 @@ The four following algorithm have the same methods and attributes than the Rando
 ### DecisionTreeClassifier
 
 ```
-def DecisionTreeClassifier(
-						   name: str,
-						   cursor,
-						   max_features = "auto",
-						   max_leaf_nodes: int = 1e9, 
-						   max_depth: int = 100,
-						   min_samples_leaf: int = 1,
-						   min_info_gain: float = 0.0,
-						   nbins: int = 32)
+def DecisionTreeClassifier(name: str,
+			   cursor,
+			   max_features = "auto",
+			   max_leaf_nodes: int = 1e9, 
+			   max_depth: int = 100,
+			   min_samples_leaf: int = 1,
+			   min_info_gain: float = 0.0,
+			   nbins: int = 32)
 ```
 Single Decision Tree Classifier.
 
 ### DecisionTreeRegressor
 
 ```
-def DecisionTreeRegressor(
-						  name: str,
-						  cursor,
-						  max_features = "auto",
-						  max_leaf_nodes: int = 1e9, 
-						  max_depth: int = 100,
-						  min_samples_leaf: int = 1,
-						  min_info_gain: float = 0.0,
-						  nbins: int = 32)
+def DecisionTreeRegressor(name: str,
+			  cursor,
+			  max_features = "auto",
+			  max_leaf_nodes: int = 1e9, 
+			  max_depth: int = 100,
+			  min_samples_leaf: int = 1,
+			  min_info_gain: float = 0.0,
+			  nbins: int = 32)
 ```
 Single Decision Tree Regressor.
 
@@ -2717,13 +2617,5 @@ def DummyTreeRegressor(name: str, cursor)
 ```
 Dummy Tree Regressor. This regressor learns by heart the training data. <br> 
 
-# Contact
 
-If you have any question or issue, feel free to write it at https://github.com/vertica/Vertica-ML-Python/issues. 
-If you really need a specific function or algorithm and it is feasible using Vertica SQL, I can make your wish come true. Write me at badr.ouali@microfocus.com and I will try to find a solution to your problem. <br>
-
-<p align="center">
-
-	
-	<img src="./style/logo2.png" width="400" />
-</p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo2.png" width="400" /></p>
