@@ -1,6 +1,6 @@
 Welcome to the Vertica-ML-Python wiki!
 
-<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo.png"  width="150" /></p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo.png"  width="190" /></p>
 <i>"Science knows no country, because knowledge belongs to humanity, and is the torch which illuminates the world."</i>
 <br>
 <b>Louis Pasteur</b>
@@ -23,7 +23,6 @@ The wiki will help you to understand what is possible to do using the <b>Vertica
 <br>
 <br>
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/vertica-ml-python.png"  width="550" /></p>
-<br>
 <b>Vertica-ML-Python</b> allows users to use the Virtual Dataframe (vDataframe). This object keeps in memory all the users modifications in order to use optimized SQL queries to compute all the necessary aggregations. Thanks to this object, the innitial relation is intact and will never be modified. The purpose is to explore, preprocess and clean the data without changing the initial relation.
 
 # What contains Vertica-ML-Python?
@@ -37,5 +36,5 @@ This API contains many functions for:
 <b>Vertica-ML-Python</b> uses scalable Machine Learning Algorithms such as Logistic Regression, Random Forest and SVM. It allows also to evaluate the different models using techniques like cross validation. 
 <br>
 Significant examples using very well-known datasets are available.
-
+<br>
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo2.png" width="400" /></p>
