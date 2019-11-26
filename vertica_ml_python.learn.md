@@ -1,4 +1,4 @@
-- [vertica_ml_python.learn.cluster](#vertica_ml_python.learn.cluster)
+- [vertica_ml_python.learn.cluster](#vertica_ml_pythonlearncluster)
   * [DBSCAN](#DBSCAN)
   * [KMeans](#KMeans)
 - [vertica_ml_python.learn.datasets](#vertica_ml_python.learn.datasets)
