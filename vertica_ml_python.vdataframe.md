@@ -7024,6 +7024,8 @@ titanic["fare"].var()
 
 #Output
 2771.60900054498
-``` <br> <br> <br>
+``` 
+
+<br> <br> <br>
 
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo2.png" width="400" /></p>
