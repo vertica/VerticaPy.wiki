@@ -3,76 +3,71 @@
 - [Object Size](#object-size)
 - [Time to execute some queries](#time-to-execute-some-queries)
 
-All the results of this section are obtained using a single node machine (to have a real comparison) with 128Gb of memory. As pandas is highly distributed, the comparison using this machine is really fare and significant.
+All the results of this section are obtained using a single node machine (to have a real comparaison) with 128Gb of memory.
 
 ## Limitations
 
-### Vertica-ML-Python
+### vertica-ml-python
 
-Vertica-ML-Python has no limitation as it uses Vertica to compute all the aggregation it needs. If we want to increase the speed, we can increase the number of nodes or their memory.
+<b>vertica-ml-python</b> has no limitation as it uses Vertica to compute all the aggregations it needs. If we want to increase the speed, we can increase the number of nodes or do query tuning by building the appropriate projections.
 
-### pandas
+### pandas + scikit
 
-pandas has real limitation. It loads data in memory and we can not increase it indefinitely.
+<b>pandas</b> and <b>scikit</b> have real limitations. They both need to load data in memory and we can not increase it indefinitely.
 
 ## Time to load the data
 
-### Vertica-ML-Python
+### vertica-ml-python
 
-If the data is inside a Vertica database, no operation is needed. In the other case, we need to transfer the data to Vertica. It is highly recommended to already have the data inside Vertica even if the time to create the table is still largely lower than the time to create the pandas.Dataframe.
+If the data is inside a Vertica database, no operation is needed. In the other cases, we need to transfer the data to Vertica. As we are trying to solve the main 'Big Data' issues, the purpose of this library is to avoid moving the data and to bring the logic to the data (not the opposite). It is highly recommended to already have the data in Vertica (even if the time to create the table is still lower than the one to create the <b>pandas.Dataframe</b>).
 
-### pandas
+### pandas + scikit
 
 The data must be loaded in memory. It can take a lot of time depending on where the data is. To give a first idea, you can see the following result.
 
 ```
-# Connector Creation
-import pandas
-import time
-conn=pyodbc.connect(dsn)
-
-# Using 35M of rows (the whole dataset)
-start_time=time.time()
-expedia_df=pandas.read_sql("select * from expedia_train",conn)
-print(time.time()-start_time)
+# Using 35M of rows (the whole dataset) - Less than 4Gb
+start_time = time.time()
+expedia_df = pandas.read_sql("SELECT * FROM expedia_train", conn)
+print(time.time() - start_time)
 
 # Output
 1135.22843092306093
 
-# Using 10M of rows
-start_time=time.time()
-expedia_df=pandas.read_sql("select * from expedia_train limit 10000000",conn)
-print(time.time()-start_time)
+# Using 10M of rows - Less than 1Gb
+start_time = time.time()
+expedia_df = pandas.read_sql("SELECT * FROM expedia_train LIMIT 10000000", conn)
+print(time.time() - start_time)
 
 # Output
 281.51524472236633
 
-# Using 1M of rows
-start_time=time.time()
-expedia_df=pandas.read_sql("select * from expedia_train limit 1000000",conn)
-print(time.time()-start_time)
+# Using 1M of rows - Less than 100Mb
+start_time = time.time()
+expedia_df = pandas.read_sql("SELECT * FROM expedia_train LIMIT 1000000",conn)
+print(time.time() - start_time)
 
 # Output
 42.53745484352112
 ```
 
+We can notice the complexity of in-memory processing when reaching Big Data. Besides, the limitation is the power of the single-node machine you are using.
 
 ## Object Size
 
-### Vertica-ML-Python
+### vertica-ml-python
 
-The size of a RVD will never exceed some bytes.
+The size of a vDataframe will never exceed some kilo bytes.
 ```
-import sys
-print(sys.getsizeof(expedia_rvd))
+print(expedia.memory_usage())
 
 # Output
-56
+5566
 ```
 
 ### pandas
 
-The size of a pandas.Dataframe can become really big.
+The size of a <b>pandas.Dataframe</b> will be proportional to the dataset volume.
 ```
 print(sys.getsizeof(expedia_df))
 
@@ -80,22 +75,22 @@ print(sys.getsizeof(expedia_df))
 10846031144
 ```
 
-More than a GB of memory is used... We can imagine the impact in our personal machine. If the user wants to use pandas on very huge dataset, he needs a machine with a lot of memories. Knowing that it is hard to have today a personal machine exceeding 32GB of RAM, the limitation is obvious to small datasets (less than 10GB) and we can not call it big data (we can consider the big data border as 1TB).
+More than a GB of memory is used. We can imagine the impact in our personal machine. If the user wants to use <b>pandas.Dataframe</b> on very huge dataset, he needs a very powerful machine. Knowing that it is hard to have today a personal machine exceeding 32GB of RAM, the limitation is obvious. These in-memory libraries can only process small datasets (less than 10GB) which is not nowadays 'Big Data' (we can consider the 'Big Data' border as 1TB).
 
 ## Time to execute some queries
 
-### Vertica-ML-Python
+### vertica-ml-python
 
-Let's see what it gives for Vertica-ML-Python.
+Let's start with <b>vertica-ml-python</b>:
 
 ```
 # Using 35M of rows (the whole dataset)
 #
 # describe
 #
-start_time=time.time()
-expedia_rvd.describe()
-print(time.time()-start_time)
+start_time = time.time()
+expedia.describe()
+print(time.time() - start_time)
 
 # Output
 94.45896601676941
@@ -103,9 +98,9 @@ print(time.time()-start_time)
 #
 # categorical hist
 #
-start_time=time.time()
-expedia_rvd["is_mobile"].hist()
-print(time.time()-start_time)
+start_time = time.time()
+expedia["is_mobile"].hist()
+print(time.time() - start_time)
 
 # Output
 0.480072021484375
@@ -115,8 +110,8 @@ print(time.time()-start_time)
 # describe
 #
 start_time=time.time()
-expedia_rvd.describe()
-print(time.time()-start_time)
+expedia.describe()
+print(time.time() - start_time)
 
 # Output
 28.198142528533936
@@ -124,9 +119,9 @@ print(time.time()-start_time)
 #
 # categorical hist
 #
-start_time=time.time()
-expedia_rvd["is_mobile"].hist()
-print(time.time()-start_time)
+start_time = time.time()
+expedia["is_mobile"].hist()
+print(time.time() - start_time)
 
 # Output
 0.4742517471313477
@@ -135,9 +130,9 @@ print(time.time()-start_time)
 #
 # describe
 #
-start_time=time.time()
-expedia_rvd.describe()
-print(time.time()-start_time)
+start_time = time.time()
+expedia.describe()
+print(time.time() - start_time)
 
 # Output
 2.8560750484466553
@@ -145,9 +140,9 @@ print(time.time()-start_time)
 #
 # categorical hist
 #
-start_time=time.time()
-expedia_rvd["is_mobile"].hist()
-print(time.time()-start_time)
+start_time = time.time()
+expedia["is_mobile"].hist()
+print(time.time() - start_time)
 
 # Output
 0.3278229236602783
@@ -155,16 +150,16 @@ print(time.time()-start_time)
 
 ### pandas
 
-And now for pandas.
+And now <b>pandas</b>:
 
 ```
 # Using 35M of rows (the whole dataset)
 #
 # describe
 #
-start_time=time.time()
+start_time = time.time()
 expedia_df.describe()
-print(time.time()-start_time)
+print(time.time() - start_time)
 
 # Output
 75.72856092453003
@@ -172,9 +167,9 @@ print(time.time()-start_time)
 #
 # categorical hist
 #
-start_time=time.time()
+start_time = time.time()
 expedia_df["is_mobile"].hist()
-print(time.time()-start_time)
+print(time.time() - start_time)
 
 # Output
 3.210484266281128
@@ -183,9 +178,9 @@ print(time.time()-start_time)
 #
 # describe
 #
-start_time=time.time()
+start_time = time.time()
 expedia_df.describe()
-print(time.time()-start_time)
+print(time.time() - start_time)
 
 # Output
 20.789332389831543
@@ -193,9 +188,9 @@ print(time.time()-start_time)
 #
 # categorical hist
 #
-start_time=time.time()
+start_time = time.time()
 expedia_df["is_mobile"].hist()
-print(time.time()-start_time)
+print(time.time() - start_time)
 
 # Output
 0.36867237091064453
@@ -204,9 +199,9 @@ print(time.time()-start_time)
 #
 # describe
 #
-start_time=time.time()
+start_time = time.time()
 expedia_df.describe()
-print(time.time()-start_time)
+print(time.time() - start_time)
 
 # Output
 1.2540433406829834
@@ -214,9 +209,9 @@ print(time.time()-start_time)
 #
 # categorical hist
 #
-start_time=time.time()
+start_time = time.time()
 expedia_df["is_mobile"].hist()
-print(time.time()-start_time)
+print(time.time() - start_time)
 
 # Output
 0.08945250511169434
@@ -224,4 +219,4 @@ print(time.time()-start_time)
 
 ## Conclusion
 
-At the end, we have more or less the same execution time with a little advantage to scikit-learn for some functions but do not forget that when the data is inside memory some computation can be faster if the system is highly parallelized. Besides, the loading time can increase considerably if the dataset is bigger (in this example, Vertica-ML-Python is using an ODBC connection which can add some additional time depending on the case). At the end, Vertica-ML-Python is more robust and offers more possibilities (without speaking about data exploration where Vertica-ML-Python is only using standard libraries and offers much more possibilities). Besides some functions to prepare the data will take a lot of time using pandas whereas it will take no time for Vertica-ML-Python as only the grammar of the transformation is kept in memory. If the projections are correctly made and if we use many nodes, we can use really huge dataset very fast using Vertica-ML-Python and the power of Vertica.
+At the end, we have more or less the same execution time with a little advantage to <b>pandas</b> for some functions. However, do not forget that <b>pandas</b> is in-memory processing. At the end, <b>vertica-ml-python</b> is more robust and offers more possibilities by processing the data directly where they live. Besides some functions to prepare the data will be time consuming using <b>pandas</b> whereas it will be very fast for <b>vertica-ml-python</b> as only the grammar of the different transformations is kept in memory. If the projections are correctly made, we could reduce drastically the processing time. We can also reduce the processing time by increasing the number of nodes. <b>vertica-ml-python</b> uses the Python flexibility and Vertica Scalability to help any Python user to follow the entire Data Science cycle without moving the data.
