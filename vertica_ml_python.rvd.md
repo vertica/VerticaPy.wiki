@@ -3,7 +3,7 @@
     + [read_csv](#read_csv)
     + [read_vdf](#read_vdf)
     + [vdf_from_relation](#vdf_from_relation)
-  * [Virtual Dataframe](#Virtual\ Dataframe)
+  * [Virtual Dataframe](#Virtual-Dataframe)
   * [RVD methods](#rvd-methods)
     + [add_feature](#add_feature)
     + [bar](#bar)
