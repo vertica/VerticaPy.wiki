@@ -75,6 +75,8 @@
   * [DummyTreeClassifier](#DummyTreeClassifier)
   * [DummyTreeRegressor](#DummyTreeRegressor)
 
+# vertica_ml_python.learn
+
 This part of the API was built to apply Highly Distributed and Scalable Machine Learning directly on the data. Many algorithms are available and many metrics are very useful to evaluate precisely the efficiency and performance of the created models. Some models are built-in Vertica functions (Highly Distributed and Highly Scalable) and others are based on SQL code generation. In the different sections some of the algorithms methods parameters could be undefined because of the repetitiveness of the process. We will always use the following notations:
 <ul>
 	<li> <b>X</b> <str>: List of the predictors columns.
@@ -2615,6 +2617,6 @@ Dummy Tree Classifier. This classifier learns by heart the training data.
 ```
 def DummyTreeRegressor(name: str, cursor)
 ```
-Dummy Tree Regressor. This regressor learns by heart the training data. <br> <br> <br>
+Dummy Tree Regressor. This regressor learns by heart the training data. <br> 
 
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo2.png" width="400" /></p>
