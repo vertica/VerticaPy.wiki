@@ -976,15 +976,14 @@ titanic.avg()
 #### bar
 
 ```
-Dataframe.bar(
-			self,
-			columns: list,
-			method: str = "density",
-			of: str = "",
-			max_cardinality: tuple = (6, 6),
-			h: tuple = (None, None),
-			limit_distinct_elements: int = 200,
-			hist_type: str = "auto")
+Dataframe.bar(self,
+	      columns: list,
+	      method: str = "density",
+	      of: str = "",
+	      max_cardinality: tuple = (6, 6),
+	      h: tuple = (None, None),
+	      limit_distinct_elements: int = 200,
+	      hist_type: str = "auto")
 ```
 Draw the corresponding variables Bar Chart. <br>
 
@@ -1192,13 +1191,12 @@ titanic2 = titanic.copy() # titanic2 is now a copy of titanic
 #### corr
 
 ```
-vDataframe.corr(
-				self, 
-				columns: list = [], 
-				method: str = "pearson",
-				cmap: str = "",
-				round_nb: int = 3,
-				show: bool = True)
+vDataframe.corr(self, 
+		columns: list = [], 
+		method: str = "pearson",
+		cmap: str = "",
+		round_nb: int = 3,
+		show: bool = True)
 ```
 Compute the correlation matrix of the vDataframe. <br>
 
@@ -1311,12 +1309,11 @@ titanic.count()
 #### cummax
 
 ```
-vDataframe.cummax(
-			   self, 
-			   name: str, 
-			   column: str, 
-			   by: list = [], 
-			   order_by: list = [])
+vDataframe.cummax(self, 
+		  name: str, 
+		  column: str, 
+		  by: list = [], 
+		  order_by: list = [])
 ```
 Add a new column to the vDataframe which is the cumulative max of another one. <br>
 
@@ -1363,12 +1360,11 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 4
 #### cummin
 
 ```
-vDataframe.cummin(
-			   self, 
-			   name: str, 
-			   column: str, 
-			   by: list = [], 
-			   order_by: list = [])
+vDataframe.cummin(self, 
+		  name: str, 
+		  column: str, 
+		  by: list = [], 
+		  order_by: list = [])
 ```
 Add a new column to the vDataframe which is the cumulative min of another one. <br>
 
@@ -1415,12 +1411,11 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 4
 #### cumprod
 
 ```
-vDataframe.cumprod(
-			   self, 
-			   name: str, 
-			   column: str, 
-			   by: list = [], 
-			   order_by: list = [])
+vDataframe.cumprod(self, 
+		   name: str, 
+		   column: str, 
+		   by: list = [], 
+		   order_by: list = [])
 ```
 Add a new column to the vDataframe which is the cumulative product of another one. <br>
 
@@ -1467,12 +1462,11 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 4
 #### cumsum
 
 ```
-vDataframe.cumsum(
-			   self, 
-			   name: str, 
-			   column: str, 
-			   by: list = [], 
-			   order_by: list = [])
+vDataframe.cumsum(self, 
+		  name: str, 
+		  column: str, 
+		  by: list = [], 
+		  order_by: list = [])
 ```
 Add a new column to the vDataframe which is the cumulative sum of another one. <br>
 
@@ -1563,11 +1557,10 @@ sm.datecol()
 #### describe
 
 ```
-vDataframe.describe(
-				 self, 
-				 method: str = "numerical", 
-				 columns: list = [], 
-				 unique: bool = True)
+vDataframe.describe(self, 
+		    method: str = "numerical", 
+		    columns: list = [], 
+		    unique: bool = True)
 ```
 Summarise the dataset with mathematical information. <br>
 
@@ -1959,11 +1952,10 @@ rawsize               83.9326171875     769.05859375
 #### fillna
 
 ```
-vDataframe.fillna(
-			   self,
-			   val: dict = {},
-			   method: dict = {},
-			   numeric_only: bool = False)
+vDataframe.fillna(self,
+	          val: dict = {},
+		  method: dict = {},
+		  numeric_only: bool = False)
 ```
 Fill the missing values using the input methods. If the parameters val and method are empty, all the missing values will be filled automatically (using the average of the column for the numerical columns and the mode for the categorical ones) <br>
 
@@ -2222,14 +2214,13 @@ For more information about the different methods or the entire vDataframe struct
 #### hexbin
 
 ```
-vDataframe.hexbin(
-		       self,
-		       columns: list,
-		       method: str = "count",
-		       of: str = "",
-		       cmap: str = '',
-		       gridsize: int = 10,
-		       color: str = "white")
+vDataframe.hexbin(self,
+		  columns: list,
+		  method: str = "count",
+		  of: str = "",
+		  cmap: str = '',
+		  gridsize: int = 10,
+		  color: str = "white")
 ```
 Draw the corresponding Hexbin plot. <br>
 
@@ -2266,15 +2257,14 @@ titanic.hexbin(columns = ["age", "parch"], method = "avg", of = "survived")
 #### hist
 
 ```
-Dataframe.hist(
-			self,
-			columns: list,
-			method: str = "density",
-			of: str = "",
-			max_cardinality: tuple = (6, 6),
-			h: tuple = (None, None),
-			limit_distinct_elements: int = 200,
-			hist_type: str = "auto")
+Dataframe.hist(self,
+	       columns: list,
+	       method: str = "density",
+	       of: str = "",
+	       max_cardinality: tuple = (6, 6),
+	       h: tuple = (None, None),
+	       limit_distinct_elements: int = 200,
+	       hist_type: str = "auto")
 ```
 Draw the corresponding variables Histogram. <br>
 
@@ -2380,12 +2370,11 @@ titanic.isin({"age": [15, 50], "pclass": [1, 1]})
 #### join
 
 ```
-vDataframe.join(
-			 self, 
-			 input_relation: str = "", 
-			 vdf = None, 
-			 on: dict = {},
-			 how: str = 'natural')
+vDataframe.join(self, 
+	        input_relation: str = "", 
+		vdf = None, 
+		on: dict = {},
+		how: str = 'natural')
 ```
 Join the vDataframe with another one or another relation. <br>
 
@@ -2904,17 +2893,16 @@ titanic.numcol()
 #### pivot_table
 
 ```
-vDataframe.pivot_table(
-					self,
-					columns: list,
-					method: str = "count",
-					of: str = "",
-					h: tuple = (None, None),
-					max_cardinality: tuple = (20, 20),
-					show: bool = True,
-					cmap: str = '',
-					limit_distinct_elements: int = 1000,
-					with_numbers: bool = True)
+vDataframe.pivot_table(self,
+		       columns: list,
+		       method: str = "count",
+		       of: str = "",
+		       h: tuple = (None, None),
+		       max_cardinality: tuple = (20, 20),
+		       show: bool = True,
+		       cmap: str = '',
+		       limit_distinct_elements: int = 1000,
+		       with_numbers: bool = True)
 ```
 Draw the corresponding pivot table. <br>
 
@@ -2969,12 +2957,11 @@ titanic.pivot_table(columns = ["fare", "survived"])
 #### plot
 
 ```
-vDataframe.plot(
-		     self, 
-		     ts: str,
-		     columns: list = [], 
-		     start_date: str = "",
-		     end_date: str = "")
+vDataframe.plot(self, 
+		ts: str,
+		columns: list = [], 
+		start_date: str = "",
+		end_date: str = "")
 ```
 Plot the time series selected columns. <br>
 
@@ -3131,17 +3118,16 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 4
 #### rolling
 
 ```
-vDataframe.rolling(
-				self, 
-				name: str,
-				aggr: str, 
-				column: str, 
-				preceding, 
-				following, 
-				expr: str = "",
-				by: list = [], 
-				order_by: list = [], 
-				method: str = "rows")
+vDataframe.rolling(self, 
+		   name: str,
+		   aggr: str, 
+		   column: str, 
+		   preceding, 
+	           following, 
+		   expr: str = "",
+		   by: list = [], 
+		   order_by: list = [], 
+		   method: str = "rows")
 ```
 Compute a Moving Window. The method will add the new feature to the vDataframe. <br>
 
@@ -3178,14 +3164,13 @@ The vDataframe itself. <br>
 from vertica_ml_python.learn.datasets import load_smart_meters
 sm = load_smart_meters(cur)
 # Computing the highest consumption per home one day preceding and one day following the current date
-sm.rolling(
-		   name = "highest_consumption_1p_1f", 
-		   aggr = "max", column = "val", 
-		   preceding = "1 days", 
-		   following = "1 days", 
-		   by = ["id"],
-		   order_by = ["time"], 
-		   method = "range")
+sm.rolling(name = "highest_consumption_1p_1f", 
+	   aggr = "max", column = "val", 
+	   preceding = "1 days", 
+	   following = "1 days", 
+	   by = ["id"],
+	   order_by = ["time"], 
+           method = "range")
 
 #Output
                      time          val    id    val_cummax  
@@ -3303,14 +3288,13 @@ Name: sex, Number of rows: 1234, dtype: varchar(20)
 #### scatter
 
 ```
-vDataframe.scatter(
-				self,
-			  	columns: list,
-			  	cat_col: str = "",
-			  	max_cardinality: int = 3,
-			  	cat_priority: list = [],
-			  	with_others: bool = True,
-			  	max_nb_points: int = 20000)
+vDataframe.scatter(self,
+		   columns: list,
+		   cat_col: str = "",
+		   max_cardinality: int = 3,
+		   cat_priority: list = [],
+		   with_others: bool = True,
+		   max_nb_points: int = 20000)
 ```
 Draw the scatter plot of the input columns. <br>
 
@@ -3446,12 +3430,11 @@ titanic.sem()
 #### sessionize
 
 ```
-vDataframe.sessionize(
-				   self,
-				   ts: str,
-				   by: list = [],
-				   session_threshold = "30 minutes",
-				   name = "session_id")
+vDataframe.sessionize(self,
+		      ts: str,
+		      by: list = [],
+		      session_threshold = "30 minutes",
+		      name = "session_id")
 ```
 Create a new feature which will represent the different elements session. A session is defined as a user inactivity during a certain amount of time (called the session threshold). <br>
 
@@ -3853,18 +3836,17 @@ Elapsed Time: 0.009672880172729492
 #### to_csv
 
 ```
-vDataframe.to_csv(
-			   self, 
-			   name: str,
-			   path: str = '', 
-			   sep: str = ',',
-			   na_rep: str = '',
-			   quotechar: str = '"',
-			   usecols: list = [],
-			   header: bool = True,
-			   new_header: list = [],
-			   order_by: list = [],
-			   nb_row_per_work: int = 0)
+vDataframe.to_csv(self, 
+		  name: str,
+		  path: str = '', 
+		  sep: str = ',',
+		  na_rep: str = '',
+		  quotechar: str = '"',
+		  usecols: list = [],
+		  header: bool = True,
+		  new_header: list = [],
+		  order_by: list = [],
+		  nb_row_per_work: int = 0)
 ```
 Create a csv file from the vDataframe relation. <br>
 
@@ -3900,11 +3882,10 @@ The vDataframe itself.
 #### to_db
 
 ```
-vDataframe.to_db(
-			  self
-			  name: str,
-			  usecols: list = [],
-			  relation_type: str = "view")
+vDataframe.to_db(self
+		 name: str,
+		 usecols: list = [],
+		 relation_type: str = "view")
 ```
 Save the vDataframe relation in the Database. The vDataframe will be then recreated from scratch using the new relation. <br>
 
@@ -4045,18 +4026,6 @@ titanic.version()
 # For more information about the vDataframe you can use the help() method
 (9, 2)
 ```
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Virtual Column
 
@@ -4419,14 +4388,13 @@ titanic["age"].avg()
 #### bar
 
 ```
-vColumn.bar(
-			self,
-			method: str = "density",
-			of: str = "",
-			max_cardinality: int = 6,
-			bins: int = 0,
-			h: float = 0,
-			color: str = 'dodgerblue')
+vColumn.bar(self,
+	    method: str = "density",
+	    of: str = "",
+	    max_cardinality: int = 6,
+	    bins: int = 0,
+	    h: float = 0,
+	    color: str = 'dodgerblue')
 ```
 Draw the column bar chart. <br>
 
@@ -4467,12 +4435,11 @@ titanic["fare"].bar()
 #### boxplot
 
 ```
-vColumn.boxplot(
-				self, 
-				by: str = "", 
-				h: float = 0, 
-				max_cardinality: int = 8, 
-				cat_priority: list = [])
+vColumn.boxplot(self, 
+		by: str = "", 
+		h: float = 0, 
+		max_cardinality: int = 8, 
+		cat_priority: list = [])
 ```
 Draw the column boxplot. <br>
 
@@ -6119,11 +6086,11 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 3
 #### pie
 
 ```
-vColumn.donut(self,
-	      method: str = "density",
-	      of: str = "",
-	      max_cardinality: int = 6,
-	      h: float = 0)
+vColumn.pie(self,
+	    method: str = "density",
+	    of: str = "",
+	    max_cardinality: int = 6,
+	    h: float = 0)
 ```
 Draw the column pie chart. <br>
 
@@ -6156,14 +6123,13 @@ titanic["pclass"].pie()
 #### plot
 
 ```
-vDataframe.plot(
-		     self, 
-		     ts: str,
-		     by: str,
-		     start_date: str = "",
-		     end_date: str = ""
-		     color: str = 'dodgerblue', 
-		     area: bool = False)
+vDataframe.plot(self, 
+		ts: str,
+		by: str,
+		start_date: str = "",
+		end_date: str = ""
+		color: str = 'dodgerblue', 
+		area: bool = False)
 ```
 Plot the time series of the column. <br>
 
