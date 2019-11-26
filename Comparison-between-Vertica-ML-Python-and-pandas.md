@@ -220,3 +220,7 @@ print(time.time() - start_time)
 ## Conclusion
 
 At the end, we have more or less the same execution time with a little advantage to <b>pandas</b> for some functions. However, do not forget that <b>pandas</b> is in-memory processing. At the end, <b>vertica-ml-python</b> is more robust and offers more possibilities by processing the data directly where they live. Besides some functions to prepare the data will be time consuming using <b>pandas</b> whereas it will be very fast for <b>vertica-ml-python</b> as only the grammar of the different transformations is kept in memory. If the projections are correctly made, we could reduce drastically the processing time. We can also reduce the processing time by increasing the number of nodes. <b>vertica-ml-python</b> uses the Python flexibility and Vertica Scalability to help any Python user to follow the entire Data Science cycle without moving the data.
+
+<br> 
+
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo2.png" width="400" /></p>
