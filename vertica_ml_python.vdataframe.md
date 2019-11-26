@@ -1,4 +1,4 @@
-   * [Functions](#Functions)
+  * [Functions](#Functions)
     + [read_csv](#read_csv)
     + [read_vdf](#read_vdf)
     + [vdf_from_relation](#vdf_from_relation)
