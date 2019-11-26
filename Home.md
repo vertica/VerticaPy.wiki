@@ -1,6 +1,6 @@
 Welcome to the Vertica-ML-Python wiki!
 
-<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo.png"  width="250" /></p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo.png"  width="150" /></p>
 <i>"Science knows no country, because knowledge belongs to humanity, and is the torch which illuminates the world."</i>
 <br>
 <b>Louis Pasteur</b>
@@ -21,7 +21,8 @@ You can find the different elements of the Library using the following links:
 </ul>
 The wiki will help you to understand what is possible to do using the <b>Vertica-ML-Python</b> library. This library allows the user to use his <b>Vertica</b> Database with <b>Python</b> without loading the data in memory. All the functions will send requests directly to the database in order to gain in efficiency. It combines <b>Vertica</b> aggregations and <b>Python</b> flexibility to create an object similar to <b>pandas.Dataframe</b> with the power of a columnar oriented analytic database: <b>Vertica</b>.
 <br>
-<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/vertica-ml-python.png"  width="250" /></p>
+<br>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/vertica-ml-python.png"  width="550" /></p>
 <br>
 <b>Vertica-ML-Python</b> allows users to use the Virtual Dataframe (vDataframe). This object keeps in memory all the users modifications in order to use optimized SQL queries to compute all the necessary aggregations. Thanks to this object, the innitial relation is intact and will never be modified. The purpose is to explore, preprocess and clean the data without changing the initial relation.
 
