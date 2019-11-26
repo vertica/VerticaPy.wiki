@@ -9,6 +9,8 @@
   * [vertica_cursor](#vertica_cursor)
 - [tablesample](#tablesample)
 
+# vertica_ml_python.utilities
+
 Some functions were created to simplify the process. The object tablesample stores in memory a small quantity of data which correspond most of the time to a query result. These utilities functions and objects are very important to understand all the <b>vertica-ml-python</b> API.
 
 ## Functions
