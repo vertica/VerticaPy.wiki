@@ -621,14 +621,14 @@ model.plot_tree(pic_path = "tree0.png")
         |-- [15] => Iris-virginica (probability = 1.0)
 ```
 
-<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/tree0.png" width="400" /></p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/tree0.png" width="850" /></p>
 
 ```
 # We can also look at the Iris-virginica ROC curve
 model.roc_curve(pos_label = 'Iris-virginica')
 ```
 
-<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/ROC.png" width="400" /></p>
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/roc.png" width="400" /></p>
 
 ### RandomForestRegressor
 
