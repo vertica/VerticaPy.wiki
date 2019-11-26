@@ -116,7 +116,7 @@
     + [divide](#divide-/-div)
     + [donut](#donut)
     + [drop](#drop-1)
-    + [dropna](#dropna)
+    + [dropna](#dropna-1)
     + [drop_outliers](#drop_outliers)
     + [dtype](#dtype)
     + [ema](#ema)
