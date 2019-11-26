@@ -723,7 +723,7 @@ Apply the input functions to the vDataframe columns. <br>
 
 <ul>
 	<li> <b>func: </b> &#60;dict&#62; <br>
-		Dictionary of the different columns with the functions to apply. The function's variable must be written using flower brackets '[]' (Example: EXP([]))
+		Dictionary of the different columns with the functions to apply. The function's variable must be written using flower brackets '{}' (Example: EXP({}))
 </ul>
 
 <b>Returns</b> 
@@ -763,7 +763,7 @@ Apply the corresponding function to all the vDataframe columns. <br>
 
 <ul>
 	<li> <b>func: </b> &#60;str&#62; <br>
-		The function to apply. The function's variable must be written using flower brackets '[]' (Example: EXP([]))
+		The function to apply. The function's variable must be written using flower brackets '{}' (Example: EXP({}))
 	<li> <b>numeric_only: </b> &#60;bool&#62;, optional <br>
 		Bool to apply the function only on the vDataframe numerical columns.
 </ul>
@@ -4299,7 +4299,7 @@ Apply the input function to the column. <br>
 
 <ul>
 	<li> <b>func: </b> &#60;str&#62; <br>
-		The function to apply. The function's variable must be written using flower brackets '[]' (Example: EXP([]))
+		The function to apply. The function's variable must be written using flower brackets '{}' (Example: EXP({}))
 	<li> <b>copy: </b> &#60;bool&#62;, optional <br>
 		Create a copy of the column in the vDataframe and apply the function on it.
 	<li> <b>copy_name: </b> &#60;str&#62;, optional <br>
@@ -4394,7 +4394,7 @@ vColumn.bar(self,
 	    max_cardinality: int = 6,
 	    bins: int = 0,
 	    h: float = 0,
-	    color: str = 'dodgerblue')
+	    color: str = '#214579')
 ```
 Draw the column bar chart. <br>
 
@@ -4662,7 +4662,7 @@ vColumn.density(self,
 		a = None,
 	        kernel: str = "gaussian",
 		smooth: int = 200,
-		color: str = 'dodgerblue')
+		color: str = '#214579')
 ```
 Draw the column density plot. <br>
 
@@ -5386,7 +5386,7 @@ vColumn.hist(
 			max_cardinality: int = 6,
 			bins: int = 0,
 			h: float = 0,
-			color: str = 'dodgerblue')
+			color: str = '#214579')
 ```
 Draw the column histogram. <br>
 
@@ -6128,7 +6128,7 @@ vDataframe.plot(self,
 		by: str,
 		start_date: str = "",
 		end_date: str = ""
-		color: str = 'dodgerblue', 
+		color: str = '#214579', 
 		area: bool = False)
 ```
 Plot the time series of the column. <br>
