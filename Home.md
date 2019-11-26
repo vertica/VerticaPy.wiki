@@ -36,5 +36,5 @@ This API contains many functions for:
 <b>Vertica-ML-Python</b> uses scalable Machine Learning Algorithms such as Logistic Regression, Random Forest and SVM. It allows also to evaluate the different models using techniques like cross validation. 
 <br>
 Significant examples using very well-known datasets are available.
-<br>
+<br><br>
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo2.png" width="400" /></p>
