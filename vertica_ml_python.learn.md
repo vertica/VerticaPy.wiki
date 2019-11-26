@@ -1,4 +1,4 @@
-- [vertica_ml_python.learn.cluster](#vertica_ml_python.learn.cluster)
+- [vertica_ml_python.learn.cluster](#vertica_ml_python-learn-cluster)
   * [accuracy](#accuracy)
   * [auc](#auc)
   * [champion_challenger_binomial](#champion_challenger_binomial)
