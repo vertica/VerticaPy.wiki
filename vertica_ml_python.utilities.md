@@ -195,4 +195,6 @@ The tablesample has 4 main methods:
 	<li> <b>to_pandas(self): </b> Convert the tablesample to a pandas.Dataframe.
 	<li> <b>to_sql(self): </b> Generate the sql to build the tablesample to the DB.
 	<li> <b>to_vdf(self, cursor = None, dsn: str = ""): </b> Convert the tablesample to a vDataframe.
-</ul>
+</ul> <br> <br> <br>
+
+<p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/logo2.png" width="400" /></p>
