@@ -194,7 +194,7 @@ read_csv(
 			 dtype: dict = {}, 
 			 null: str = '', 
 			 enclosed_by: str = '"', 
-			 escape: str = '<br>', 
+			 escape: str = '\\', 
 			 skip: int = 1, 
 			 genSQL: bool = False,
 			 return_dlist: bool = False,
@@ -246,20 +246,20 @@ from vertica_ml_python.vdataframe import read_csv
 titanic = read_csv('titanic.csv', cur)
 
 # Output
-       cabin       sex    pclass    embarked   <br>
-0    C22 C26    female         1           S   <br>
-1    C22 C26      male         1           S   <br>
-2    C22 C26    female         1           S   <br>
-3        A36      male         1           S   <br>
-4       None      male         1           C   <br>
-...      ...       ...       ...         ...   <br>
-     parch         fare                                      name   <br>
-0        2    151.55000              Allison, Miss. Helen Loraine   <br>
-1        2    151.55000      Allison, Mr. Hudson Joshua Creighton   <br>
-2        2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...   <br>
-3        0      0.00000                    Andrews, Mr. Thomas Jr   <br>
-4        0     49.50420                   Artagaveytia, Mr. Ramon   <br>
-...    ...          ...                                       ...   <br>
+       cabin       sex    pclass    embarked   
+0    C22 C26    female         1           S   
+1    C22 C26      male         1           S   
+2    C22 C26    female         1           S   
+3        A36      male         1           S   
+4       None      male         1           C   
+...      ...       ...       ...         ...   
+     parch         fare                                      name   
+0        2    151.55000              Allison, Miss. Helen Loraine   
+1        2    151.55000      Allison, Mr. Hudson Joshua Creighton   
+2        2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...   
+3        0      0.00000                    Andrews, Mr. Thomas Jr   
+4        0     49.50420                   Artagaveytia, Mr. Ramon   
+...    ...          ...                                       ...   
 Name: titanic, Number of rows: 1234, Number of columns: 14
 ```
 
@@ -293,20 +293,20 @@ from vertica_ml_python.vdataframe import read_vdf
 titanic = read_vdf('titanic.vdf', cur)
 
 # Output
-       cabin       sex    pclass    embarked   <br>
-0    C22 C26    female         1           S   <br>
-1    C22 C26      male         1           S   <br>
-2    C22 C26    female         1           S   <br>
-3        A36      male         1           S   <br>
-4       None      male         1           C   <br>
-...      ...       ...       ...         ...   <br>
-     parch         fare                                      name   <br>
-0        2    151.55000              Allison, Miss. Helen Loraine   <br>
-1        2    151.55000      Allison, Mr. Hudson Joshua Creighton   <br>
-2        2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...   <br>
-3        0      0.00000                    Andrews, Mr. Thomas Jr   <br>
-4        0     49.50420                   Artagaveytia, Mr. Ramon   <br>
-...    ...          ...                                       ...   <br>
+       cabin       sex    pclass    embarked   
+0    C22 C26    female         1           S   
+1    C22 C26      male         1           S   
+2    C22 C26    female         1           S   
+3        A36      male         1           S   
+4       None      male         1           C   
+...      ...       ...       ...         ...   
+     parch         fare                                      name   
+0        2    151.55000              Allison, Miss. Helen Loraine   
+1        2    151.55000      Allison, Mr. Hudson Joshua Creighton   
+2        2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...   
+3        0      0.00000                    Andrews, Mr. Thomas Jr   
+4        0     49.50420                   Artagaveytia, Mr. Ramon   
+...    ...          ...                                       ...   
 Name: titanic, Number of rows: 1234, Number of columns: 14
 ```
 
@@ -378,7 +378,7 @@ titanic["age"].fillna(method = "mean")
 # We drop some missing values
 titanic["fare"].dropna()
 
-/!<br> Warning: Nothing was dropped
+/!\ Warning: Nothing was dropped
 
 # We encode the column embarked
 titanic["embarked"].label_encode()
@@ -473,17 +473,16 @@ Using this method, the Virtual Dataframe will keep in mind the DSN name and in c
 
 ```
 titanic = vDataframe("titanic", cursor)
-print(titanic)
 
 #Output
-       age     boat    body    cabin    embarked        fare   <br>
-0     None        1    None     None           S    26.00000   <br>
-1     None       10    None     E101           Q    12.35000   <br>
-2     None       10    None     None           S    16.10000   <br>
-3     None       11    None     None           S    33.00000   <br>
-4     None       13    None     None           Q     7.72080   <br>
-5     None       13    None     None           Q     7.73330   <br>
-...    ...      ...     ...      ...         ...         ...   <br>
+       age     boat    body    cabin    embarked        fare  
+0     None        1    None     None           S    26.00000   
+1     None       10    None     E101           Q    12.35000   
+2     None       10    None     None           S    16.10000   
+3     None       11    None     None           S    33.00000   
+4     None       13    None     None           Q     7.72080   
+5     None       13    None     None           Q     7.73330   
+...    ...      ...     ...      ...         ...         ...   
 --More--
 Name: titanic, Number of rows: 1234, Number of columns: 14
 ```
@@ -1590,42 +1589,42 @@ titanic = load_titanic(cur)
 titanic.describe()
 
 #Output
-              count                 mean                  std   <br>
-age             997     30.1524573721163     14.4353046299159   <br>
-body            118      164.14406779661     96.5760207557808   <br>
-fare           1233      33.963793673966     52.6460729831293   <br>
-parch          1234    0.378444084278768    0.868604707790393   <br>
-pclass         1234     2.28444084278768    0.842485636190292   <br>
-sibsp          1234    0.504051863857374     1.04111727241629   <br>
-survived       1234    0.364667747163696    0.481532018641288   <br>
-               min       25%        50%        75%   <br>
-age           0.33      21.0       28.0       39.0   <br>
-body           1.0     79.25      160.5      257.5   <br>
-fare           0.0    7.8958    14.4542    31.3875   <br>
-parch          0.0       0.0        0.0        0.0   <br>
-pclass         1.0       1.0        3.0        3.0   <br>
-sibsp          0.0       0.0        0.0        1.0   <br>
-survived       0.0       0.0        0.0        1.0   <br>
+              count                 mean                  std   
+age             997     30.1524573721163     14.4353046299159   
+body            118      164.14406779661     96.5760207557808   
+fare           1233      33.963793673966     52.6460729831293   
+parch          1234    0.378444084278768    0.868604707790393   
+pclass         1234     2.28444084278768    0.842485636190292   
+sibsp          1234    0.504051863857374     1.04111727241629   
+survived       1234    0.364667747163696    0.481532018641288   
+               min       25%        50%        75%   
+age           0.33      21.0       28.0       39.0   
+body           1.0     79.25      160.5      257.5   
+fare           0.0    7.8958    14.4542    31.3875   
+parch          0.0       0.0        0.0        0.0   
+pclass         1.0       1.0        3.0        3.0   
+sibsp          0.0       0.0        0.0        1.0   
+survived       0.0       0.0        0.0        1.0   
 
 #categorical
 titanic.describe(method = "categorical")
 
 #Output
-                         dtype    unique    count   <br>
-"age"             numeric(6,3)        96      997   <br>
-"body"                     int       118      118   <br>
-"survived"                 int         2     1234   <br>
-"ticket"           varchar(36)       887     1234   <br>
-"home.dest"       varchar(100)       359      706   <br>
-"cabin"            varchar(30)       182      286   <br>
-"sex"              varchar(20)         2     1234   <br>
-"pclass"                   int         3     1234   <br>
-"embarked"         varchar(20)         3     1232   <br>
-"parch"                    int         8     1234   <br>
-"fare"           numeric(10,5)       277     1233   <br>
-"name"            varchar(164)      1232     1234   <br>
-"boat"            varchar(100)        26      439   <br>
-"sibsp"                    int         7     1234   <br>
+                         dtype    unique    count   
+"age"             numeric(6,3)        96      997   
+"body"                     int       118      118   
+"survived"                 int         2     1234   
+"ticket"           varchar(36)       887     1234   
+"home.dest"       varchar(100)       359      706   
+"cabin"            varchar(30)       182      286   
+"sex"              varchar(20)         2     1234   
+"pclass"                   int         3     1234   
+"embarked"         varchar(20)         3     1232  
+"parch"                    int         8     1234   
+"fare"           numeric(10,5)       277     1233   
+"name"            varchar(164)      1232     1234   
+"boat"            varchar(100)        26      439  
+"sibsp"                    int         7     1234   
                                   top    top_percent  
 "age"                          24.000          4.413  
 "body"                              1          0.847  
