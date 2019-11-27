@@ -21,7 +21,7 @@ Other libraries can be used as <b>anytree</b> for tree visualization or <b>sqlpa
 ## Installation
 To install <b>vertica-ml-python</b>, you can use the pip command:
 ```
-root@ubuntu:~$ pip3 install vertica-ml-python==1.0
+root@ubuntu:~$ pip3 install vertica_ml_python
 ```
 You can also drag and drop the <b>vertica_ml_python</b> folder in the <b>site-package</b> folder of the Python framework. In the MAC environment, you can find it in: <br> <b>/Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages</b> <br>
 
