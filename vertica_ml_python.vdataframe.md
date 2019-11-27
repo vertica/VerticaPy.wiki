@@ -2779,10 +2779,10 @@ titanic.nlargest(column = "fare")
 0    36.000    None           1    PC 17755
 1    58.000    None           1    PC 17755 
 2    35.000    None           1    PC 17755 
-           cabin       sex    pclass    embarked    parch         fare   <br>
-0    B51 B53 B55      male         1           C        1    512.32920   <br>
-1    B51 B53 B55    female         1           C        1    512.32920   <br>
-2           B101      male         1           C        0    512.32920   <br>
+           cabin       sex    pclass    embarked    parch         fare   
+0    B51 B53 B55      male         1           C        1    512.32920   
+1    B51 B53 B55    female         1           C        1    512.32920   
+2           B101      male         1           C        0    512.32920   
                                        name    boat    sibsp  
 0        Cardeza, Mr. Thomas Drake Martinez       3        0  
 1  Cardeza, Mrs. James Warburton Martine...       3        0  
@@ -2859,10 +2859,10 @@ titanic.nsmallest(column = "fare")
 0    39.000    None           0    112050    
 1      None    None           0    112051 
 2      None    None           0    112058   
-     cabin     sex    pclass    embarked    parch       fare   <br>
-0      A36    male         1           S        0    0.00000   <br>
-1     None    male         1           S        0    0.00000   <br>
-2     B102    male         1           S        0    0.00000   <br>
+     cabin     sex    pclass    embarked    parch       fare   
+0      A36    male         1           S        0    0.00000   
+1     None    male         1           S        0    0.00000   
+2     B102    male         1           S        0    0.00000   
                                       name    boat    sibsp  
 0                   Andrews, Mr. Thomas Jr    None        0  
 1    Chisholm, Mr. Roderick Robert Crispin    None        0  
@@ -3208,14 +3208,14 @@ titanic = load_titanic(cur)
 titanic.sample(x = 0.005)
 
 #Output
-     cabin       sex    pclass    embarked    parch   <br>
-0       C6      male         1           C        0   <br>
-1     None      male         2           S        0   <br>
-2     None      male         2           S        0   <br>
-3       F2      male         2           S        1   <br>
-4     None      male         3           Q        0   <br>
-5     None    female         3           Q        0   <br>
-6     None    female         3           C        1   <br>
+     cabin       sex    pclass    embarked    parch   
+0       C6      male         1           C        0   
+1     None      male         2           S        0   
+2     None      male         2           S        0   
+3       F2      male         2           S        1   
+4     None      male         3           Q        0   
+5     None    female         3           Q        0   
+6     None    female         3           C        1   
          fare                          name    boat    sibsp  
 0    75.24170          Beattie, Mr. Thomson       A        0  
 1    13.00000         Greenberg, Mr. Samuel    None        0  
@@ -5938,7 +5938,6 @@ The vColumn itself. <br>
 ```
 from vertica_ml_python.learn.datasets import load_smart_meters
 sm = load_smart_meters(cur)
-print(sm)
 sm["val"].add_copy("next")
 sm["next"].next(order_by = ["time"], by = ["id"])
 
@@ -6251,7 +6250,6 @@ The vColumn itself. <br>
 ```
 from vertica_ml_python.learn.datasets import load_smart_meters
 sm = load_smart_meters(cur)
-print(sm)
 sm["val"].add_copy("prev")
 sm["next"].prev(order_by = ["time"], by = ["id"])
 
