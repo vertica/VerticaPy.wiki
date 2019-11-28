@@ -103,7 +103,7 @@ Returns the model object.<br>
 ### pandas_to_vertica
 
 ```
-pandas_to_vertica(df, cur, name: str)
+def pandas_to_vertica(df, cur, name: str)
 ```
 Store a pandas DataFrame in the Vertica DB. <br>
 
@@ -121,20 +121,20 @@ Store a pandas DataFrame in the Vertica DB. <br>
 ### read_csv
 
 ```
-read_csv(path: str, 
-		 cursor, 
-		 schema: str = 'public', 
-		 table_name: str = '', 
-		 delimiter: str = ',', 
-		 header_names: list = [],
-		 dtype: dict = {}, 
-		 null: str = '', 
-		 enclosed_by: str = '"', 
-		 escape: str = '\\', 
-		 skip: int = 1, 
-		 genSQL: bool = False,
-		 return_dlist: bool = False,
-		 parse_n_lines: int = -1)
+def read_csv(path: str, 
+             cursor, 
+	     schema: str = 'public', 
+	     table_name: str = '', 
+             delimiter: str = ',', 
+	     header_names: list = [],
+	     dtype: dict = {}, 
+	     null: str = '', 
+	     enclosed_by: str = '"', 
+	     escape: str = '\\', 
+	     skip: int = 1, 
+	     genSQL: bool = False,
+	     return_dlist: bool = False,
+	     parse_n_lines: int = -1)
 ```
 Read a csv file and store it in the Vertica Database. <br>
 
@@ -202,7 +202,7 @@ Name: titanic, Number of rows: 1234, Number of columns: 14
 ### read_vdf
 
 ```
-read_vdf(path: str, cursor)
+def read_vdf(path: str, cursor)
 ```
 Read a vdf file and load the corresponding vDataframe. <br>
 
@@ -249,7 +249,7 @@ Name: titanic, Number of rows: 1234, Number of columns: 14
 ### to_tablesample
 
 ```
-to_tablesample(query: str, cursor, name = "Sample")
+def to_tablesample(query: str, cursor, name = "Sample")
 ```
 Returns the tablesample of the query.<br>
 
@@ -281,10 +281,10 @@ Name: Sample, Number of rows: 5, Number of columns: 2
 ### vdf_from_relation
 
 ```
-vdf_from_relation(relation: str, 
-				  name: str = "VDF", 
-				  cursor = None, 
-				  dsn: str = "")
+def vdf_from_relation(relation: str, 
+		      name: str = "VDF", 
+		      cursor = None, 
+		      dsn: str = "")
 ```
 Build a vDataframe using the defined relation. <br>
 
