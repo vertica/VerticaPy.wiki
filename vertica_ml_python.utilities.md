@@ -5,13 +5,16 @@
   * [drop_view](#drop_view)
   * [load_model](#load_model)
   * [pandas_to_vertica](#pandas_to_vertica)
+  * [read_csv](#read_csv)
+  * [read_vdf](#read_vdf)
   * [to_tablesample](#to_tablesample)
+  * [vdf_from_relation](#vdf_from_relation)
   * [vertica_cursor](#vertica_cursor)
 - [tablesample](#tablesample)
 
 # vertica_ml_python.utilities
 
-Some functions were created to simplify the process. The object tablesample stores in memory a small quantity of data which correspond most of the time to a query result. These utilities functions and objects are very important to understand all the <b>vertica-ml-python</b> API.
+Some functions were created to simplify the process. The object tablesample stores in memory a small quantity of data which correspond most of the time to a query result. These utilities functions and objects are very important to understand all the <b>vertica-ml-python</b> API. Some other functions will help the user to build a vDataframe from the <b>vertica-ml-python</b> format (.vdf) or csv files. There is also the possibility to build the vDataframe from more complex relations using the <b>vdf_from_relation</b> function.
 
 ## Functions
 
@@ -115,6 +118,135 @@ Store a pandas DataFrame in the Vertica DB. <br>
 		Name of the table.
 </ul>
 
+### read_csv
+
+```
+read_csv(
+			 path: str, 
+			 cursor, 
+			 schema: str = 'public', 
+			 table_name: str = '', 
+			 delimiter: str = ',', 
+			 header_names: list = [],
+			 dtype: dict = {}, 
+			 null: str = '', 
+			 enclosed_by: str = '"', 
+			 escape: str = '\\', 
+			 skip: int = 1, 
+			 genSQL: bool = False,
+			 return_dlist: bool = False,
+			 parse_n_lines: int = -1)
+```
+Read a csv file and store it in the Vertica Database. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>path: </b> &#60;str&#62; <br>
+		Path to the csv file.
+	<li> <b>cursor: </b> &#60;object&#62; <br>
+		Database Cursor.
+	<li> <b>schema: </b> &#60;str&#62;, optional <br>
+		Schema used to store the csv file.
+	<li> <b>table_name: </b> &#60;str&#62;, optional <br>
+		Table name used to store the csv file.
+	<li> <b>delimiter: </b> &#60;str&#62;, optional <br>
+		Delimiter used to parse the file.
+	<li> <b>header_names: </b> &#60;list&#62;, optional <br>
+		List with the columns name (to use if the csv file has no header).
+	<li> <b>dtype: </b> &#60;dict&#62;, optional <br>
+	 	Dictionary of all the columns types (it is used if header_names is defined). It makes the loading process faster as the parser has not to identify the types. 
+	<li> <b>null:</b> &#60;str&#62;, optional <br>
+		How the null elements are encoded.
+	<li> <b>enclosed_by:</b> &#60;str&#62;, optional <br>
+		How the text elements are enclosed.
+	<li> <b>escape:</b> &#60;str&#62;, optional <br>
+		How the escape is encoded.
+	<li> <b>skip:</b> &#60;positive int&#62;, optional <br>
+		Number of elements to skip.
+	<li> <b>genSQL:</b> &#60;bool&#62;, optional <br>
+		Generate the SQL used to create the table.
+	<li> <b>return_dlist:</b> &#60;bool&#62;, optional <br>
+		Return a dictionary of the columns names and their respective types. Do not store the csv file in the Database. This parameter can be useful if we want to be sure that the parser guessed the right types.
+	<li> <b>parse_n_lines:</b> &#60;int&#62;, optional <br>
+		The parser will only parse a limited number of lines to guess the types. This parameter must be used if the file volume is big.
+</ul>
+
+<b>Returns</b> 
+
+The Virtual Dataframe of the new relation.  <br>
+
+<b>Example</b> <br>
+
+```
+from vertica_ml_python.vdataframe import read_csv
+titanic = read_csv('titanic.csv', cur)
+
+# Output
+       cabin       sex    pclass    embarked   
+0    C22 C26    female         1           S   
+1    C22 C26      male         1           S   
+2    C22 C26    female         1           S   
+3        A36      male         1           S   
+4       None      male         1           C   
+...      ...       ...       ...         ...   
+     parch         fare                                      name   
+0        2    151.55000              Allison, Miss. Helen Loraine   
+1        2    151.55000      Allison, Mr. Hudson Joshua Creighton   
+2        2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...   
+3        0      0.00000                    Andrews, Mr. Thomas Jr   
+4        0     49.50420                   Artagaveytia, Mr. Ramon   
+...    ...          ...                                       ...   
+Name: titanic, Number of rows: 1234, Number of columns: 14
+```
+
+### read_vdf
+
+```
+read_vdf(path: str, cursor)
+```
+Read a vdf file and load the corresponding vDataframe. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>path: </b> &#60;str&#62; <br>
+		Path to the csv file.
+	<li> <b>cursor: </b> &#60;object&#62; <br>
+		Database Cursor.
+</ul>
+
+<b>Returns</b> 
+
+The Virtual Dataframe corresponding to the one described in the vdf file.  <br>
+
+<b>Example</b> <br>
+
+```
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic.to_vdf('titanic')
+from vertica_ml_python.vdataframe import read_vdf
+titanic = read_vdf('titanic.vdf', cur)
+
+# Output
+       cabin       sex    pclass    embarked   
+0    C22 C26    female         1           S   
+1    C22 C26      male         1           S   
+2    C22 C26    female         1           S   
+3        A36      male         1           S   
+4       None      male         1           C   
+...      ...       ...       ...         ...   
+     parch         fare                                      name   
+0        2    151.55000              Allison, Miss. Helen Loraine   
+1        2    151.55000      Allison, Mr. Hudson Joshua Creighton   
+2        2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...   
+3        0      0.00000                    Andrews, Mr. Thomas Jr   
+4        0     49.50420                   Artagaveytia, Mr. Ramon   
+...    ...          ...                                       ...   
+Name: titanic, Number of rows: 1234, Number of columns: 14
+```
+
 ### to_tablesample
 
 ```
@@ -145,6 +277,49 @@ to_tablesample('SELECT age, survived FROM titanic LIMIT 5', cur)
 3    39.000           0  
 4    71.000           0  
 Name: Sample, Number of rows: 5, Number of columns: 2
+```
+
+### vdf_from_relation
+
+```
+vdf_from_relation(
+				relation: str, 
+				name: str = "VDF", 
+				cursor = None, 
+				dsn: str = "")
+```
+Build a vDataframe using the defined relation. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>relation: </b> &#60;str&#62; <br>
+		SQL Relation.
+	<li> <b>name: </b> &#60;str&#62;, optional <br>
+		Name of the new vDataframe.
+	<li> <b>cursor: </b> &#60;object&#62;, optional <br>
+		Database Cursor.
+	<li> <b>dsn: </b> &#60;str&#62;, optional <br>
+		Database DSN.
+</ul>
+
+<b>Returns</b> 
+
+The vDataframe of the input relation.  <br>
+
+<b>Example</b> <br>
+
+```
+from vertica_ml_python.vdataframe import vdf_from_relation
+relation = "((SELECT 2 AS x, 1 AS y) UNION ALL (SELECT 10 AS x, 4 AS y) UNION ALL (SELECT 10 AS x, 5 AS y)) z"
+vdf = vdf_from_relation(relation, dsn = "VerticaDSN")
+
+# Output
+      x    y  
+0     2    1  
+1    10    4  
+2    10    5  
+Name: VDF, Number of rows: 3, Number of columns: 2
 ```
 
 ### vertica_cursor
