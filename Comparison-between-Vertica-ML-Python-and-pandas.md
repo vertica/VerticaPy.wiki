@@ -25,7 +25,7 @@ If the data is inside a Vertica database, no operation is needed. In the other c
 
 The data must be loaded in memory. It can take a lot of time depending on where the data is. To give a first idea, you can see the following result.
 
-```
+```python
 # Using 35M of rows (the whole dataset) - Less than 4Gb
 start_time = time.time()
 expedia_df = pandas.read_sql("SELECT * FROM expedia_train", conn)
@@ -58,7 +58,7 @@ We can notice the complexity of in-memory processing when reaching Big Data. Bes
 ### vertica-ml-python
 
 The size of a vDataframe will never exceed some kilo bytes.
-```
+```python
 print(expedia.memory_usage())
 
 # Output
@@ -68,7 +68,7 @@ print(expedia.memory_usage())
 ### pandas
 
 The size of a <b>pandas.Dataframe</b> will be proportional to the dataset volume.
-```
+```python
 print(sys.getsizeof(expedia_df))
 
 # Output
@@ -83,7 +83,7 @@ More than a GB of memory is used. We can imagine the impact in our personal mach
 
 Let's start with <b>vertica-ml-python</b>:
 
-```
+```python
 # Using 35M of rows (the whole dataset)
 #
 # describe
@@ -152,7 +152,7 @@ print(time.time() - start_time)
 
 And now <b>pandas</b>:
 
-```
+```python
 # Using 35M of rows (the whole dataset)
 #
 # describe
