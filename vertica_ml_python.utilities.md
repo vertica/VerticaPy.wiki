@@ -121,21 +121,20 @@ Store a pandas DataFrame in the Vertica DB. <br>
 ### read_csv
 
 ```
-read_csv(
-			 path: str, 
-			 cursor, 
-			 schema: str = 'public', 
-			 table_name: str = '', 
-			 delimiter: str = ',', 
-			 header_names: list = [],
-			 dtype: dict = {}, 
-			 null: str = '', 
-			 enclosed_by: str = '"', 
-			 escape: str = '\\', 
-			 skip: int = 1, 
-			 genSQL: bool = False,
-			 return_dlist: bool = False,
-			 parse_n_lines: int = -1)
+read_csv(path: str, 
+		 cursor, 
+		 schema: str = 'public', 
+		 table_name: str = '', 
+		 delimiter: str = ',', 
+		 header_names: list = [],
+		 dtype: dict = {}, 
+		 null: str = '', 
+		 enclosed_by: str = '"', 
+		 escape: str = '\\', 
+		 skip: int = 1, 
+		 genSQL: bool = False,
+		 return_dlist: bool = False,
+		 parse_n_lines: int = -1)
 ```
 Read a csv file and store it in the Vertica Database. <br>
 
@@ -282,11 +281,10 @@ Name: Sample, Number of rows: 5, Number of columns: 2
 ### vdf_from_relation
 
 ```
-vdf_from_relation(
-				relation: str, 
-				name: str = "VDF", 
-				cursor = None, 
-				dsn: str = "")
+vdf_from_relation(relation: str, 
+				  name: str = "VDF", 
+				  cursor = None, 
+				  dsn: str = "")
 ```
 Build a vDataframe using the defined relation. <br>
 
