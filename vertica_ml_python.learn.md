@@ -102,7 +102,7 @@ Create a DBSCAN object by using the DBSCAN algorithm as defined by Martin Ester,
 
 <b>initialization</b> 
 
-```
+```python
 class DBSCAN(name: str, 
 	     cursor, 
 	     eps: float = 0.5,
@@ -129,7 +129,7 @@ class DBSCAN(name: str,
  
 The DBSCAN object has four main methods:
  
- ```
+ ```python
 # Fit the model with the input columns
 def fit(self, input_relation: str, X: list, key_columns: list = [], index = "") 
 
@@ -149,14 +149,14 @@ The index parameter (name of the primary key column in the relation) of the 'fit
 
 The DBSCAN object has two main attributes:
 
-```
+```python
 self.n_cluster # Number of clusters
 self.n_noise # Number of elements considered as noise by the algorithm
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python import vDataframe
 from vertica_ml_python.learn.cluster import DBSCAN
 
@@ -191,7 +191,7 @@ Create a KMEANS object by using the Vertica Highly Distributed and Scalable KMEA
 
 <b>initialization</b>
 
-```
+```python
 class KMEANS(name: str,
 	     cursor,
 	     n_cluster: int = 8,
@@ -222,7 +222,7 @@ class KMEANS(name: str,
  
  The KMeans object has four main methods:
  
- ```
+ ```python
 # Add the cluster prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "")
 
@@ -240,14 +240,14 @@ def plot(self)
 
 The KMEANS object has two main attributes:
 
-```
+```python
 self.cluster_centers # Position of the cluster centers
 self.metrics # Different metrics to evaluate the model
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.cluster import KMeans
 
 # We can build the model
@@ -277,21 +277,21 @@ Many datasets are available to learn some Data Science basics or to test the API
 
 ### load_iris
 
-```
+```python
 load_iris(cursor, schema: str = 'public', name = 'iris')
 ```
 Load and store the Iris Dataset (Classification, Regression and Clustering).
 
 ### load_smart_meters
 
-```
+```python
 load_smart_meters(cursor, schema: str = 'public', name = 'iris')
 ```
 Load and store the Iris Dataset Smart Meter Dataset (Time series and Clustering).
 
 ### load_titanic
 
-```
+```python
 load_titanic(cursor, schema: str = 'public', name = 'iris')
 ```
 
@@ -299,7 +299,7 @@ Load and store the Titanic Dataset (Classification and Regression).
 
 ### load_winequality
 
-```
+```python
 load_winequality(cursor, schema: str = 'public', name = 'iris')
 ```
 
@@ -313,7 +313,7 @@ Create a PCA object by using the Vertica Highly Distributed and Scalable PCA on 
 
 <b>initialization</b>
 
-```
+```python
 class PCA(name: str,
 	  cursor,
 	  n_components: int = 0,
@@ -340,7 +340,7 @@ class PCA(name: str,
  
  The PCA object has 3 methods:
  
- ```
+ ```python
 # Drop the model from the DB
 def drop(self)
 
@@ -355,7 +355,7 @@ def to_vdf(self, n_components: int = 0,  cutoff: float = 1, key_columns: list = 
 
 The PCA object has only 3 attributes:
 
-```
+```python
 self.components # The principal components
 self.explained_variance # The information about singular values found.
 self.mean # The information about columns from the input relation used for creating the PCA model
@@ -363,7 +363,7 @@ self.mean # The information about columns from the input relation used for creat
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.decomposition import PCA
 
 # We can build the model
@@ -404,7 +404,7 @@ Create a SVD object by using the Vertica Highly Distributed and Scalable SVD on 
 
 <b>initialization</b>
 
-```
+```python
 class SVD(name: str,
 	  cursor,
           n_components: int = 0,
@@ -428,7 +428,7 @@ class SVD(name: str,
  
  The SVD object has 3 methods:
  
- ```
+ ```python
 # Drop the model from the DB
 def drop(self)
 
@@ -443,14 +443,14 @@ def to_vdf(self, n_components: int = 0,  cutoff: float = 1, key_columns: list = 
 
 The SVD object has only 2 attributes:
 
-```
+```python
 self.singular_values # The right singular vectors.
 self.explained_variance # The information about singular values found.
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.decomposition import SVD
 
 # We can build the model
@@ -494,7 +494,7 @@ Create a RandomForestClassifier object by using the Vertica Highly Distributed a
 
 <b>initialization</b>
 
-```
+```python
 class RandomForestClassifier(name: str,
 		             cursor,
 		             n_estimators: int = 10,
@@ -536,7 +536,7 @@ class RandomForestClassifier(name: str,
  
  The RandomForestClassifier object has many methods:
  
- ```
+ ```python
 # Add the RF prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "", cutoff: float = 0.5)
 
@@ -584,13 +584,13 @@ def score(self, pos_label = None, cutoff: float = 0.5, method: str = "accuracy")
 
 The RandomForestClassifier object has only one attribute:
 
-```
+```python
 self.classes # The response column classes 
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.ensemble import RandomForestClassifier
 
 # We can build the model
@@ -623,7 +623,7 @@ model.plot_tree(pic_path = "tree0.png")
 
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/tree0.png" width="850" /></p>
 
-```
+```python
 # We can also look at the Iris-virginica ROC curve
 model.roc_curve(pos_label = 'Iris-virginica')
 ```
@@ -636,7 +636,7 @@ Create a RandomForestRegressor object by using the Vertica Highly Distributed an
 
 <b>initialization</b>
 
-```
+```python
 class RandomForestRegressor(name: str,
 		            cursor,
 		            n_estimators: int = 10,
@@ -678,7 +678,7 @@ class RandomForestRegressor(name: str,
  
  The RandomForestRegressor object has many methods:
  
- ```
+ ```python
 # Add the RF prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "")
 
@@ -712,7 +712,7 @@ def score(self, method: str = "r2")
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.ensemble import RandomForestRegressor
 
 # We can build the model
@@ -775,7 +775,7 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 
 <b>initialization</b>
 
-```
+```python
 def LinearRegression(name: str,
 		     cursor,
 		     tol: float = 1e-4, 
@@ -790,7 +790,7 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 
 <b>initialization</b>
 
-```
+```python
 class ElasticNet(name: str,
 		 cursor,
 		 penalty: str = 'ENet', 
@@ -826,7 +826,7 @@ class ElasticNet(name: str,
  
  The ElasticNet object has many methods:
  
- ```
+ ```python
 # Add the ElasticNet prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "")
 
@@ -856,13 +856,13 @@ def score(self, method: str = "r2")
 
 The ElasticNet object has only one attribute:
 
-```
+```python
 self.coef # Informations about the model coefficients
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.linear_model import ElasticNet
 
 # We can build the model
@@ -893,7 +893,7 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 
 <b>initialization</b>
 
-```
+```python
 def Lasso(name: str,
 	  cursor,
 	  tol: float = 1e-4, 
@@ -907,7 +907,7 @@ Create a LogisticRegression object by using the Vertica Highly Distributed and S
 
 <b>initialization</b>
 
-```
+```python
 class LogisticRegression(name: str,
 		         cursor,
 		         penalty: str = 'L2', 
@@ -941,7 +941,7 @@ class LogisticRegression(name: str,
  
  The LogisticRegression object has many methods:
  
- ```
+ ```python
 # Add the LogisticRegression prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "", cutoff: float = 0.5)
 
@@ -983,13 +983,13 @@ def score(self, cutoff: float = 0.5, method: str = "accuracy")
 
 The LogisticRegression object has only one attribute:
 
-```
+```python
 self.coef # Informations about the model coefficients
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python import vDataframe
 from vertica_ml_python.learn.linear_model import LogisticRegression
 
@@ -1025,7 +1025,7 @@ model.plot()
 
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/Logit.png" width="400" /></p>
 
-```
+```python
 # We can build a new model
 model.drop()
 model.fit("iris_dummy", ["PetalLengthCm", "PetalWidthCm",  "SepalLengthCm", "SepalWidthCm"], "Species_0")
@@ -1043,7 +1043,7 @@ Create a ElasticNet object by using the Vertica Highly Distributed and Scalable 
 
 <b>initialization</b>
 
-```
+```python
 def Ridge(name: str,
 	  cursor,
 	  tol: float = 1e-4, 
@@ -1059,7 +1059,7 @@ Many metrics are available to evaluate a model efficiency. These functions can b
 
 #### explained_variance
 
-```
+```python
 def explained_variance(y_true: str, 
 		       y_score: str, 
 		       input_relation: str,
@@ -1069,7 +1069,7 @@ Compute the explain variance of 2 input columns.
 
 #### max_error
 
-```
+```python
 def max_error(y_true: str, 
               y_score: str, 
 	      input_relation: str,
@@ -1079,7 +1079,7 @@ Compute the max error of 2 input columns.
 
 #### median_absolute_error
 
-```
+```python
 def median_absolute_error(y_true: str, 
 		          y_score: str, 
 		          input_relation: str,
@@ -1089,7 +1089,7 @@ Compute the median absolute error of 2 input columns.
 
 #### mean_absolute_error
 
-```
+```python
 def mean_absolute_error(y_true: str, 
 		        y_score: str, 
 		        input_relation: str,
@@ -1099,7 +1099,7 @@ Compute the mean absolute error of 2 input columns.
 
 #### mean_squared_error
 
-```
+```python
 def mean_squared_error(y_true: str, 
 		       y_score: str, 
 		       input_relation: str,
@@ -1109,7 +1109,7 @@ Compute the mean squared error of 2 input columns.
 
 #### mean_squared_log_error
 
-```
+```python
 def mean_squared_log_error(y_true: str, 
 		           y_score: str, 
 		           input_relation: str,
@@ -1119,7 +1119,7 @@ Compute the mean squared log error of 2 input columns.
 
 #### regression_report
 
-```
+```python
 def regression_report(y_true: str, 
 		      y_score: str, 
 		      input_relation: str,
@@ -1129,7 +1129,7 @@ Compute different regression metrics of 2 input columns.
 
 #### r2_score
 
-```
+```python
 def r2_score(y_true: str, 
 	     y_score: str, 
 	     input_relation: str,
@@ -1141,7 +1141,7 @@ Compute the r2 score of 2 input columns.
 
 #### accuracy_score
 
-```
+```python
 def accuracy_score(y_true: str, 
 		   y_score: str, 
 		   input_relation: str,
@@ -1151,7 +1151,7 @@ Compute the accuracy of 2 input columns.
 
 #### auc
 
-```
+```python
 auc(y_true: str, 
     y_score: str, 
     input_relation: str,
@@ -1162,7 +1162,7 @@ Compute the AUC (Area Under the ROC) of 2 input columns.
 
 #### classification_report
 
-```
+```python
 classification_report(y_true: str = "", 
 		      y_score: str = "", 
 		      input_relation: str = "",
@@ -1174,7 +1174,7 @@ Compute different classification metrics of 2 input columns.
 
 #### confusion_matrix
 
-```
+```python
 confusion_matrix(y_true: str, 
 		 y_score: str, 
 		 input_relation: str,
@@ -1185,7 +1185,7 @@ Compute the Confusion Matrix of 2 input columns.
 
 #### critical_success_index
 
-```
+```python
 critical_success_index(y_true: str, 
 		       y_score: str, 
 		       input_relation: str,
@@ -1196,7 +1196,7 @@ Compute the Critical Success Index of 2 input columns.
 
 #### f1_score
 
-```
+```python
 f1_score(y_true: str, 
 	 y_score: str, 
 	 input_relation: str,
@@ -1207,7 +1207,7 @@ Compute the F1 Score of 2 input columns.
 
 #### informedness
 
-```
+```python
 informedness(y_true: str, 
 	     y_score: str, 
 	     input_relation: str,
@@ -1218,7 +1218,7 @@ Compute the Informedness of 2 input columns.
 
 #### log_loss
 
-```
+```python
 log_loss(y_true: str, 
 	 y_score: str, 
 	 input_relation: str,
@@ -1229,7 +1229,7 @@ Compute the Log Loss of 2 input columns.
 
 #### markedness
 
-```
+```python
 log_loss(y_true: str, 
 	 y_score: str, 
 	 input_relation: str,
@@ -1240,7 +1240,7 @@ Compute the Markedness of 2 input columns.
 
 #### matthews_corrcoef
 
-```
+```python
 matthews_corrcoef(y_true: str, 
 		  y_score: str, 
 		  input_relation: str,
@@ -1251,7 +1251,7 @@ Compute the Matthews Correlation Coefficient of 2 input columns.
 
 #### multilabel_confusion_matrix
 
-```
+```python
 multilabel_confusion_matrix(y_true: str, 
 		            y_score: str, 
 		            input_relation: str,
@@ -1262,7 +1262,7 @@ Compute the Confusion Matrix of 2 input columns in case of Multi Classification.
 
 #### negative_predictive_score
 
-```
+```python
 negative_predictive_score(y_true: str, 
 		          y_score: str, 
 		          input_relation: str,
@@ -1273,7 +1273,7 @@ Compute the Negative Predictive Score of 2 input columns.
 
 #### prc_auc
 
-```
+```python
 prc_auc(y_true: str, 
 	y_score: str, 
 	input_relation: str,
@@ -1284,7 +1284,7 @@ Compute the PRC AUC of 2 input columns.
 
 #### precision_score
 
-```
+```python
 precision_score(y_true: str, 
 		y_score: str, 
 		input_relation: str,
@@ -1295,7 +1295,7 @@ Compute the Precision Score of 2 input columns.
 
 #### recall_score
 
-```
+```python
 recall_score(y_true: str, 
 	     y_score: str, 
 	     input_relation: str,
@@ -1306,7 +1306,7 @@ Compute the Recall Score of 2 input columns.
 
 #### specificity_score
 
-```
+```python
 specificity_score(y_true: str, 
 		  y_score: str, 
 		  input_relation: str,
@@ -1319,7 +1319,7 @@ Compute the Specificity Score of 2 input columns.
 
 ### best_k
 
-```
+```python
 def best_k(X: list,
 	   input_relation: str,
 	   cursor,
@@ -1356,7 +1356,7 @@ Find the KMeans K by using a score threshold.
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.model_selection import best_k
 
 best_k(["PetalLengthCm", "PetalWidthCm", "SepalLengthCm", "SepalWidthCm"], "iris", cur)
@@ -1372,7 +1372,7 @@ Compute the K-Fold cross validation of an estimator.
 
 <b>initialization</b>
 
-```
+```python
 def cross_validate(estimator, 
 		   input_relation: str, 
 		   X: list, 
@@ -1408,7 +1408,7 @@ The <b>tablesample</b> type containing different metric to evaluate the estimato
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.linear_model import LogisticRegression
 from vertica_ml_python.learn.model_selection import cross_validate
 
@@ -1457,7 +1457,7 @@ std             0.0407111308106
 
 ### train_test_split
 
-```
+```python
 train_test_split(input_relation: str, cursor, test_size: float = 0.33)
 ```
 
@@ -1486,7 +1486,7 @@ Create a MultinomialNB object by using the Vertica Highly Distributed and Scalab
 
 <b>initialization</b>
 
-```
+```python
 class MultinomialNB(name: str, cursor, alpha: float = 1.0)
 ```
 
@@ -1505,7 +1505,7 @@ class MultinomialNB(name: str, cursor, alpha: float = 1.0)
  
  The MultinomialNB object has many methods:
  
- ```
+ ```python
 # Add the MultinomialNB prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "", cutoff: float = 0.5)
 
@@ -1541,13 +1541,13 @@ def score(self, pos_label = None, cutoff: float = 0.5, method: str = "accuracy")
 
 The MultinomialNB object has only one attribute:
 
-```
+```python
 self.classes # The response column classes 
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.naive_bayes import MultinomialNB
 
 # We can build the model
@@ -1585,7 +1585,7 @@ Create a KNeighborsClassifier object by using the K Nearest Neighbors Algorithm.
 
 <b>initialization</b>
 
-```
+```python
 class KNeighborsClassifier(name: str, 
 	                   cursor, 
 	                   n_neighbors: int = 20,
@@ -1609,7 +1609,7 @@ class KNeighborsClassifier(name: str,
  
 The KNeighborsClassifier object has many methods:
  
- ```
+ ```python
 # Compute different metrics to evaluate the model
 def classification_report(self, cutoff: float = 0.5, labels = [])
 
@@ -1637,7 +1637,7 @@ def score(self, pos_label = None, cutoff: float = 0.5, method: str = "accuracy")
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.neighbors import KNeighborsClassifier
 
 # We can build the model
@@ -1681,7 +1681,7 @@ Create a KNeighborsRegressor object by using the K Nearest Neighbors Algorithm. 
 
 <b>initialization</b>
 
-```
+```python
 class KNeighborsRegressor(name: str, 
 	                  cursor, 
 	                  n_neighbors: int = 20,
@@ -1705,7 +1705,7 @@ class KNeighborsRegressor(name: str,
  
 The KNeighborsRegressor object has four main methods:
  
- ```
+ ```python
 # Save a table or a view in the DB corresponding to the model predictions for all the classes
 def deploy_to_DB(self, name: str, view: bool = True)
 
@@ -1721,7 +1721,7 @@ def score(self, method: str = "r2")
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.neighbors import KNeighborsRegressor
 
 # We can build the model
@@ -1747,7 +1747,7 @@ Create a NearestCentroid object by using the K Nearest Centroid Algorithm. This 
 
 <b>initialization</b>
 
-```
+```python
 class NearestCentroid(name: str, 
 	              cursor, 
 	              n_neighbors: int = 20,
@@ -1769,7 +1769,7 @@ class NearestCentroid(name: str,
  
 The NearestCentroid object has many methods:
  
- ```
+ ```python
 # Compute different metrics to evaluate the model
 def classification_report(self, cutoff: float = 0.5, labels = [])
 
@@ -1799,14 +1799,14 @@ def score(self, pos_label = None, cutoff: float = 0.5, method: str = "accuracy")
 
 The NearestCentroid object has two main attributes:
 
-```
+```python
 self.centroids # Information on the different centroids
 self.classes # The response column classes
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.neighbors import NearestCentroid
 
 # We can build the model
@@ -1849,7 +1849,7 @@ Create a LocalOutlierFactor object by using the Local Outlier Factor algorithm a
 
 <b>initialization</b>
 
-```
+```python
 class LocalOutlierFactor(name: str, 
 	                 cursor, 
 	                 n_neighbors: int = 20,
@@ -1873,7 +1873,7 @@ class LocalOutlierFactor(name: str,
  
 The LocalOutlierFactor object has five main methods:
  
- ```
+ ```python
 # Fit the model with the input columns
 def fit(self, input_relation: str, X: list, key_columns: list = [], index = "") 
 
@@ -1893,13 +1893,13 @@ The index parameter (name of the primary key column in the relation) of the 'fit
 
 The LocalOutlierFactor object has one main attribute:
 
-```
+```python
 self.n_errors # Number of errors
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python import vDataframe
 from vertica_ml_python.learn.neighbors import LocalOutlierFactor
 
@@ -1931,7 +1931,7 @@ model.plot()
 
 ### elbow
 
-```
+```python
 def elbow(X: list,
 	  input_relation: str,
 	  cursor,
@@ -1965,7 +1965,7 @@ Draw the Elbow Curve. This curve is helpful to find the number of clusters of a 
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.plot import elbow
 
 # We can build the model
@@ -1976,7 +1976,7 @@ elbow(["PetalLengthCm", "SepalWidthCm", "SepalLengthCm"], "iris", cur)
 
 ### lift_chart
 
-```
+```python
 def lift_chart(y_true: str, 
 	       y_score: str, 
 	       input_relation: str,
@@ -2006,7 +2006,7 @@ Draw the Lift Curve.
 
 ### prc_curve
 
-```
+```python
 def prc_curve(y_true: str, 
 	      y_score: str, 
 	      input_relation: str,
@@ -2036,7 +2036,7 @@ Draw the PRC Curve.
 
 ### roc_curve
 
-```
+```python
 def roc_curve(y_true: str, 
 	      y_score: str, 
 	      input_relation: str,
@@ -2068,7 +2068,7 @@ Draw the ROC Curve.
 
 ### Balance
 
-```
+```python
 def Balance(name: str, 
 	    input_relation: str, 
 	    cursor, 
@@ -2105,7 +2105,7 @@ Create a CountVectorizer object which creates the dictionary of the different te
 
 <b>initialization</b>
 
-```
+```python
 class CountVectorizer(name: str,
 		      cursor,
 		      lowercase: bool = True,
@@ -2141,7 +2141,7 @@ class CountVectorizer(name: str,
  
  The CountVectorizer object has 3 methods:
  
- ```
+ ```python
 # Drop the text index
 def drop(self)
 
@@ -2156,14 +2156,14 @@ def to_vdf(self)
 
 The CountVectorizer object has two attributes:
 
-```
+```python
 self.stop_words # The words not added to the vocabulary because of some parameters
 self.vocabulary # The final vocabulary
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.preprocessing import CountVectorizer
 
 # We can build the model
@@ -2190,7 +2190,7 @@ Create a Normalizer object which can be used to normalize the data.
 
 <b>initialization</b>
 
-```
+```python
 class Normalizer(name: str, cursor, method: str = "zscore")
 ```
 
@@ -2209,7 +2209,7 @@ class Normalizer(name: str, cursor, method: str = "zscore")
  
  The Normalizer object has 3 methods:
  
- ```
+ ```python
 # Drop the model from the DB
 def drop(self)
 
@@ -2224,13 +2224,13 @@ def to_vdf(self, reverse = False)
 
 The Normalizer object has only one attribute:
 
-```
+```python
 self.param # The information about columns used to normalize the data.
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.decomposition import Normalizer
 
 # We can build the model
@@ -2265,7 +2265,7 @@ Create a OneHotEncoder object which can be used to encode the data using dummies
 
 <b>initialization</b>
 
-```
+```python
 class OneHotEncoder(name: str,
 		    cursor, 
 		    extra_levels: dict = {},
@@ -2292,7 +2292,7 @@ class OneHotEncoder(name: str,
  
  The OneHotEncoder object has 3 methods:
  
- ```
+ ```python
 # Drop the model from the DB
 def drop(self)
 
@@ -2307,13 +2307,13 @@ def to_vdf(self, reverse = False)
 
 The OneHotEncoder object has only one attribute:
 
-```
+```python
 self.param # The information about columns used to get the data dummies.
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.decomposition import OneHotEncoder
 
 # We can build the model
@@ -2351,7 +2351,7 @@ Create a LinearSVC object by using the Vertica Highly Distributed and Scalable S
 
 <b>initialization</b>
 
-```
+```python
 class LinearSVC(name: str,
 		cursor,
 		tol: float = 1e-4, 
@@ -2390,7 +2390,7 @@ class LinearSVC(name: str,
  
  The LinearSVC object has many methods:
  
- ```
+ ```python
 # Add the LinearSVC prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "", cutoff: float = 0.5)
 
@@ -2432,13 +2432,13 @@ def score(self, cutoff: float = 0.5, method: str = "accuracy")
 
 The LinearSVC object has only one attribute:
 
-```
+```python
 self.coef # Informations about the model coefficients
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python import vDataframe
 from vertica_ml_python.learn.svm import LinearSVC
 
@@ -2457,7 +2457,7 @@ model.lift_chart()
 
 <p align="center"><img src="https://github.com/vertica/Vertica-ML-Python/blob/master/img/Lift.png" width="400" /></p>
 
-```
+```python
 # We can also draw the model
 model.plot()
 ```
@@ -2470,7 +2470,7 @@ Create a LinearSVR object by using the Highly Distributed and Scalable SVM on th
 
 <b>initialization</b>
 
-```
+```python
 class LinearSVR(name: str,
 		cursor,
 		tol: float = 1e-4, 
@@ -2509,7 +2509,7 @@ class LinearSVR(name: str,
  
  The LinearSVR object has many methods:
  
- ```
+ ```python
 # Add the LinearSVR prediction in a vDataframe
 def add_to_vdf(self, vdf, name: str = "")
 
@@ -2539,13 +2539,13 @@ def score(self, method: str = "r2")
 
 The LinearSVR object has only one attribute:
 
-```
+```python
 self.coef # Informations about the model coefficients
 ```
 
 <b>Example</b> 
 
-```
+```python
 from vertica_ml_python.learn.svm import LinearSVR
 
 # We can build the model
@@ -2579,7 +2579,7 @@ The four following algorithm have the same methods and attributes than the Rando
 
 ### DecisionTreeClassifier
 
-```
+```python
 def DecisionTreeClassifier(name: str,
 			   cursor,
 			   max_features = "auto",
@@ -2593,7 +2593,7 @@ Single Decision Tree Classifier.
 
 ### DecisionTreeRegressor
 
-```
+```python
 def DecisionTreeRegressor(name: str,
 			  cursor,
 			  max_features = "auto",
@@ -2602,19 +2602,19 @@ def DecisionTreeRegressor(name: str,
 			  min_samples_leaf: int = 1,
 			  min_info_gain: float = 0.0,
 			  nbins: int = 32)
-```
+```python
 Single Decision Tree Regressor.
 
 ### DummyTreeClassifier
 
-```
+```python
 def DummyTreeClassifier(name: str, cursor)
 ```
 Dummy Tree Classifier. This classifier learns by heart the training data.
 
 ### DummyTreeRegressor
 
-```
+```python
 def DummyTreeRegressor(name: str, cursor)
 ```
 Dummy Tree Regressor. This regressor learns by heart the training data. <br> 
