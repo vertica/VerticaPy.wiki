@@ -20,7 +20,7 @@ Other libraries can be used as <b>anytree</b> for tree visualization or <b>sqlpa
 
 ## Installation
 To install <b>vertica-ml-python</b>, you can use the pip command:
-```
+```shell
 root@ubuntu:~$ pip3 install vertica_ml_python
 ```
 You can also drag and drop the <b>vertica_ml_python</b> folder in the <b>site-package</b> folder of the Python framework. In the MAC environment, you can find it in: <br> <b>/Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages</b> <br>
@@ -28,7 +28,7 @@ You can also drag and drop the <b>vertica_ml_python</b> folder in the <b>site-pa
 Another way is to call the library from where it is located. <br>
 
 You can then import each library element using the usual Python syntax.
-```
+```python
 # to import the vDataframe
 from vertica_ml_python import vDataframe
 # to import the Logistic Regression
@@ -44,7 +44,7 @@ This step is useless if <b>vertica-python</b> or <b>pyodbc</b> is already instal
 ### ODBC
 
 To connect to the database, the user can use an ODBC connection to the Vertica database. <b>vertica-python</b> and <b>pyodbc</b> provide a cursor that will point to the database. It will be used by the <b>vertica-ml-python</b> to create all the different objects.
-```
+```python
 #
 # vertica_python
 #
@@ -82,7 +82,7 @@ cur = pyodbc.connect(dsn).cursor()
 ### JDBC
 
 The user can also use a JDBC connection to the Vertica Database. 
-```
+```python
 import jaydebeapi
 
 uid = "dbadmin"
