@@ -1783,7 +1783,7 @@ Fill the missing values using the input methods. If the parameters val and metho
 	<li> <b>val: </b> &#60;dict&#62;, optional <br>
 		Dictionary of columns with the constant value used to fill their missing values.
 	<li> <b>method: </b> &#60;dict&#62;, optional <br>
-		Dictionary of columns with the method used to fill their missing values. The method can be in [avg | median | mode]. For more flexibility, use the method <b>fillna</b> of the vColumn. 
+		Dictionary of columns with the method used to fill their missing values. The method can be in [avg | median | mode]. For more flexibility, use the method <b>fillna</b> of the Virtual Column. 
 	<li> <b>numeric_only: </b> &#60;bool&#62;, optional <br>
 		If true, only the numerical columns will be filled
 </ul>
@@ -3859,18 +3859,20 @@ When the vDataframe is created, it will creates as many vColumn as there are col
 	<li> <b>transformations</b>: list of all the Virtual Column transformations.
 </ul>
 
+The vColumn will be represented by vDataframe[] as they are the Virtual Dataframe main attributes.
+
 ### methods
 
 #### abs
 
 ```
-vColumn.abs(self)
+vDataframe[].abs(self)
 ```
 Apply the abs function to the column elements. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -3902,7 +3904,7 @@ Name: x, Number of rows: 4, dtype: int
 #### add
 
 ```
-vColumn.add(self, x: float)
+vDataframe[].add(self, x: float)
 ```
 Add a float to the column elements. <br>
 
@@ -3915,7 +3917,7 @@ Add a float to the column elements. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -3947,7 +3949,7 @@ Name: x, Number of rows: 4, dtype: int
 #### add_copy
 
 ```
-vColumn.add_copy(self, name: str)
+vDataframe[].add_copy(self, name: str)
 ```
 Add a column copy to the vDataframe. <br>
 
@@ -3991,7 +3993,7 @@ Name: VDF, Number of rows: 4, Number of columns: 2
 #### add_prefix
 
 ```
-vColumn.add_prefix(self, prefix: str)
+vDataframe[].add_prefix(self, prefix: str)
 ```
 Add a prefix to each of the column element. <br>
 
@@ -4004,7 +4006,7 @@ Add a prefix to each of the column element. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4036,7 +4038,7 @@ Name: x, Number of rows: 4, dtype: varchar(25)
 #### add_suffix
 
 ```
-vColumn.add_suffix(self, suffix: str)
+vDataframe[].add_suffix(self, suffix: str)
 ```
 Add a suffix to each of the column element. <br>
 
@@ -4049,7 +4051,7 @@ Add a suffix to each of the column element. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4129,7 +4131,7 @@ Apply the input function to the column. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4156,7 +4158,7 @@ Name: VDF, Number of rows: 2, Number of columns: 2
 #### astype
 
 ```
-vColumn.astype(self, dtype: str)
+vDataframe[].astype(self, dtype: str)
 ```
 Convert the column to a new data type. <br>
 
@@ -4169,7 +4171,7 @@ Convert the column to a new data type. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4191,7 +4193,7 @@ varchar(3)
 #### avg / mean
 
 ```
-vColumn.avg(self)
+vDataframe[].avg(self)
 ```
 Returns the column average. <br>
 
@@ -4209,7 +4211,7 @@ titanic["age"].avg()
 #### bar
 
 ```
-vColumn.bar(self,
+vDataframe[].bar(self,
 	    method: str = "density",
 	    of: str = "",
 	    max_cardinality: int = 6,
@@ -4241,7 +4243,7 @@ Draw the column bar chart. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4256,7 +4258,7 @@ titanic["fare"].bar()
 #### boxplot
 
 ```
-vColumn.boxplot(self, 
+vDataframe[].boxplot(self, 
 		by: str = "", 
 		h: float = 0, 
 		max_cardinality: int = 8, 
@@ -4279,7 +4281,7 @@ Draw the column boxplot. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4300,7 +4302,7 @@ titanic["age"].boxplot(by = "pclass")
 #### category
 
 ```
-vColumn.category(self)
+vDataframe[].category(self)
 ```
 Returns the column category. <br>
 
@@ -4318,7 +4320,7 @@ text
 #### clip
 
 ```
-vColumn.clip(self, lower = None, upper = None)
+vDataframe[].clip(self, lower = None, upper = None)
 ```
 Clip the data by transforming the values lesser than the lower bound to the lower bound itself and the values higher than the upper bound to the upper bound itself. The column will be transformed. <br>
 
@@ -4333,7 +4335,7 @@ Clip the data by transforming the values lesser than the lower bound to the lowe
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4364,7 +4366,7 @@ Name: x, Number of rows: 4, dtype: int
 #### count
 
 ```
-vColumn.count(self)
+vDataframe[].count(self)
 ```
 Returns the column count (number of non-NULL elements). <br>
 
@@ -4382,7 +4384,7 @@ titanic["age"].count()
 #### date_part
 
 ```
-vColumn.date_part(self, field: str)
+vDataframe[].date_part(self, field: str)
 ```
 Extract a specific field from the column (only if the column is a timestamp). The column will be transformed. <br>
 
@@ -4395,7 +4397,7 @@ Extract a specific field from the column (only if the column is a timestamp). Th
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4429,7 +4431,7 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 3
 #### decode
 
 ```
-vColumn.decode(self, values: dict, others = None)
+vDataframe[].decode(self, values: dict, others = None)
 ```
 Encode the data using the input bijection. <br>
 
@@ -4444,7 +4446,7 @@ Encode the data using the input bijection. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4479,7 +4481,7 @@ Name: sex, Number of rows: 1234, dtype: int
 #### density
 
 ```
-vColumn.density(self,
+vDataframe[].density(self,
 		a = None,
 	        kernel: str = "gaussian",
 		smooth: int = 200,
@@ -4503,7 +4505,7 @@ Draw the column density plot. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4518,7 +4520,7 @@ titanic["age"].density()
 #### describe
 
 ```
-vColumn.describe(method: str = "auto", max_cardinality: int = 6)
+vDataframe[].describe(method: str = "auto", max_cardinality: int = 6)
 ```
 Summarise the column with mathematical information. <br>
 
@@ -4579,7 +4581,7 @@ unique             3
 #### distinct
 
 ```
-vColumn.distinct(self)
+vDataframe[].distinct(self)
 ```
 Returns all the columns distinct elements. <br>
 
@@ -4597,7 +4599,7 @@ titanic["pclass"].distinct()
 #### divide / div
 
 ```
-vColumn.divide(self, x: float)
+vDataframe[].divide(self, x: float)
 ```
 Div the column by a float. <br>
 
@@ -4610,7 +4612,7 @@ Div the column by a float. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4642,7 +4644,7 @@ Name: x, Number of rows: 4, dtype: numeric(36,18)
 #### donut
 
 ```
-vColumn.donut(self,
+vDataframe[].donut(self,
 	      method: str = "density",
 	      of: str = "",
 	      max_cardinality: int = 6,
@@ -4668,7 +4670,7 @@ Draw the column donut chart. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4683,7 +4685,7 @@ titanic["age"].donut()
 #### drop
 
 ```
-vColumn.drop(self)
+vDataframe[].drop(self)
 ```
 Drop the column from the vDataframe. <br>
 
@@ -4718,13 +4720,13 @@ Name: y, Number of rows: 3, dtype: int
 #### dropna
 
 ```
-vColumn.dropna(self)
+vDataframe[].dropna(self)
 ```
 Drop the elements having missing values. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4752,7 +4754,7 @@ Name: VDF, Number of rows: 2, Number of columns: 2
 #### drop_outliers
 
 ```
-vColumn.drop_outliers(self, alpha: float = 0.05)
+vDataframe[].drop_outliers(self, alpha: float = 0.05)
 ```
 Drop the columns outliers. <br>
 
@@ -4765,7 +4767,7 @@ Drop the columns outliers. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4799,7 +4801,7 @@ Name: x, Number of rows: 4, dtype: int
 #### dtype
 
 ```
-vColumn.dtype(self)
+vDataframe[].dtype(self)
 ```
 Returns the column data type. <br>
 
@@ -4834,7 +4836,7 @@ Compute the exponential moving average of the column using an input time series.
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4856,7 +4858,7 @@ sm["id0"].plot(ts = "time")
 #### equals / eq
 
 ```
-vColumn.equals(self, x)
+vDataframe[].equals(self, x)
 ```
 Verify if each element of the column is equal to the input element. <br>
 
@@ -4869,7 +4871,7 @@ Verify if each element of the column is equal to the input element. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4931,7 +4933,7 @@ Fill the missing values using the input method. If the parameters val and method
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -4985,7 +4987,7 @@ Fill the outliers using the input method. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5020,7 +5022,7 @@ Name: x, Number of rows: 6, dtype: int
 #### ge
 
 ```
-vColumn.ge(self, x: float)
+vDataframe[].ge(self, x: float)
 ```
 Verify if each element of the column is greater or equal to the input element. <br>
 
@@ -5033,7 +5035,7 @@ Verify if each element of the column is greater or equal to the input element. <
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5065,7 +5067,7 @@ Name: x, Number of rows: 4, dtype: boolean
 #### get_dummies
 
 ```
-vColumn.get_dummies(self, 
+vDataframe[].get_dummies(self, 
 		    prefix: str = "", 
 		    prefix_sep: str = "_", 
 		    drop_first: bool = False, 
@@ -5088,7 +5090,7 @@ Compute the different columns dummies and add them to the vDataframe. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5123,7 +5125,7 @@ Name: titanic, Number of rows: 1234, Number of columns: 4
 #### gt
 
 ```
-vColumn.gt(self, x: float)
+vDataframe[].gt(self, x: float)
 ```
 Verify if each element of the column is greater to the input element. <br>
 
@@ -5164,7 +5166,7 @@ Name: x, Number of rows: 4, dtype: boolean
 #### head
 
 ```
-vColumn.head(self, limit: int = 5)
+vDataframe[].head(self, limit: int = 5)
 ```
 Returns the column head. <br>
 
@@ -5200,7 +5202,7 @@ Name: fare, Number of rows: 1234, dtype: numeric(10,5)
 #### hist
 
 ```
-vColumn.hist(
+vDataframe[].hist(
 			self,
 			method: str = "density",
 			of: str = "",
@@ -5244,7 +5246,7 @@ titanic["age"].hist()
 #### isdate
 
 ```
-vColumn.isdate(self)
+vDataframe[].isdate(self)
 ```
 Returns True if the column is a date. <br>
 
@@ -5292,7 +5294,7 @@ titanic["age"].isin(val = ["18", "52"])
 #### isnum
 
 ```
-vColumn.isnum(self)
+vDataframe[].isnum(self)
 ```
 Returns True if the column is numerical. <br>
 
@@ -5310,7 +5312,7 @@ True
 #### kurtosis / kurt
 
 ```
-vColumn.kurtosis(self)
+vDataframe[].kurtosis(self)
 ```
 Returns the column unbiased kurtosis using Fisher?s definition. <br>
 
@@ -5328,13 +5330,13 @@ titanic["age"].kurt()
 #### label_encode
 
 ```
-vColumn.label_encode(self)
+vDataframe[].label_encode(self)
 ```
 Encode the column using a bijection from the different categories to [0, n - 1] (n being the number of elements). <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5369,7 +5371,7 @@ Name: embarked, Number of rows: 1234, dtype: int
 #### le
 
 ```
-vColumn.le(self, x: float)
+vDataframe[].le(self, x: float)
 ```
 Verify if each element of the column is lesser or equal to the input element. <br>
 
@@ -5382,7 +5384,7 @@ Verify if each element of the column is lesser or equal to the input element. <b
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5414,7 +5416,7 @@ Name: x, Number of rows: 4, dtype: boolean
 #### lt
 
 ```
-vColumn.lt(self, x: float)
+vDataframe[].lt(self, x: float)
 ```
 Verify if each element of the column is lesser to the input element. <br>
 
@@ -5427,7 +5429,7 @@ Verify if each element of the column is lesser to the input element. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5459,7 +5461,7 @@ Name: x, Number of rows: 4, dtype: boolean
 #### mad
 
 ```
-vColumn.mad(self)
+vDataframe[].mad(self)
 ```
 Returns the mean absolute deviation of the column. <br>
 
@@ -5477,7 +5479,7 @@ titanic["age"].mad()
 #### max
 
 ```
-vColumn.max(self)
+vDataframe[].max(self)
 ```
 Returns the column max. <br>
 
@@ -5495,7 +5497,7 @@ titanic["age"].max()
 #### mean_encode
 
 ```
-vColumn.mean_encode(self, response_column: str)
+vDataframe[].mean_encode(self, response_column: str)
 ```
 Encode the column using the average of the response column for the different categories. <br>
 
@@ -5508,7 +5510,7 @@ Encode the column using the average of the response column for the different cat
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5543,7 +5545,7 @@ Name: titanic, Number of rows: 1234, Number of columns: 2
 #### median
 
 ```
-vColumn.median(self)
+vDataframe[].median(self)
 ```
 Returns the column median. <br>
 
@@ -5561,7 +5563,7 @@ titanic["age"].median()
 #### min
 
 ```
-vColumn.min(self)
+vDataframe[].min(self)
 ```
 Returns the column min. <br>
 
@@ -5579,7 +5581,7 @@ titanic["age"].min()
 #### mod
 
 ```
-vColumn.mod(self, n: int)
+vDataframe[].mod(self, n: int)
 ```
 Apply the mod(n) function to the column elements. <br>
 
@@ -5592,7 +5594,7 @@ Apply the mod(n) function to the column elements. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5624,7 +5626,7 @@ Name: x, Number of rows: 4, dtype: int
 #### mode
 
 ```
-vColumn.mode(self, dropna: bool = True)
+vDataframe[].mode(self, dropna: bool = True)
 ```
 Returns the column mode (most occurrent element). <br>
 
@@ -5649,7 +5651,7 @@ titanic["pclass"].mode()
 #### mul
 
 ```
-vColumn.mul(self, x: float)
+vDataframe[].mul(self, x: float)
 ```
 Multiply all the column elements by a float. <br>
 
@@ -5662,7 +5664,7 @@ Multiply all the column elements by a float. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5694,7 +5696,7 @@ Name: x, Number of rows: 4, dtype: int
 #### neq
 
 ```
-vColumn.neq(self, x)
+vDataframe[].neq(self, x)
 ```
 Verify if each element of the column is not equal to the input element. <br>
 
@@ -5707,7 +5709,7 @@ Verify if each element of the column is not equal to the input element. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5739,7 +5741,7 @@ Name: x, Number of rows: 4, dtype: boolean
 #### next
 
 ```
-vColumn.next(self, order_by: list, by: list = [])
+vDataframe[].next(self, order_by: list, by: list = [])
 ```
 Replace the element of the column by the next one. <br>
 
@@ -5754,7 +5756,7 @@ Replace the element of the column by the next one. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5778,7 +5780,7 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 4
 #### normalize
 
 ```
-vColumn.normalize(self, method: str = "zscore")
+vDataframe[].normalize(self, method: str = "zscore")
 ```
 normalize the column with a specific method. <br>
 
@@ -5792,7 +5794,7 @@ normalize the column with a specific method. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -5815,7 +5817,7 @@ Name: fare, Number of rows: 1234, dtype: float
 #### numh
 
 ```
-vColumn.numh(self, method: str = "auto")
+vDataframe[].numh(self, method: str = "auto")
 ```
 Returns the interval size to convert the column to categorical using a specific method. <br>
 
@@ -5843,7 +5845,7 @@ titanic["fare"].numh()
 #### nunique
 
 ```
-vColumn.nunique(self)
+vDataframe[].nunique(self)
 ```
 Returns the column cardinality. <br>
 
@@ -5861,7 +5863,7 @@ titanic["pclass"].nunique()
 #### pct_change
 
 ```
-vColumn.pct_change(self, order_by: list, by: list = [])
+vDataframe[].pct_change(self, order_by: list, by: list = [])
 ```
 Compute the ratio between the current value and the previous one. The column will be transformed. <br>
 
@@ -5906,7 +5908,7 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 3
 #### pie
 
 ```
-vColumn.pie(self,
+vDataframe[].pie(self,
 	    method: str = "density",
 	    of: str = "",
 	    max_cardinality: int = 6,
@@ -5972,7 +5974,7 @@ Plot the time series of the column. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6006,7 +6008,7 @@ sm["val_cumsum"].plot(ts = "time", by = "id")
 #### pow
 
 ```
-vColumn.pow(self, x: float)
+vDataframe[].pow(self, x: float)
 ```
 Apply the pow(x) function to the column elements. <br>
 
@@ -6019,7 +6021,7 @@ Apply the pow(x) function to the column elements. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6051,7 +6053,7 @@ Name: x, Number of rows: 4, dtype: float
 #### prev
 
 ```
-vColumn.prev(self, order_by: list, by: list = [])
+vDataframe[].prev(self, order_by: list, by: list = [])
 ```
 Replace the element of the column by the previous one. <br>
 
@@ -6066,7 +6068,7 @@ Replace the element of the column by the previous one. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6090,7 +6092,7 @@ Name: smart_meters, Number of rows: 11844, Number of columns: 4
 #### product / prod
 
 ```
-vColumn.prod(self)
+vDataframe[].prod(self)
 ```
 Returns the column product. <br>
 
@@ -6108,7 +6110,7 @@ titanic["survived"].prod()
 #### quantile
 
 ```
-vColumn.quantile(self, x: float)
+vDataframe[].quantile(self, x: float)
 ```
 Returns the column selected quantile. <br>
 
@@ -6144,7 +6146,7 @@ vdf["x"].quantile(x = 0.1)
 #### rename
 
 ```
-vColumn.rename(self, new_name: str)
+vDataframe[].rename(self, new_name: str)
 ```
 Change the column alias. <br>
 
@@ -6157,7 +6159,7 @@ Change the column alias. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6188,7 +6190,7 @@ Name: y, Number of rows: 4, dtype: int
 #### round
 
 ```
-vColumn.round(self, n: int)
+vDataframe[].round(self, n: int)
 ```
 Round the column elements with the input integer. <br>
 
@@ -6201,7 +6203,7 @@ Round the column elements with the input integer. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6233,7 +6235,7 @@ Name: x, Number of rows: 4, dtype: numeric(6,5)
 #### sem
 
 ```
-vColumn.sem(self)
+vDataframe[].sem(self)
 ```
 Returns the column unbiased standard error of the mean. <br>
 
@@ -6251,7 +6253,7 @@ titanic["fare"].std()
 #### skewness / skew
 
 ```
-vColumn.skewness(self)
+vDataframe[].skewness(self)
 ```
 Returns the column unbiased skewness. <br>
 
@@ -6286,7 +6288,7 @@ Slice the time series. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6323,7 +6325,7 @@ Name: time, Number of rows: 11844, dtype: timestamp
 #### std
 
 ```
-vColumn.std(self)
+vDataframe[].std(self)
 ```
 Returns the column standard deviation. <br>
 
@@ -6341,7 +6343,7 @@ titanic["fare"].std()
 #### str_contains
 
 ```
-vColumn.str_contains(self, pat: str)
+vDataframe[].str_contains(self, pat: str)
 ```
 Verify if a regular expression is in each of the column elements. The column will be transformed. <br>
 
@@ -6354,7 +6356,7 @@ Verify if a regular expression is in each of the column elements. The column wil
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6389,7 +6391,7 @@ Name: name, Number of rows: 1234, dtype: boolean
 #### str_count
 
 ```
-vColumn.str_count(self, pat: str)
+vDataframe[].str_count(self, pat: str)
 ```
 Compute the number of times a regular expression is in each of the column elements. The column will be transformed. <br>
 
@@ -6402,7 +6404,7 @@ Compute the number of times a regular expression is in each of the column elemen
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6437,7 +6439,7 @@ Name: name, Number of rows: 1234, dtype: int
 #### str_extract
 
 ```
-vColumn.str_extract(self, pat: str)
+vDataframe[].str_extract(self, pat: str)
 ```
 Extract the regular expression in each of the column elements. The column will be transformed. <br>
 
@@ -6450,7 +6452,7 @@ Extract the regular expression in each of the column elements. The column will b
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6485,7 +6487,7 @@ Name: name, Number of rows: 1234, dtype: varchar(164)
 #### str_replace
 
 ```
-vColumn.str_replace(self, to_replace: str, value: str = "")
+vDataframe[].str_replace(self, to_replace: str, value: str = "")
 ```
 Replace the regular expression in each of the column elements by another value. The column will be transformed. <br>
 
@@ -6500,7 +6502,7 @@ Replace the regular expression in each of the column elements by another value. 
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6535,7 +6537,7 @@ Name: name, Number of rows: 1234, dtype: varchar(672)
 #### str_slice
 
 ```
-vColumn.str_slice(self, start: int, step: int)
+vDataframe[].str_slice(self, start: int, step: int)
 ```
 Slice the column expression. The column will be transformed. <br>
 
@@ -6581,7 +6583,7 @@ Name: name, Number of rows: 1234, dtype: varchar(20)
 #### sub
 
 ```
-vColumn.sub(self, x: float)
+vDataframe[].sub(self, x: float)
 ```
 Subtract a float from the column elements. <br>
 
@@ -6594,7 +6596,7 @@ Subtract a float from the column elements. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6626,7 +6628,7 @@ Name: x, Number of rows: 4, dtype: int
 #### sum
 
 ```
-vColumn.sum(self)
+vDataframe[].sum(self)
 ```
 Returns the column sum. <br>
 
@@ -6644,7 +6646,7 @@ titanic["fare"].sum()
 #### tail
 
 ```
-vColumn.tail(self, limit: int = 5, offset: int = 0)
+vDataframe[].tail(self, limit: int = 5, offset: int = 0)
 ```
 Returns a part of the column. The tail is not necessary the end of the object. <br>
 
@@ -6681,13 +6683,13 @@ Name: fare, Number of rows: 1234, dtype: numeric(10,5)
 #### to_enum
 
 ```
-vColumn.to_enum(self, h: float = 0)
+vDataframe[].to_enum(self, h: float = 0)
 ```
 Converts the column to categorical. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Parameters</b> 
 
@@ -6729,7 +6731,7 @@ Name: fare, Number of rows: 1234, dtype: varchar
 #### topk
 
 ```
-vColumn.topk(self, k: int = -1, dropna: bool = True)
+vDataframe[].topk(self, k: int = -1, dropna: bool = True)
 ```
 Returns the top k most occurrent column elements. <br>
 
@@ -6763,13 +6765,13 @@ titanic["pclass"].topk()
 #### to_timestamp
 
 ```
-vColumn.to_timestamp(self)
+vDataframe[].to_timestamp(self)
 ```
 Convert the column to timestamp. <br>
 
 <b>Returns</b> 
 
-The vColumn itself. <br>
+The parent vDataframe. <br>
 
 <b>Example</b> <br>
 
@@ -6796,7 +6798,7 @@ Name: x, Number of rows: 2, dtype: timestamp
 #### value_counts
 
 ```
-vColumn.value_counts(self, k: int = 30)
+vDataframe[].value_counts(self, k: int = 30)
 ```
 Returns the top k most occurrent column elements and their respective count. <br>
 
@@ -6831,7 +6833,7 @@ unique             3
 #### var
 
 ```
-vColumn.var(self)
+vDataframe[].var(self)
 ```
 Returns the column variance. <br>
 
