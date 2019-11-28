@@ -20,7 +20,7 @@ Some functions were created to simplify the process. The object tablesample stor
 
 ### drop_model
 
-```
+```python
 def drop_model(name: str, cursor)
 ```
 Drop the Vertica model. <br>
@@ -36,7 +36,7 @@ Drop the Vertica model. <br>
 
 ### drop_table
 
-```
+```python
 def drop_table(name: str, cursor)
 ```
 Drop the Vertica table. <br>
@@ -52,7 +52,7 @@ Drop the Vertica table. <br>
 
 ### drop_text_index
 
-```
+```python
 def drop_text_index(name: str, cursor)
 ```
 Drop the Vertica text index. <br>
@@ -68,7 +68,7 @@ Drop the Vertica text index. <br>
 
 ### drop_view
 
-```
+```python
 def drop_view(name: str, cursor)
 ```
 Drop the Vertica view. <br>
@@ -84,7 +84,7 @@ Drop the Vertica view. <br>
 
 ### load_model
 
-```
+```python
 def load_model(name: str, cursor, test_relation: str = "")
 ```
 Returns the model object.<br>
@@ -102,7 +102,7 @@ Returns the model object.<br>
 
 ### pandas_to_vertica
 
-```
+```python
 def pandas_to_vertica(df, cur, name: str)
 ```
 Store a pandas DataFrame in the Vertica DB. <br>
@@ -120,7 +120,7 @@ Store a pandas DataFrame in the Vertica DB. <br>
 
 ### read_csv
 
-```
+```python
 def read_csv(path: str, 
              cursor, 
 	     schema: str = 'public', 
@@ -177,7 +177,7 @@ The Virtual Dataframe of the new relation.  <br>
 
 <b>Example</b> <br>
 
-```
+```python
 from vertica_ml_python.vdataframe import read_csv
 titanic = read_csv('titanic.csv', cur)
 
@@ -201,7 +201,7 @@ Name: titanic, Number of rows: 1234, Number of columns: 14
 
 ### read_vdf
 
-```
+```python
 def read_vdf(path: str, cursor)
 ```
 Read a vdf file and load the corresponding vDataframe. <br>
@@ -221,7 +221,7 @@ The Virtual Dataframe corresponding to the one described in the vdf file.  <br>
 
 <b>Example</b> <br>
 
-```
+```python
 from vertica_ml_python.learn.datasets import load_titanic
 titanic = load_titanic(cur)
 titanic.to_vdf('titanic')
@@ -248,7 +248,7 @@ Name: titanic, Number of rows: 1234, Number of columns: 14
 
 ### to_tablesample
 
-```
+```python
 def to_tablesample(query: str, cursor, name = "Sample")
 ```
 Returns the tablesample of the query.<br>
@@ -264,7 +264,7 @@ Returns the tablesample of the query.<br>
 		Name of the tablesample.
 </ul>
 
-```
+```python
 from vertica_ml_python.utilities import to_tablesample
 to_tablesample('SELECT age, survived FROM titanic LIMIT 5', cur)
 
@@ -280,7 +280,7 @@ Name: Sample, Number of rows: 5, Number of columns: 2
 
 ### vdf_from_relation
 
-```
+```python
 def vdf_from_relation(relation: str, 
 		      name: str = "VDF", 
 		      cursor = None, 
@@ -307,7 +307,7 @@ The vDataframe of the input relation.  <br>
 
 <b>Example</b> <br>
 
-```
+```python
 from vertica_ml_python.vdataframe import vdf_from_relation
 relation = "((SELECT 2 AS x, 1 AS y) UNION ALL (SELECT 10 AS x, 4 AS y) UNION ALL (SELECT 10 AS x, 5 AS y)) z"
 vdf = vdf_from_relation(relation, dsn = "VerticaDSN")
@@ -322,7 +322,7 @@ Name: VDF, Number of rows: 3, Number of columns: 2
 
 ### vertica_cursor
 
-```
+```python
 vertica_cursor(dsn: str)
 ```
 Returns the Vertica cursor by parsing the DSN (this function will read the ODBCINI file).<br>
@@ -334,7 +334,7 @@ Returns the Vertica cursor by parsing the DSN (this function will read the ODBCI
 		Database DSN.
 </ul>
 
-```
+```python
 from vertica_ml_python.utilities import vertica_cursor
 vertica_cursor("VerticaDSN").execute("SELECT age FROM titanic LIMIT 1").fetchall()
 
@@ -348,7 +348,7 @@ The tablesample is the transition from 'Big Data' to 'Small Data'. This object w
 
 ### initialization
 
-```
+```python
 class tablesample(values: dict = {}, # Dictionary of the stored columns 
 		  dtype: dict = {}, # Dictionary of the columns types 
 		  name: str = "Sample") # Object Name
