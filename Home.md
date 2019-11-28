@@ -16,6 +16,7 @@ You can find the different elements of the Library using the following links:
   <li> <b>Documentation</b>
   <ul>
     <li> [[vertica_ml_python.vdataframe]]
+    <li> [[vertica_ml_python.vcolumn]]
     <li> [[vertica_ml_python.learn]]
   </ul>
 </ul>
