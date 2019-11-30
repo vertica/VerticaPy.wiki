@@ -23,6 +23,10 @@ To install <b>vertica-ml-python</b>, you can use the pip command:
 ```shell
 root@ubuntu:~$ pip3 install vertica_ml_python
 ```
+Or you can get a copy of the source by cloning from the Vertica-ML-Python github project and install with
+```shell
+root@ubuntu:~$ python3 setup.py install
+```
 You can also drag and drop the <b>vertica_ml_python</b> folder in the <b>site-package</b> folder of the Python framework. In the MAC environment, you can find it in: <br> <b>/Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages</b> <br>
 
 Another way is to call the library from where it is located. <br>
@@ -90,7 +94,7 @@ pwd = "XxX"
 driver = "/Library/Vertica/JDBC/vertica-jdbc-9.0.1-0.jar" #Path to JDBC Driver
 url = 'jdbc:vertica://10.211.55.14:5433/'
 name = 'com.vertica.jdbc.Driver'
-cur = jaydebeapi.connect(name,[url,uid,pwd],driver).cursor()
+cur = jaydebeapi.connect(name, [url, uid, pwd], driver).cursor()
 ```
 
 <br> 
