@@ -23,7 +23,7 @@ To install <b>vertica-ml-python</b>, you can use the pip command:
 ```shell
 root@ubuntu:~$ pip3 install vertica_ml_python
 ```
-Or you can get a copy of the source by cloning from the Vertica-ML-Python github project and install with
+Or you can get a copy of the source by cloning from the Vertica-ML-Python github project and install with:
 ```shell
 root@ubuntu:~$ python3 setup.py install
 ```
