@@ -2,6 +2,7 @@
   * [DBSCAN](#DBSCAN)
   * [KMeans](#KMeans)
 - [vertica_ml_python.learn.datasets](#vertica_ml_pythonlearndatasets)
+  * [load_amazon](#load_amazon)
   * [load_iris](#load_iris)
   * [load_smart_meters](#load_smart_meters)
   * [load_titanic](#load_titanic)
@@ -275,6 +276,13 @@ model.plot()
 
 Many datasets are available to learn some Data Science basics or to test the API. These functions will store the data in the DB using the specific schema and table name.
 
+### load_amazon
+
+```python
+load_amazon(cursor, schema: str = 'public', name = 'amazon')
+```
+Load and store the Amazon Dataset (Time Series and Regression).
+
 ### load_iris
 
 ```python
@@ -285,14 +293,14 @@ Load and store the Iris Dataset (Classification, Regression and Clustering).
 ### load_smart_meters
 
 ```python
-load_smart_meters(cursor, schema: str = 'public', name = 'iris')
+load_smart_meters(cursor, schema: str = 'public', name = 'smart_meters')
 ```
 Load and store the Iris Dataset Smart Meter Dataset (Time series and Clustering).
 
 ### load_titanic
 
 ```python
-load_titanic(cursor, schema: str = 'public', name = 'iris')
+load_titanic(cursor, schema: str = 'public', name = 'titanic')
 ```
 
 Load and store the Titanic Dataset (Classification and Regression).
@@ -300,7 +308,7 @@ Load and store the Titanic Dataset (Classification and Regression).
 ### load_winequality
 
 ```python
-load_winequality(cursor, schema: str = 'public', name = 'iris')
+load_winequality(cursor, schema: str = 'public', name = 'winequality')
 ```
 
 Load and store the Wine Quality Dataset (Classification and Regression).
