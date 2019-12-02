@@ -50,7 +50,9 @@
     + [mul](#mul)
     + [neq](#neq)
     + [next](#next)
+    + [nlargest](#nlargest)
     + [normalize](#normalize)
+    + [nsmallest](#nsmallest)
     + [numh](#numh)
     + [nunique](#nunique)
     + [pct_change](#pct_change)
@@ -986,7 +988,10 @@ Name: VDF, Number of rows: 2, Number of columns: 2
 #### drop_outliers
 
 ```python
-vDataframe[].drop_outliers(self, alpha: float = 0.05)
+vDataframe[].drop_outliers(self, 
+                           alpha: float = 0.05, 
+                           use_threshold: bool = True, 
+		           threshold: float = 4.0)
 ```
 Drop the columns outliers. <br>
 
@@ -995,6 +1000,10 @@ Drop the columns outliers. <br>
 <ul>
 	<li> <b>alpha: </b> &#60;float&#62; <br>
 		Number representing the outliers threshold. Values lesser than quantile(alpha) or greater than quantile(1-alpha) will be dropped.
+        <li> <b>use_threshold: </b> &#60;bool&#62;, optional <br>
+		Use the threshold instead of the 'alpha' parameter.
+	<li> <b>threshold: </b> &#60;float&#62;, optional <br>
+		Use the Gaussian distribution to define the outliers. After normalizing the data, if the record is greater than the threshold it will be considered as an outlier.
 </ul>
 
 <b>Returns</b> 
@@ -1200,7 +1209,11 @@ Name: x, Number of rows: 6, dtype: float
 #### fill_outliers
 
 ```python
-vDataframe.fill_outliers(self, method: str = "winsorize", alpha = 0.05)
+vDataframe.fill_outliers(self, 
+                         method: str = "winsorize", 
+                         alpha: float = 0.05,
+                         use_threshold: bool = True, 
+                         threshold: float = 4.0)
 ```
 Fill the outliers using the input method. <br>
 
@@ -1215,6 +1228,10 @@ Fill the outliers using the input method. <br>
 		mean: Replace the upper and lower outliers by their respective average. 
 	<li> <b>alpha: </b> &#60;float&#62; <br>
 		Number representing the outliers threshold. Values lesser than quantile(alpha) or greater than quantile(1-alpha) will be filled.
+       <li> <b>use_threshold: </b> &#60;bool&#62;, optional <br>
+		Use the threshold instead of the 'alpha' parameter.
+	<li> <b>threshold: </b> &#60;float&#62;, optional <br>
+		Use the Gaussian distribution to define the outliers. After normalizing the data, if the record is greater than the threshold it will be considered as an outlier.
 </ul>
 
 <b>Returns</b> 
@@ -2007,6 +2024,46 @@ sm["next"].next(order_by = ["time"], by = ["id"])
 ...                  ...          ...   ...          ...  
 Name: smart_meters, Number of rows: 11844, Number of columns: 4
 ```
+#### nlargest
+
+```python
+vDataframe.nlargest(self, n: int = 10)
+```
+Returns the n largest elements of the vDataframe sorting by a specific column. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>n: </b> &#60;int&#62;, optional <br>
+		The number of elements to consider.
+</ul>
+
+<b>Returns</b> 
+
+The <b>tablesample</b> type containing the vDataframe n largest elements (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method. <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic["fare"].nlargest
+
+#Output
+        age    body    survived      ticket                    
+0    36.000    None           1    PC 17755
+1    58.000    None           1    PC 17755 
+2    35.000    None           1    PC 17755 
+           cabin       sex    pclass    embarked    parch         fare   
+0    B51 B53 B55      male         1           C        1    512.32920   
+1    B51 B53 B55    female         1           C        1    512.32920   
+2           B101      male         1           C        0    512.32920   
+                                       name    boat    sibsp  
+0        Cardeza, Mr. Thomas Drake Martinez       3        0  
+1  Cardeza, Mrs. James Warburton Martine...       3        0  
+2                    Lesurer, Mr. Gustave J       3        0  
+Name: nlargest, Number of rows: 3, Number of columns: 14
+```
 
 #### normalize
 
@@ -2043,6 +2100,47 @@ titanic["fare"].normalize()
 4     0.2951864297839290254556257484  
 ...                              ...  
 Name: fare, Number of rows: 1234, dtype: float
+```
+
+#### nsmallest
+
+```python
+vDataframe.nsmallest(self, n: int = 10)
+```
+Returns the n smallest elements of the vDataframe sorting by a specific column. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>n: </b> &#60;int&#62;, optional <br>
+		The number of elements to consider.
+</ul>
+
+<b>Returns</b> 
+
+The <b>tablesample</b> type containing the vDataframe n smallest elements (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method. <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic["fare"].nsmallest
+
+#Output
+        age    body    survived    ticket    
+0    39.000    None           0    112050    
+1      None    None           0    112051 
+2      None    None           0    112058   
+     cabin     sex    pclass    embarked    parch       fare   
+0      A36    male         1           S        0    0.00000   
+1     None    male         1           S        0    0.00000   
+2     B102    male         1           S        0    0.00000   
+                                      name    boat    sibsp  
+0                   Andrews, Mr. Thomas Jr    None        0  
+1    Chisholm, Mr. Roderick Robert Crispin    None        0  
+2                         Fry, Mr. Richard    None        0  
+Name: nsmallest, Number of rows: 3, Number of columns: 14
 ```
 
 #### numh
