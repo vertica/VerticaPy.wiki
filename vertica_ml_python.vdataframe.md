@@ -55,10 +55,9 @@
     + [median](#median)
     + [min](#min)
     + [memory_usage](#memory_usage)
-    + [nlargest](#nlargest)
     + [normalize](#normalize)
-    + [nsmallest](#nsmallest)
     + [numcol](#numcol)
+    + [outliers](#outliers)
     + [pivot_table](#pivot_table)
     + [plot](#plot)
     + [product / prod](#product--prod)
@@ -2486,49 +2485,6 @@ titanic.min()
 "sibsp"          0.0
 ```
 
-#### nlargest
-
-```python
-vDataframe.nlargest(self, column: str, n: int = 10)
-```
-Returns the n largest elements of the vDataframe sorting by a specific column. <br>
-
-<b>Parameters</b> 
-
-<ul>
-	<li> <b>column: </b> &#60;str&#62; <br>
-		The column used to sort the data.
-	<li> <b>n: </b> &#60;int&#62;, optional <br>
-		The number of elements to consider.
-</ul>
-
-<b>Returns</b> 
-
-The <b>tablesample</b> type containing the vDataframe n largest elements (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method. <br>
-
-<b>Example</b> <br>
-
-```python
-from vertica_ml_python.learn.datasets import load_titanic
-titanic = load_titanic(cur)
-titanic.nlargest(column = "fare")
-
-#Output
-        age    body    survived      ticket                    
-0    36.000    None           1    PC 17755
-1    58.000    None           1    PC 17755 
-2    35.000    None           1    PC 17755 
-           cabin       sex    pclass    embarked    parch         fare   
-0    B51 B53 B55      male         1           C        1    512.32920   
-1    B51 B53 B55    female         1           C        1    512.32920   
-2           B101      male         1           C        0    512.32920   
-                                       name    boat    sibsp  
-0        Cardeza, Mr. Thomas Drake Martinez       3        0  
-1  Cardeza, Mrs. James Warburton Martine...       3        0  
-2                    Lesurer, Mr. Gustave J       3        0  
-Name: nlargest, Number of rows: 3, Number of columns: 14
-```
-
 #### normalize
 
 ```python
@@ -2566,49 +2522,6 @@ titanic["fare"]
 Name: fare, Number of rows: 1234, dtype: float
 ```
 
-#### nsmallest
-
-```python
-vDataframe.nsmallest(self, column: str, n: int = 10)
-```
-Returns the n smallest elements of the vDataframe sorting by a specific column. <br>
-
-<b>Parameters</b> 
-
-<ul>
-	<li> <b>column: </b> &#60;str&#62; <br>
-		The column used to sort the data.
-	<li> <b>n: </b> &#60;int&#62;, optional <br>
-		The number of elements to consider.
-</ul>
-
-<b>Returns</b> 
-
-The <b>tablesample</b> type containing the vDataframe n smallest elements (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method. <br>
-
-<b>Example</b> <br>
-
-```python
-from vertica_ml_python.learn.datasets import load_titanic
-titanic = load_titanic(cur)
-titanic.nsmallest(column = "fare")
-
-#Output
-        age    body    survived    ticket    
-0    39.000    None           0    112050    
-1      None    None           0    112051 
-2      None    None           0    112058   
-     cabin     sex    pclass    embarked    parch       fare   
-0      A36    male         1           S        0    0.00000   
-1     None    male         1           S        0    0.00000   
-2     B102    male         1           S        0    0.00000   
-                                      name    boat    sibsp  
-0                   Andrews, Mr. Thomas Jr    None        0  
-1    Chisholm, Mr. Roderick Robert Crispin    None        0  
-2                         Fry, Mr. Richard    None        0  
-Name: nsmallest, Number of rows: 3, Number of columns: 14
-```
-
 #### numcol
 
 ```python
@@ -2625,6 +2538,67 @@ titanic.numcol()
 
 #Output
 ['"age"', '"body"', '"survived"', '"pclass"', '"parch"', '"fare"', '"sibsp"']
+```
+#### outliers
+
+```python
+vDataframe.outliers(self, columns = [], name = "distribution_outliers", threshold = 3.0)
+```
+Find the outliers of the distribution regarding specific columns and create a new Virtual Column to label the outliers. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>columns: </b> &#60;list&#62;, optional <br>
+		The columns used to compute the outliers. 
+	<li> <b>name: </b> &#60;str&#62;, optional <br>
+		Name of the new feature which will represent the outliers.
+	<li> <b>threshold: </b> &#60;float&#62;, optional <br>
+		Use the Gaussian distribution to define the outliers. After normalizing the data, if the record is greater than the threshold it will be considered as an outlier.
+</ul>
+
+<b>Returns</b> 
+
+The vDataframe itself.  <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic.outliers()
+
+#Output
+The new vColumn "distribution_outliers" was added to the vDataframe.
+        age    body    survived      ticket                          home.dest   \\
+0     2.000    None           0      113781    Montreal, PQ / Chesterville, ON   \\
+1    30.000     135           0      113781    Montreal, PQ / Chesterville, ON   \\
+2    25.000    None           0      113781    Montreal, PQ / Chesterville, ON   \\
+3    39.000    None           0      112050                        Belfast, NI   \\
+4    71.000      22           0    PC 17609                Montevideo, Uruguay   \\
+...     ...     ...         ...         ...                                ...   \\
+       cabin       sex    pclass    embarked    parch   \\
+0    C22 C26    female         1           S        2   \\
+1    C22 C26      male         1           S        2   \\
+2    C22 C26    female         1           S        2   \\
+3        A36      male         1           S        0   \\
+4       None      male         1           C        0   \\
+...      ...       ...       ...         ...      ...   \\
+          fare                                      name    boat   \\
+0    151.55000              Allison, Miss. Helen Loraine    None   \\
+1    151.55000      Allison, Mr. Hudson Joshua Creighton    None   \\
+2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...    None   \\
+3      0.00000                    Andrews, Mr. Thomas Jr    None   \\
+4     49.50420                   Artagaveytia, Mr. Ramon    None   \\
+...        ...                                       ...     ...   \\
+     sibsp    distribution_outliers  
+0        1                        0  
+1        1                        0  
+2        1                        0  
+3        0                        0  
+4        0                        0  
+...    ...                      ...  
+Name: titanic, Number of rows: 1234, Number of columns: 15
 ```
 
 #### pivot_table
