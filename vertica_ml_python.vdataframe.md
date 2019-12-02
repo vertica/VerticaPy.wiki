@@ -2570,27 +2570,27 @@ titanic.outliers()
 
 #Output
 The new vColumn "distribution_outliers" was added to the vDataframe.
-        age    body    survived      ticket                          home.dest   \\
-0     2.000    None           0      113781    Montreal, PQ / Chesterville, ON   \\
-1    30.000     135           0      113781    Montreal, PQ / Chesterville, ON   \\
-2    25.000    None           0      113781    Montreal, PQ / Chesterville, ON   \\
-3    39.000    None           0      112050                        Belfast, NI   \\
-4    71.000      22           0    PC 17609                Montevideo, Uruguay   \\
-...     ...     ...         ...         ...                                ...   \\
-       cabin       sex    pclass    embarked    parch   \\
-0    C22 C26    female         1           S        2   \\
-1    C22 C26      male         1           S        2   \\
-2    C22 C26    female         1           S        2   \\
-3        A36      male         1           S        0   \\
-4       None      male         1           C        0   \\
-...      ...       ...       ...         ...      ...   \\
-          fare                                      name    boat   \\
-0    151.55000              Allison, Miss. Helen Loraine    None   \\
-1    151.55000      Allison, Mr. Hudson Joshua Creighton    None   \\
-2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...    None   \\
-3      0.00000                    Andrews, Mr. Thomas Jr    None   \\
-4     49.50420                   Artagaveytia, Mr. Ramon    None   \\
-...        ...                                       ...     ...   \\
+        age    body    survived      ticket                          home.dest   \
+0     2.000    None           0      113781    Montreal, PQ / Chesterville, ON   
+1    30.000     135           0      113781    Montreal, PQ / Chesterville, ON   
+2    25.000    None           0      113781    Montreal, PQ / Chesterville, ON   
+3    39.000    None           0      112050                        Belfast, NI   
+4    71.000      22           0    PC 17609                Montevideo, Uruguay   
+...     ...     ...         ...         ...                                ...   
+       cabin       sex    pclass    embarked    parch   \
+0    C22 C26    female         1           S        2   
+1    C22 C26      male         1           S        2   
+2    C22 C26    female         1           S        2   
+3        A36      male         1           S        0   
+4       None      male         1           C        0   
+...      ...       ...       ...         ...      ...   
+          fare                                      name    boat   \
+0    151.55000              Allison, Miss. Helen Loraine    None   
+1    151.55000      Allison, Mr. Hudson Joshua Creighton    None   
+2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...    None   
+3      0.00000                    Andrews, Mr. Thomas Jr    None   
+4     49.50420                   Artagaveytia, Mr. Ramon    None   
+...        ...                                       ...     ...   
      sibsp    distribution_outliers  
 0        1                        0  
 1        1                        0  
