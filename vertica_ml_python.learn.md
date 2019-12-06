@@ -1047,7 +1047,7 @@ model.features_importance()
 
 ### Ridge
 
-Create a ElasticNet object by using the Vertica Highly Distributed and Scalable Linear Regression on the data. The Lasso Regression is the ElasticNet model with the L2 regularization. The other parameters stay the same.
+Create a ElasticNet object by using the Vertica Highly Distributed and Scalable Linear Regression on the data. The Ridge Regression is the ElasticNet model with the L2 regularization. The other parameters stay the same.
 
 <b>initialization</b>
 
