@@ -2110,7 +2110,9 @@ vDataframe.join(self,
 	        input_relation: str = "", 
 		vdf = None, 
 		on: dict = {},
-		how: str = 'natural')
+		how: str = 'natural',
+                expr1: list = [],
+	        expr2: list = [])
 ```
 Join the vDataframe with another one or another relation. <br>
 
@@ -2125,6 +2127,10 @@ Join the vDataframe with another one or another relation. <br>
 		Dictionary of the elements which are the main keys of the joins. 
 	<li> <b>how: </b> &#60;str&#62;, optional <br>
 		The join methods, it must be in [cross | natural | inner | left | right | self]
+        <li> <b>expr1: </b> &#60;list&#62;, optional <br>
+		The elements to keep from the Virtual Dataframe. Aliases can be given.
+        <li> <b>expr2: </b> &#60;list&#62;, optional <br>
+		The elements to keep from the relation or Virtual Dataframe used to join. Aliases can be given.
 </ul>
 
 <b>Returns</b> 
