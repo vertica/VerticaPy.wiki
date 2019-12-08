@@ -2494,7 +2494,7 @@ titanic.min()
 #### normalize
 
 ```python
-vDataframe.normalize(self, columns = [], method = "zscore")
+vDataframe.normalize(self, columns: list = [], method: str = "zscore")
 ```
 Normalize all the numerical columns of the vDataframe using the corresponding method. Use the <b>normalize</b> method of each column for more flexibility. <br>
 
