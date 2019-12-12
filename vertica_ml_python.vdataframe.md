@@ -2859,10 +2859,10 @@ Compute a Moving Window. The method will add the new feature to the vDataframe. 
 		Aggregation used to compute the Moving Window.
 	<li> <b>column: </b> &#60;str&#62; <br>
 		The column used to compute the aggregation.
-	<li> <b>preceding: </b> &#60;str&#62;, <br>
-		Rule for the preceding elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements before the event.
-	<li> <b>following: </b> &#60;str&#62;, <br>
-		Rule for the following elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements after the event.
+	<li> <b>preceding: </b> &#60;str or list or int or tuple&#62;, <br>
+		Rule for the preceding elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements before the event. To create a moving windows in the the future, it is possible to write a tuple (x, "f") or (x, "following") to force the variable 'preceding' to be a future event.
+	<li> <b>following: </b> &#60;str or list or int or tuple&#62;, <br>
+		Rule for the following elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements after the event. To create a moving windows in the the past, it is possible to write a tuple (x, "p") or (x, "preceding") to force the variable 'following' to be a past event.
 	<li> <b>expr: </b> &#60;str&#62;, optional <br>
 		The expression to consider instead of the aggregation. It can be used if a complex Moving Window is needed.
 	<li> <b>by: </b> &#60;list&#62;, optional <br>
