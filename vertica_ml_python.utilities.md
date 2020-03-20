@@ -6,6 +6,7 @@
   * [load_model](#load_model)
   * [pandas_to_vertica](#pandas_to_vertica)
   * [read_csv](#read_csv)
+  * [read_json](#read_json)
   * [read_vdf](#read_vdf)
   * [to_tablesample](#to_tablesample)
   * [vdf_from_relation](#vdf_from_relation)
@@ -122,19 +123,18 @@ Store a pandas DataFrame in the Vertica DB. <br>
 
 ```python
 def read_csv(path: str, 
-             cursor, 
+	     cursor, 
 	     schema: str = 'public', 
 	     table_name: str = '', 
-             delimiter: str = ',', 
+	     delimiter: str = ',', 
+	     header: bool = True,
 	     header_names: list = [],
-	     dtype: dict = {}, 
 	     null: str = '', 
 	     enclosed_by: str = '"', 
 	     escape: str = '\\', 
-	     skip: int = 1, 
 	     genSQL: bool = False,
-	     return_dlist: bool = False,
-	     parse_n_lines: int = -1)
+	     parse_n_lines: int = -1,
+	     insert: bool = False)
 ```
 Read a csv file and store it in the Vertica Database. <br>
 
@@ -151,10 +151,10 @@ Read a csv file and store it in the Vertica Database. <br>
 		Table name used to store the csv file.
 	<li> <b>delimiter: </b> &#60;str&#62;, optional <br>
 		Delimiter used to parse the file.
+        <li> <b>header: </b> &#60;bool&#62;, optional <br>
+		If set to true it will parse the first line of the csv file to extract the header.
 	<li> <b>header_names: </b> &#60;list&#62;, optional <br>
-		List with the columns name (to use if the csv file has no header).
-	<li> <b>dtype: </b> &#60;dict&#62;, optional <br>
-	 	Dictionary of all the columns types (it is used if header_names is defined). It makes the loading process faster as the parser has not to identify the types. 
+		List with the columns name (to use if the csv file has no header). 
 	<li> <b>null:</b> &#60;str&#62;, optional <br>
 		How the null elements are encoded.
 	<li> <b>enclosed_by:</b> &#60;str&#62;, optional <br>
@@ -165,10 +165,10 @@ Read a csv file and store it in the Vertica Database. <br>
 		Number of elements to skip.
 	<li> <b>genSQL:</b> &#60;bool&#62;, optional <br>
 		Generate the SQL used to create the table.
-	<li> <b>return_dlist:</b> &#60;bool&#62;, optional <br>
-		Return a dictionary of the columns names and their respective types. Do not store the csv file in the Database. This parameter can be useful if we want to be sure that the parser guessed the right types.
 	<li> <b>parse_n_lines:</b> &#60;int&#62;, optional <br>
 		The parser will only parse a limited number of lines to guess the types. This parameter must be used if the file volume is big.
+        <li> <b>insert:</b> &#60;bool&#62;, optional <br>
+		Ingest the csv file in the corresponding table.
 </ul>
 
 <b>Returns</b> 
@@ -180,6 +180,66 @@ The Virtual Dataframe of the new relation.  <br>
 ```python
 from vertica_ml_python.vdataframe import read_csv
 titanic = read_csv('titanic.csv', cur)
+
+# Output
+       cabin       sex    pclass    embarked   
+0    C22 C26    female         1           S   
+1    C22 C26      male         1           S   
+2    C22 C26    female         1           S   
+3        A36      male         1           S   
+4       None      male         1           C   
+...      ...       ...       ...         ...   
+     parch         fare                                      name   
+0        2    151.55000              Allison, Miss. Helen Loraine   
+1        2    151.55000      Allison, Mr. Hudson Joshua Creighton   
+2        2    151.55000  Allison, Mrs. Hudson J C (Bessie Wald...   
+3        0      0.00000                    Andrews, Mr. Thomas Jr   
+4        0     49.50420                   Artagaveytia, Mr. Ramon   
+...    ...          ...                                       ...   
+Name: titanic, Number of rows: 1234, Number of columns: 14
+```
+
+### read_json
+
+```python
+def read_json(path: str, 
+	      cursor, 
+	      schema: str = 'public', 
+	      table_name: str = '',
+	      usecols: list = [],
+	      new_name: dict = {},
+	      insert: bool = False)
+```
+Read a json file and store it in the Vertica Database. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>path: </b> &#60;str&#62; <br>
+		Path to the json file.
+	<li> <b>cursor: </b> &#60;object&#62; <br>
+		Database Cursor.
+	<li> <b>schema: </b> &#60;str&#62;, optional <br>
+		Schema used to store the json file.
+	<li> <b>table_name: </b> &#60;str&#62;, optional <br>
+		Table name used to store the json file.
+	<li> <b>usecols: </b> &#60;list&#62;, optional <br>
+		If this parameter is not empty, only the columns considered in the list will be ingested.
+        <li> <b>new_name: </b> &#60;dict&#62;, optional <br>
+		During the process, it is possible to change the name of the variables in the json file.
+        <li> <b>insert:</b> &#60;bool&#62;, optional <br>
+		Ingest the json file in the corresponding table.
+</ul>
+
+<b>Returns</b> 
+
+The Virtual Dataframe of the new relation.  <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.vdataframe import read_json
+titanic = read_json('titanic.json', cur)
 
 # Output
        cabin       sex    pclass    embarked   
