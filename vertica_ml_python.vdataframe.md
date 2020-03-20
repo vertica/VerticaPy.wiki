@@ -13,6 +13,7 @@
     + [bar](#bar)
     + [beta](#beta)
     + [between_time](#between_time)
+    + [bool_to_int](#bool_to_int)
     + [boxplot](#boxplot)
     + [catcol](#catcol)
     + [copy](#copy)
@@ -39,6 +40,7 @@
     + [filter](#filter)
     + [first](#first)
     + [get_columns](#get_columns)
+    + [get_dummies](#get_dummies)
     + [groupby](#groupby)
     + [head](#head)
     + [help](#help)
@@ -768,7 +770,7 @@ titanic.bar(columns = ["age", "pclass"], method = "density", hist_type = "fully_
 #### beta
 
 ```python
-vDataframe.beta(columns: list = [])
+vDataframe.beta(columns: list = [], focus: str = "")
 ```
 Compute the beta matrix of the corresponding vDataframe columns. <br>
 
@@ -777,6 +779,8 @@ Compute the beta matrix of the corresponding vDataframe columns. <br>
 <ul>
 	<li> <b>columns: </b> &#60;list&#62;, optional <br>
 		List of the vDataframe columns. If this parameter is empty, the method will consider all the numerical columns.
+        <li> <b>focus: </b> &#60;str&#62;, optional <br>
+		Instead of computing a Matrix, a vector including all the information of a specific column will be computed
 </ul>
 
 <b>Returns</b> 
@@ -847,6 +851,16 @@ sm.between_time(ts = "time", start_time = "12:00", end_time = "14:00")
 ...                  ...          ...   ...  
 Name: smart_meters, Number of rows: 1151, Number of columns: 3
 ```
+#### bool_to_int
+
+```python
+vDataframe.bool_to_int(self)
+```
+Convert all the boolean virtual columns to integers. <br>
+
+<b>Returns</b> 
+
+The Virtual Dataframe itself.
 
 #### boxplot
 
@@ -932,6 +946,7 @@ vDataframe.corr(self,
 		method: str = "pearson",
 		cmap: str = "",
 		round_nb: int = 3,
+                focus: str = "",
 		show: bool = True)
 ```
 Compute the correlation matrix of the vDataframe. <br>
@@ -949,6 +964,8 @@ Compute the correlation matrix of the vDataframe. <br>
 		Integer used to round the numerical values.
 	<li> <b>show: </b> &#60;bool&#62;, optional <br>
 		Display the result using matplotlib.
+        <li> <b>focus: </b> &#60;str&#62;, optional <br>
+		Instead of computing a Matrix, a vector including all the information of a specific column will be computed
 </ul>
 
 <b>Returns</b> 
@@ -968,7 +985,7 @@ titanic.corr()
 #### cov
 
 ```python
-vDataframe.cov(self, columns: list = [])
+vDataframe.cov(self, columns: list = [], focus: str = "")
 ```
 Compute the covariance matrix of the vDataframe. <br>
 
@@ -977,6 +994,8 @@ Compute the covariance matrix of the vDataframe. <br>
 <ul>
 	<li> <b>columns: </b> &#60;list&#62;, optional <br>
 		List of the vDataframe columns. If this parameter is empty, the method will consider all the numerical columns.
+        <li> <b>focus: </b> &#60;str&#62;, optional <br>
+		Instead of computing a Matrix, a vector including all the information of a specific column will be computed
 </ul>
 
 <b>Returns</b> 
@@ -1304,8 +1323,9 @@ Summarise the dataset with mathematical information. <br>
 
 <ul>
 	<li> <b>method: </b> &#60;str&#62;, optional <br>
-		numerical | categorical <br>
-		numerical (default): This mode is used to have only numerical information. Other types are ignored. <br>
+		auto | numerical | categorical <br>
+                auto (default): Choose the method 'numerical' if at least one virtual column is numerical, 'categorical' otherwise
+		numerical: This mode is used to have only numerical information. Other types are ignored. <br>
 		categorical: This mode is available for any type. 
 	<li> <b>columns: </b> &#60;list&#62;, optional <br>
 		The columns used to compute the mathematical information. If this parameter is empty, the method will consider all the vDataframe columns when the method is 'categorical' otherwise it will only consider the numerical columns.
@@ -1834,6 +1854,40 @@ sm.get_columns()
 #Output
 ['"time"', '"val"', '"id"']
 ```
+
+#### get_dummies
+
+```python
+vDataframe.get_dummies(self,
+                       columns: list = [],
+		       max_cardinality: int = 12,
+		       prefix: str = "", 
+		       prefix_sep: str = "_", 
+		       drop_first: bool = False, 
+		       use_numbers_as_suffix: bool = False)
+```
+Compute the different columns dummies and add them to the vDataframe. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>columns: </b> &#60;list&#62; <br>
+		The vDataframe columns to consider.
+	<li> <b>max_cardinality: </b> &#60;int&#62;, optional <br>
+		The maximum cardinality of a categorical feature. If the cardinality of the feature is higher than this number, it will be skipped. 
+        <li> <b>prefix: </b> &#60;str&#62; <br>
+		Prefix of the dummies.
+	<li> <b>prefix_sep: </b> &#60;str&#62;, optional <br>
+		Prefix delimitor of the dummies. 
+        <li> <b>drop_first: </b> &#60;bool&#62; <br>
+		Drop the first dummy to avoid the creation of correlated features.
+	<li> <b>use_numbers_as_suffix: </b> &#60;bool&#62;, optional <br>
+		Use numbers as suffix instead of the different categories.
+</ul>
+
+<b>Returns</b> 
+
+The vDataframe itself.
 
 #### groupby
 
@@ -2846,7 +2900,8 @@ vDataframe.rolling(self,
 		   expr: str = "",
 		   by: list = [], 
 		   order_by: list = [], 
-		   method: str = "rows")
+		   method: str = "rows",
+                   rule: str = "auto")
 ```
 Compute a Moving Window. The method will add the new feature to the vDataframe. <br>
 
@@ -2860,9 +2915,9 @@ Compute a Moving Window. The method will add the new feature to the vDataframe. 
 	<li> <b>column: </b> &#60;str&#62; <br>
 		The column used to compute the aggregation.
 	<li> <b>preceding: </b> &#60;str or list or int or tuple&#62;, <br>
-		Rule for the preceding elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements before the event. To create a moving windows in the the future, it is possible to write a tuple (x, "f") or (x, "following") to force the variable 'preceding' to be a future event.
+		Rule for the preceding elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements before the event. 
 	<li> <b>following: </b> &#60;str or list or int or tuple&#62;, <br>
-		Rule for the following elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements after the event. To create a moving windows in the the past, it is possible to write a tuple (x, "p") or (x, "preceding") to force the variable 'following' to be a past event.
+		Rule for the following elements. It can be an integer if the method is set to 'rows' otherwise an interval. It can also be set to 'unbounded' in order to consider all the elements after the event. 
 	<li> <b>expr: </b> &#60;str&#62;, optional <br>
 		The expression to consider instead of the aggregation. It can be used if a complex Moving Window is needed.
 	<li> <b>by: </b> &#60;list&#62;, optional <br>
@@ -2870,7 +2925,12 @@ Compute a Moving Window. The method will add the new feature to the vDataframe. 
 	<li> <b>order_by: </b> &#60;list&#62;, optional <br>
 		The columns used to order the vDataframe elements. If it is empty, the vDataframe will be ordered by the selected column.
 	<li> <b>method: </b> &#60;list&#62;, optional <br>
-		Method used to compute the Moving Window, it must be in [rows | range] (range is only available if the order_by column is a timestamp) <br>
+		Method used to compute the Moving Window, it must be in [rows | range] (range is only available if the order_by column is a timestamp)
+        <li> <b>rule: </b> &#60;str&#62;, optional <br>
+		auto | past | future <br>
+		auto: Set a regular moving window (past-future) <br>
+		past: Set a moving window in the past (past-past) <br>
+		future: Set moving window in the future (future-future) <br>
 </ul>
 
 <b>Returns</b> 
