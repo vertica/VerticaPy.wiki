@@ -754,7 +754,7 @@ titanic["age"].density()
 #### describe
 
 ```python
-vDataframe[].describe(method: str = "auto", max_cardinality: int = 6)
+vDataframe[].describe(method: str = "auto", max_cardinality: int = 6, numcol: str = "")
 ```
 Summarise the column with mathematical information. <br>
 
@@ -766,9 +766,11 @@ Summarise the column with mathematical information. <br>
 		auto (default): This mode is used to detect the correct category. <br>
 		numerical: This mode is used to print numerical information if it is possible. <br>
 		categorical: This mode is used to only print the categorical variables information (text or <i>cardinality&le; max_cardinality</i>). <br>
-		cat_stats: This mode is used to compute descriptive statistics
+		cat_stats: This mode is used to compute descriptive statistics of the 'numcol'
 	<li> <b>max_cardinality: </b> &#60;bool&#62;, optional <br>
 		The maximum cardinality of the column. Under this number the column is automatically considered as categorical.
+        <li> <b>numcol: </b> &#60;str&#62;, optional <br>
+		Column to use to compute the descriptive statistics (only used when mode is 'cat_stats')
 </ul>
 
 <b>Returns</b> 
@@ -1319,7 +1321,7 @@ Name: x, Number of rows: 4, dtype: boolean
 vDataframe[].get_dummies(self, 
 		    prefix: str = "", 
 		    prefix_sep: str = "_", 
-		    drop_first: bool = False, 
+		    drop_first: bool = True, 
 		    use_numbers_as_suffix: bool = False)
 ```
 Compute the different columns dummies and add them to the vDataframe. <br>
