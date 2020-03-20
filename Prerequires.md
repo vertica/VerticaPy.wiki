@@ -89,12 +89,24 @@ The user can also use a JDBC connection to the Vertica Database.
 ```python
 import jaydebeapi
 
+# Vertica Server Details
+database = "testdb"
+hostname = "10.211.55.14"
+port = "5433"
 uid = "dbadmin"
 pwd = "XxX"
-driver = "/Library/Vertica/JDBC/vertica-jdbc-9.0.1-0.jar" #Path to JDBC Driver
-url = 'jdbc:vertica://10.211.55.14:5433/'
-name = 'com.vertica.jdbc.Driver'
-cur = jaydebeapi.connect(name, [url, uid, pwd], driver).cursor()
+
+# Vertica JDBC class name
+jdbc_driver_name = "com.vertica.jdbc.Driver"
+
+# Vertica JDBC driver path
+jdbc_driver_loc = "/Library/Vertica/JDBC/vertica-jdbc-9.3.1-0.jar"
+
+# JDBC connection string
+connection_string = 'jdbc:vertica://' + hostname + ':' + port + '/' + database
+url = '{}:user={};password={}'.format(connection_string, uid, pwd)
+conn = jaydebeapi.connect(jdbc_driver_name, connection_string, {'user': uid, 'password': pwd}, jars = jdbc_driver_loc)
+cur = conn.cursor()
 ```
 
 <br> 
