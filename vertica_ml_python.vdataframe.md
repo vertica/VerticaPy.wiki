@@ -2640,7 +2640,11 @@ titanic.numcol()
 #### outliers
 
 ```python
-vDataframe.outliers(self, columns = [], name = "distribution_outliers", threshold = 3.0)
+vDataframe.outliers(self, 
+                    columns: list = [], 
+                    name: str = "distribution_outliers", 
+                    threshold: float = 3.0, 
+                    robust: bool = False)
 ```
 Find the outliers of the distribution regarding specific columns and create a new Virtual Column to label the outliers. <br>
 
@@ -2653,6 +2657,8 @@ Find the outliers of the distribution regarding specific columns and create a ne
 		Name of the new feature which will represent the outliers.
 	<li> <b>threshold: </b> &#60;float&#62;, optional <br>
 		Use the Gaussian distribution to define the outliers. After normalizing the data, if the record is greater than the threshold it will be considered as an outlier.
+        <li> <b>robust: </b> &#60;bool&#62;, optional <br>
+		Compute the Robust Z-Score instead of the Z-Score to find the outliers.
 </ul>
 
 <b>Returns</b> 
