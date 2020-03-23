@@ -1890,6 +1890,24 @@ Compute the different columns dummies and add them to the vDataframe. <br>
 
 The vDataframe itself.
 
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic.select(["pclass", "sex"]).get_dummies()
+
+#Output
+        sex    pclass    sex_female    pclass_1    pclass_2  
+0    female         1             1           1           0  
+1      male         1             0           1           0  
+2    female         1             1           1           0  
+3      male         1             0           1           0  
+4      male         1             0           1           0  
+...     ...       ...           ...         ...         ...  
+Name: titanic, Number of rows: 1234, Number of columns: 5
+```
+
 #### groupby
 
 ```python
