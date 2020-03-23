@@ -41,6 +41,7 @@
     + [le](#le)
     + [lt](#lt)
     + [mad](#mad)
+    + [mae](#mae)
     + [max](#max)
     + [mean_encode](#mean_encode)
     + [median](#median)
@@ -1713,7 +1714,7 @@ Name: x, Number of rows: 4, dtype: boolean
 ```python
 vDataframe[].mad(self)
 ```
-Returns the mean absolute deviation of the column. <br>
+Returns the median absolute deviation of the column. <br>
 
 <b>Example</b> <br>
 
@@ -1721,6 +1722,24 @@ Returns the mean absolute deviation of the column. <br>
 from vertica_ml_python.learn.datasets import load_titanic
 titanic = load_titanic(cur)
 titanic["age"].mad()
+
+#Output
+8.0
+```
+
+#### mae
+
+```python
+vDataframe[].mae(self)
+```
+Returns the mean absolute error (deviation) of the column. <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic["age"].mae()
 
 #Output
 11.254785419447906
