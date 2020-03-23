@@ -53,6 +53,7 @@
     + [last](#last)
     + [load](#load)
     + [mad](#mad)
+    + [mae](#mae)
     + [max](#max)
     + [median](#median)
     + [min](#min)
@@ -2363,13 +2364,12 @@ titanic["sex"]
 ...     ...  
 Name: sex, Number of rows: 1234, dtype: varchar(20)
 ```
-
 #### mad
 
 ```python
 vDataframe.mad(self, columns: list = [])
 ```
-Aggregate the different columns by computing the mean absolute deviation of each one. <br>
+Aggregate the different columns by computing the median absolute deviation of each one. <br>
 
 <b>Parameters</b> 
 
@@ -2390,7 +2390,43 @@ titanic = load_titanic(cur)
 titanic.mad()
 
 #Output
-                                mad  
+                   mad  
+"age"              8.0  
+"body"            89.5  
+"survived"         0.0  
+"pclass"           0.0  
+"parch"            0.0  
+"fare"          6.9042  
+"sibsp"            0.0
+```
+
+#### mae
+
+```python
+vDataframe.mae(self, columns: list = [])
+```
+Aggregate the different columns by computing the mean absolute error (deviation) of each one. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>columns: </b> &#60;list&#62;, optional <br>
+		List of the vDataframe columns. If this parameter is empty, the method will consider all the numerical columns.
+</ul>
+
+<b>Returns</b> 
+
+The <b>tablesample</b> type containing the mae (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method.  <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic.mae()
+
+#Output
+                                mae  
 "age"            11.254785419447906  
 "body"            82.97457627118644  
 "survived"      0.46337036268450094  
