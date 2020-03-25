@@ -104,7 +104,7 @@ Returns the model object.<br>
 ### pandas_to_vertica
 
 ```python
-def pandas_to_vertica(df, cur, name: str)
+def pandas_to_vertica(df, cur, name: str, schema: str = "public", insert: bool = False)
 ```
 Store a pandas DataFrame in the Vertica DB. <br>
 
@@ -117,6 +117,10 @@ Store a pandas DataFrame in the Vertica DB. <br>
 		Database Cursor.
 	<li> <b>name: </b> &#60;str&#62; <br>
 		Name of the table.
+        <li> <b>schema: </b> &#60;str&#62; <br>
+		Schema of the table.
+        <li> <b>insert: </b> &#60;bool&#62; <br>
+		Insert into the existing table rather than creating a new one.
 </ul>
 
 ### read_csv
