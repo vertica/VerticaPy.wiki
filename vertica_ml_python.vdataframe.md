@@ -194,7 +194,8 @@ class vDataframe(
 			input_relation: str, # The relation used to build the vDataframe
 			cursor = None, # The DB cursor
 			dsn: str = "", # The DB DSN
-			usecols: list = []) # Build the vDataframe using only specific columns 
+			usecols: list = [], # Build the vDataframe using only specific columns
+                        schema: str = "") # The relation schema 
 ```
 
 To instantiate a new Virtual Dataframe, the user can use a database cursor and the name of a relation (table or view).
@@ -721,7 +722,6 @@ Dataframe.bar(self,
 	      of: str = "",
 	      max_cardinality: tuple = (6, 6),
 	      h: tuple = (None, None),
-	      limit_distinct_elements: int = 200,
 	      hist_type: str = "auto")
 ```
 Draw the corresponding variables Bar Chart. <br>
@@ -742,8 +742,6 @@ Draw the corresponding variables Bar Chart. <br>
 		The maximum cardinality of each column. Under this number the column is automatically considered as categorical.
 	<li> <b>h: </b> &#60;tuple&#62;, optional <br>
 		The interval size of each column. It is used if the column is numerical. In the other case, if h is not informed. The best "h" will be computed automatically.
-	<li> <b>limit_distinct_elements: </b> &#60;int&#62;, optional <br>
-		The maximum number of distinct elements. The other categories will be ignored.
 	<li> <b>hist_type: </b> &#60;positive int&#62;, optional <br>
 		The Bar Chart type. It can be in [fully_stacked | stacked | auto]
 </ul>
@@ -2072,7 +2070,6 @@ Dataframe.hist(self,
 	       of: str = "",
 	       max_cardinality: tuple = (6, 6),
 	       h: tuple = (None, None),
-	       limit_distinct_elements: int = 200,
 	       hist_type: str = "auto")
 ```
 Draw the corresponding variables Histogram. <br>
@@ -2093,8 +2090,6 @@ Draw the corresponding variables Histogram. <br>
 		The maximum cardinality of each column. Under this number the column is automatically considered as categorical.
 	<li> <b>h: </b> &#60;tuple&#62;, optional <br>
 		The interval size of each column. It is used if the column is numerical. In the other case, if h is not informed. The best "h" will be computed automatically.
-	<li> <b>limit_distinct_elements: </b> &#60;int&#62;, optional <br>
-		The maximum number of distinct elements. The other categories will be ignored.
 	<li> <b>hist_type: </b> &#60;positive int&#62;, optional <br>
 		The Histogram type. It can be in [multi | stacked | auto]
 </ul>
@@ -2734,7 +2729,6 @@ vDataframe.pivot_table(self,
 		       max_cardinality: tuple = (20, 20),
 		       show: bool = True,
 		       cmap: str = '',
-		       limit_distinct_elements: int = 1000,
 		       with_numbers: bool = True)
 ```
 Draw the corresponding pivot table. <br>
@@ -2757,8 +2751,6 @@ Draw the corresponding pivot table. <br>
 		The interval size of each column. It is used if the column is numerical. In the other case, if h is not informed. The best "h" will be computed automatically. If the column is a date, h represents the interval size in seconds.
 	<li> <b>cmap: </b> &#60;str&#62;, optional <br>
 		Color Maps
-	<li> <b>limit_distinct_elements: </b> &#60;int&#62;, optional <br>
-		The maximum number of distinct elements. The other categories will be ignored.
 	<li> <b>show: </b> &#60;bool&#62;, optional <br>
 		Draw the pivot table using matplotlib.
 	<li> <b>with_numbers: </b> &#60;bool&#62;, optional <br>
