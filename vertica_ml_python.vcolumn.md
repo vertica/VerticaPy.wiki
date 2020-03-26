@@ -16,6 +16,7 @@
     + [decode](#decode)
     + [density](#density)
     + [describe](#describe)
+    + [discretize](#discretize)
     + [distinct](#distinct)
     + [divide](#divide--div)
     + [donut](#donut)
@@ -77,7 +78,6 @@
     + [sub](#sub)
     + [sum](#sum)
     + [tail](#tail)
-    + [to_enum](#to_enum)
     + [topk](#topk)
     + [to_timestamp](#to_timestamp)
     + [value_counts](#value_counts)
@@ -813,6 +813,73 @@ unique             3
 3                663  
 1                312  
 2                259 
+```
+
+#### discretize
+
+```python
+vDataframe[].discretize(self, h: float = 0)
+```
+Discretize the Virtual Column. <br>
+
+<b>Returns</b> 
+
+The parent vDataframe. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>method: </b> &#60;str&#62;, optional <br>
+		auto | same_width | same_freq | topk | smart <br>
+                auto (default): Use method same_width for numerical, cast the other types to varchar <br>
+		same_width: Compute regular width bins (only for numerical) <br>
+		same_freq: Compute bins with the same number of elements (only for numerical) <br>
+		topk: Keep the topk most frequent categories and merge the other into one unique category <br>
+		smart: Use the Random Forest on a response column to find the most relevant interval to use for the discretization
+	<li> <b>h: </b> &#60;float&#62;, optional <br>
+		The interval size to convert used to convert the column. If this parameter is equal to 0, an optimised interval will be computed.
+	<li> <b>bins: </b> &#60;int&#62;, optional <br>
+		Number of bins used for the discretization (must be > 1)
+	<li> <b>k: </b> &#60;int&#62;, optional <br>
+		The number of elements to keep when using the 'topk' method
+	<li> <b>new_category: </b> &#60;str&#62;, optional <br>
+		The name of the remaining category when using the 'topk' method
+	<li> <b>response: </b> &#60;str&#62;, optional <br>
+		Response Column when using the 'smart' method
+	<li> <b>temp_information: </b> &#60;tuple&#62;, optional <br>
+		Tuple containing a view name and a model name used to store the Virtual Dataframe in a temporary view and the temporary RF model used to find the splitting values. These elements will be dropped at the end of the computation.
+	<li> <b>min_bin_size: </b> &#60;int&#62;, optional <br>
+		Minimum Number of elements in the bin when sing the 'smart' method
+</ul>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic["fare"]
+
+#Output
+          fare  
+0    151.55000  
+1    151.55000  
+2    151.55000  
+3      0.00000  
+4     49.50420  
+...        ...  
+Name: fare, Number of rows: 1234, dtype: numeric(10,5)
+
+titanic["fare"].to_enum()
+
+#Output
+          fare  
+0    [141;188]  
+1    [141;188]  
+2    [141;188]  
+3       [0;47]  
+4      [47;94]  
+...        ...  
+Name: fare, Number of rows: 1234, dtype: varchar
 ```
 
 #### distinct
@@ -3028,54 +3095,6 @@ titanic["fare"].tail(limit = 4, offset = 10)
 13   50.49580  
 ...       ...  
 Name: fare, Number of rows: 1234, dtype: numeric(10,5)
-```
-
-#### to_enum
-
-```python
-vDataframe[].to_enum(self, h: float = 0)
-```
-Converts the column to categorical. <br>
-
-<b>Returns</b> 
-
-The parent vDataframe. <br>
-
-<b>Parameters</b> 
-
-<ul>
-	<li> <b>h: </b> &#60;float&#62;, optional <br>
-		The interval size to convert used to convert the column. If this parameter is equal to 0, an optimised interval will be computed.
-</ul>
-
-<b>Example</b> <br>
-
-```python
-from vertica_ml_python.learn.datasets import load_titanic
-titanic = load_titanic(cur)
-titanic["fare"]
-
-#Output
-          fare  
-0    151.55000  
-1    151.55000  
-2    151.55000  
-3      0.00000  
-4     49.50420  
-...        ...  
-Name: fare, Number of rows: 1234, dtype: numeric(10,5)
-
-titanic["fare"].to_enum()
-
-#Output
-          fare  
-0    [141;188]  
-1    [141;188]  
-2    [141;188]  
-3       [0;47]  
-4      [47;94]  
-...        ...  
-Name: fare, Number of rows: 1234, dtype: varchar
 ```
 
 #### topk
