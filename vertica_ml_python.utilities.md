@@ -348,7 +348,8 @@ Name: Sample, Number of rows: 5, Number of columns: 2
 def vdf_from_relation(relation: str, 
 		      name: str = "VDF", 
 		      cursor = None, 
-		      dsn: str = "")
+		      dsn: str = "",
+                      schema: str = "public")
 ```
 Build a vDataframe using the defined relation. <br>
 
@@ -363,6 +364,8 @@ Build a vDataframe using the defined relation. <br>
 		Database Cursor.
 	<li> <b>dsn: </b> &#60;str&#62;, optional <br>
 		Database DSN.
+        <li> <b>schema: </b> &#60;str&#62;, optional <br>
+		Schema of the relation. It will be used to compute Temporary tables.
 </ul>
 
 <b>Returns</b> 
