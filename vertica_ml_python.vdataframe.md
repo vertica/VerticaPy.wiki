@@ -3031,7 +3031,7 @@ Returns a sample of the vDataframe relation. <br>
 
 <b>Returns</b> 
 
-The <b>tablesample</b> type containing the sample (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method.  <br>
+The vDataframe itself <br>
 
 <b>Example</b> <br>
 
@@ -3041,23 +3041,27 @@ titanic = load_titanic(cur)
 titanic.sample(x = 0.005)
 
 #Output
-     cabin       sex    pclass    embarked    parch   
-0       C6      male         1           C        0   
-1     None      male         2           S        0   
-2     None      male         2           S        0   
-3       F2      male         2           S        1   
-4     None      male         3           Q        0   
-5     None    female         3           Q        0   
-6     None    female         3           C        1   
-         fare                          name    boat    sibsp  
-0    75.24170          Beattie, Mr. Thomson       A        0  
-1    13.00000         Greenberg, Mr. Samuel    None        0  
-2    10.50000         Wheadon, Mr. Edward H    None        0  
-3    26.00000    Navratil, Master. Michel M       D        1  
-4     7.73330      O Connell, Mr. Patrick D    None        0  
-5     7.73330            Smyth, Miss. Julia      13        0  
-6    15.24580    Touma, Miss. Maria Youssef       C        1  
-Name: Sample(0.005) of titanic, Number of rows: 7, Number of columns: 14
+                                       name    body             ticket   \\
+0   Mallet, Mrs. Albert (Antoinette Magnin)    None    S.C./PARIS 2079   \\
+1                        Barry, Miss. Julia    None             330844   \\
+2                   Wiklund, Mr. Karl Johan    None            3101266   \\
+...                                     ...     ...                ...   \\
+        sex    survived        fare    sibsp    embarked   \\
+0    female           1    37.00420        1           C   \\
+1    female           0     7.87920        0           Q   \\
+2      male           0     6.49580        1           S   \\
+...     ...         ...         ...      ...         ...   \\
+     cabin       age    parch               home.dest    boat   \\
+0     None    24.000        1    Paris / Montreal, PQ      10   \\
+1     None    27.000        0            New York, NY    None   \\
+2     None    21.000        0                    None    None   \\
+...    ...       ...      ...                     ...     ...   \\
+     pclass  
+0         2  
+1         3  
+2         3  
+...     ...  
+Name: titanic, Number of rows: 6, Number of columns: 14
 ```
 
 #### save
