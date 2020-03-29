@@ -869,7 +869,7 @@ titanic["fare"]
 ...        ...  
 Name: fare, Number of rows: 1234, dtype: numeric(10,5)
 
-titanic["fare"].to_enum()
+titanic["fare"].discretize()
 
 #Output
           fare  
@@ -2262,9 +2262,14 @@ titanic["fare"].numh()
 #### nunique
 
 ```python
-vDataframe[].nunique(self)
+vDataframe[].nunique(self, approx: bool = False)
 ```
 Returns the column cardinality. <br>
+
+<ul>
+	<li> <b>approx: </b> &#60;bool&#62;, optional <br>
+		Returns the approximate cardinality
+</ul>
 
 <b>Example</b> <br>
 
