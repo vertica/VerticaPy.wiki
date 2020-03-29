@@ -1466,10 +1466,10 @@ std             0.0407111308106
 ### train_test_split
 
 ```python
-train_test_split(input_relation: str, cursor, test_size: float = 0.33)
+train_test_split(input_relation: str, cursor, test_size: float = 0.33, schema_writing: str = "")
 ```
 
-Build one table and 2 views which can be used to evaluate a model. The table will include all the main relation information with a test column (boolean) which represents if the data belong to the test or train set. 
+Build a table and 2 views which can be used to evaluate a model. The table will include all the main relation information with a test column (boolean) which represents if the data belong to the test or train set. 
 
 <b>Parameters</b> 
 
@@ -1480,6 +1480,8 @@ Build one table and 2 views which can be used to evaluate a model. The table wil
 		A DB cursor.
 	<li> <b>test_size: </b> &#60;float&#62; <br>
 		Proportion of the test set comparint to the training set.
+        <li> <b>schema_writing: </b> &#60;str&#62; <br>
+		Schema used to write the main relation.
 </ul>
 
 <b>Returns</b> 
