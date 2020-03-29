@@ -3041,21 +3041,21 @@ titanic = load_titanic(cur)
 titanic.sample(x = 0.005)
 
 #Output
-                                       name    body             ticket   \\
-0   Mallet, Mrs. Albert (Antoinette Magnin)    None    S.C./PARIS 2079   \\
-1                        Barry, Miss. Julia    None             330844   \\
-2                   Wiklund, Mr. Karl Johan    None            3101266   \\
-...                                     ...     ...                ...   \\
-        sex    survived        fare    sibsp    embarked   \\
-0    female           1    37.00420        1           C   \\
-1    female           0     7.87920        0           Q   \\
-2      male           0     6.49580        1           S   \\
-...     ...         ...         ...      ...         ...   \\
-     cabin       age    parch               home.dest    boat   \\
-0     None    24.000        1    Paris / Montreal, PQ      10   \\
-1     None    27.000        0            New York, NY    None   \\
-2     None    21.000        0                    None    None   \\
-...    ...       ...      ...                     ...     ...   \\
+                                       name    body             ticket   \
+0   Mallet, Mrs. Albert (Antoinette Magnin)    None    S.C./PARIS 2079   
+1                        Barry, Miss. Julia    None             330844   
+2                   Wiklund, Mr. Karl Johan    None            3101266   
+...                                     ...     ...                ...   
+        sex    survived        fare    sibsp    embarked   \
+0    female           1    37.00420        1           C   
+1    female           0     7.87920        0           Q   
+2      male           0     6.49580        1           S   
+...     ...         ...         ...      ...         ...   
+     cabin       age    parch               home.dest    boat   \
+0     None    24.000        1    Paris / Montreal, PQ      10   
+1     None    27.000        0            New York, NY    None   
+2     None    21.000        0                    None    None   
+...    ...       ...      ...                     ...     ...   
      pclass  
 0         2  
 1         3  
