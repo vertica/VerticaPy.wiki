@@ -2268,7 +2268,7 @@ Returns the column cardinality. <br>
 
 <ul>
 	<li> <b>approx: </b> &#60;bool&#62;, optional <br>
-		Returns the approximate cardinality
+		Returns the approximate cardinality instead of the exact one.
 </ul>
 
 <b>Example</b> <br>
