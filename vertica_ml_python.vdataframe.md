@@ -575,7 +575,7 @@ sm.sort(["id", "time"])
 ...                  ...          ...   ...  
 Name: smart_meters, Number of rows: 11844, Number of columns: 3
 
-sm.asfreq(ts = "time", rule = "5 minutes", method = {"val": "linear"}, by = ["id"])
+sm.asfreq(ts = "time", rule = "1 hour", method = {"val": "linear"}, by = ["id"])
 
 #Output
                     time    id                  val  
