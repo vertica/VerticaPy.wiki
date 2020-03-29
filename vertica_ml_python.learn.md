@@ -2241,7 +2241,7 @@ self.param # The information about columns used to normalize the data.
 <b>Example</b> 
 
 ```python
-from vertica_ml_python.learn.decomposition import Normalizer
+from vertica_ml_python.learn.preprocessing import Normalizer
 
 # We can build the model
 model = Normalizer("norm_iris", cur)
@@ -2295,7 +2295,7 @@ class OneHotEncoder(name: str,
 	<li> <b>drop_first: </b> &#60;bool&#62;, optional <br>
 		 If true, treat the first level of the categorical variable as the reference level.
 	<li> <b>ignore_null: </b> &#60;bool&#62;, optional <br>
-		 If false, Null values in input?columns are treated as a categorical level.
+		 If false, Null values in input columns are treated as a categorical level.
 </ul>
 
 <b>Methods</b>
@@ -2324,7 +2324,7 @@ self.param # The information about columns used to get the data dummies.
 <b>Example</b> 
 
 ```python
-from vertica_ml_python.learn.decomposition import OneHotEncoder
+from vertica_ml_python.learn.preprocessing import OneHotEncoder
 
 # We can build the model
 model = OneHotEncoder("dummies_iris", cur)
