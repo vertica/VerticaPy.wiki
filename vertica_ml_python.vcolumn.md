@@ -2500,7 +2500,7 @@ The parent vDataframe. <br>
 from vertica_ml_python.learn.datasets import load_smart_meters
 sm = load_smart_meters(cur)
 sm["val"].add_copy("prev")
-sm["next"].prev(order_by = ["time"], by = ["id"])
+sm["prev"].prev(order_by = ["time"], by = ["id"])
 
 #Output
                     time          val    id         prev  
