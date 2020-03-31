@@ -197,7 +197,7 @@ Add a column copy to the vDataframe. <br>
 
 <b>Returns</b> 
 
-The vColumn copy. <br>
+The vDataframe parent. <br>
 
 <b>Example</b> <br>
 
