@@ -3,6 +3,7 @@
   * [drop_table](#drop_table)
   * [drop_text_index](#drop_text_index)
   * [drop_view](#drop_view)
+  * [help](#help)
   * [load_model](#load_model)
   * [pandas_to_vertica](#pandas_to_vertica)
   * [read_csv](#read_csv)
@@ -82,6 +83,39 @@ Drop the Vertica view. <br>
 	<li> <b>cursor: </b> &#60;object&#62; <br>
 		Database Cursor.
 </ul>
+
+### help
+
+```python
+def help()
+```
+Help any Vertica ML Python to start using the library.  <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python import help
+help()
+
+# Output
+Welcome to the VERTICA ML PYTHON help Module.
+
+You can learn quickly how to set up a connection, how to create a Virtual Dataframe and much more.
+
+What do you want to know?
+
+    [Enter 0] Do you want to know why you should use this library ?
+    [Enter 1] Do you want to know how to connect to your Vertica Database using Python and to Create a Virtual Dataframe ?
+    [Enter 2] Do you want to know if your Vertica Version is compatible with the API ?
+    [Enter 3] You don't have data to play with and you want to load an available dataset ?
+    [Enter 4] Do you want to know other modules which can make your Data Science experience more complete ?
+    [Enter 5] Do you want to look at a quick example ?
+    [Enter 6] Do you want to look at the different functions available ?
+    [Enter 7] Do you want to get a link to the VERTICA ML PYTHON wiki ?
+    [Enter 8] You want to know how to display the Virtual Dataframe SQL code generation and the time elapsed to run the query ?
+    [Enter 9] You want to load your own dataset inside Vertica.
+    [Enter -1] Exit
+```
 
 ### load_model
 
