@@ -43,7 +43,6 @@
     + [get_dummies](#get_dummies)
     + [groupby](#groupby)
     + [head](#head)
-    + [help](#help)
     + [hexbin](#hexbin)
     + [hist](#hist)
     + [info](#info)
@@ -1982,42 +1981,6 @@ sm.head(limit = 10)
 Name: smart_meters, Number of rows: 11844, Number of columns: 3
 ```
 
-#### help
-
-```python
-vDataframe.help(self)
-```
-Prints information about the vDataframe. <br>
-
-<b>Example</b> <br>
-
-```python
-from vertica_ml_python.learn.datasets import load_titanic
-titanic = load_titanic(cur)
-titanic.help()
-
-#Output
-
-#############################
-#                           #
-# Vertica Virtual Dataframe #
-#                           #
-#############################
-
-The vDataframe is a Python object which will keep in mind all the user modifications in order to use an optimised SQL query. It will send the query to the database which will use its aggregations to compute fast results. It is created using a view or a table stored in the user database and a database cursor. It will create for each column of the table a vColumn (Vertica Virtual Column) which will store for each column its name, its imputations and allows to do easy modifications and explorations.
-
-vColumn and vDataframe coexist and one can not live without the other. vColumn will use the vDataframe information and reciprocally. It is imperative to understand both structures to know how to use the entire object.
-
-When the user imputes or filters the data, the vDataframe gets in memory all the transformations to select for each query the needed data in the input relation.
-
-As the vDataframe will try to keep in mind where the transformations occurred in order to use the appropriate query, it is highly recommended to save the vDataframe when the user has done a lot of transformations in order to gain in efficiency (using the save method). We can also see all the modifications using the history method.
-
-If you find any difficulties using vertica_ml_python, please contact me: badr.ouali@microfocus.com / I'll be glad to help.
-
-For more information about the different methods or the entire vDataframe structure, please see the entire documentation
-```
-
-
 #### hexbin
 
 ```python
@@ -3843,7 +3806,7 @@ titanic.var()
 ```python
 vDataframe.version(self)
 ```
-Returns the Vertica DB version and useful information on the vDataframe. <br>
+Returns the Vertica DB version. <br>
 
 <b>Example</b> <br>
 
@@ -3851,18 +3814,7 @@ Returns the Vertica DB version and useful information on the vDataframe. <br>
 titanic.version()
 
 #Output
-
-#
-# VERTICA-ML-PYTHON
-#
-# Author: Badr Ouali, Datascientist at Vertica
-#
-# You are currently using Vertica Analytic Database v9.2.1-0
-#
-# You have a perfectly adapted version for using vDataframe and Vertica ML
-#
-# For more information about the vDataframe you can use the help() method
-(9, 2)
+Vertica Analytic Database v9.2.1-0
 ```
 
 <br>
