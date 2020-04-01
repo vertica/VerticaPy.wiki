@@ -3,7 +3,7 @@
   * [drop_table](#drop_table)
   * [drop_text_index](#drop_text_index)
   * [drop_view](#drop_view)
-  * [help](#help)
+  * [vHelp](#vHelp)
   * [load_model](#load_model)
   * [pandas_to_vertica](#pandas_to_vertica)
   * [read_csv](#read_csv)
@@ -84,18 +84,18 @@ Drop the Vertica view. <br>
 		Database Cursor.
 </ul>
 
-### help
+### vHelp
 
 ```python
-def help()
+def vHelp()
 ```
-Help any Vertica ML Python to start using the library.  <br>
+Help any Vertica ML Python user to start using the library.  <br>
 
 <b>Example</b> <br>
 
 ```python
-from vertica_ml_python import help
-help()
+from vertica_ml_python import vHelp
+vHelp()
 
 # Output
 Welcome to the VERTICA ML PYTHON help Module.
