@@ -1838,9 +1838,16 @@ Name: smart_meters, Number of rows: 20, Number of columns: 3
 #### get_columns
 
 ```python
-vDataframe.get_columns(self)
+vDataframe.get_columns(self, exclude_columns: list = [])
 ```
 Returns the vDataframe columns. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>exclude_columns: </b> &#60;list&#62;, optional  <br>
+		Columns to exclude from the list.
+</ul>
 
 <b>Example</b> <br>
 
@@ -1869,7 +1876,7 @@ Compute the different columns dummies and add them to the vDataframe. <br>
 <b>Parameters</b> 
 
 <ul>
-	<li> <b>columns: </b> &#60;list&#62; <br>
+	<li> <b>columns: </b> &#60;list&#62;, optional <br>
 		The vDataframe columns to consider.
 	<li> <b>max_cardinality: </b> &#60;int&#62;, optional <br>
 		The maximum cardinality of a categorical feature. If the cardinality of the feature is higher than this number, it will be skipped. 
