@@ -59,6 +59,7 @@
     + [memory_usage](#memory_usage)
     + [normalize](#normalize)
     + [numcol](#numcol)
+    + [nunique](#nunique)
     + [outliers](#outliers)
     + [pivot_table](#pivot_table)
     + [plot](#plot)
@@ -2620,6 +2621,49 @@ titanic.numcol()
 #Output
 ['"age"', '"body"', '"survived"', '"pclass"', '"parch"', '"fare"', '"sibsp"']
 ```
+#### nunique
+
+```python
+vDataframe.nunique(self, columns: list = [])
+```
+Aggregate the different columns by computing the cardinality of each one. <br>
+
+<b>Parameters</b> 
+
+<ul>
+	<li> <b>columns: </b> &#60;list&#62;, optional <br>
+		List of the vDataframe Columns. If this parameter is empty, the method will consider all the columns.
+</ul>
+
+<b>Returns</b> 
+
+The <b>tablesample</b> type containing the std (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method.  <br>
+
+<b>Example</b> <br>
+
+```python
+from vertica_ml_python.learn.datasets import load_titanic
+titanic = load_titanic(cur)
+titanic.nunique()
+
+#Output
+                 unique  
+"fare"            277.0  
+"sex"               2.0  
+"body"            118.0  
+"pclass"            3.0  
+"age"              96.0  
+"name"           1232.0  
+"cabin"           182.0  
+"parch"             8.0  
+"survived"          2.0  
+"boat"             26.0  
+"ticket"          887.0  
+"embarked"          3.0  
+"home.dest"       359.0  
+"sibsp"             7.0 
+```
+
 #### outliers
 
 ```python
@@ -3437,29 +3481,14 @@ SELECT MAX("age"),
        MAX("parch"),
        MAX("fare"),
        MAX("sibsp")
-FROM
-  (SELECT "age" AS "age",
-          "body" AS "body",
-          "survived" AS "survived",
-          "ticket" AS "ticket",
-          "home.dest" AS "home.dest",
-          "cabin" AS "cabin",
-          "sex" AS "sex",
-          "pclass" AS "pclass",
-          "embarked" AS "embarked",
-          "parch" AS "parch",
-          "fare" AS "fare",
-          "name" AS "name",
-          "boat" AS "boat",
-          "sibsp" AS "sibsp"
-   FROM public.titanic) final_table
+FROM public.titanic
 --------------------------------------------------------------------------------
 ```
 
 #### statistics
 
 ```python
-vDataframe.statistics(self, columns: list = [], skew_kurt_only: bool = False)
+vDataframe.statistics(self, columns: list = [])
 ```
 Summarise the vDataframe with statistical information. <br>
 
@@ -3468,8 +3497,6 @@ Summarise the vDataframe with statistical information. <br>
 <ul>
 	<li> <b>columns: </b> &#60;list&#62;, optional <br>
 		The columns used to compute the mathematical information. If this parameter is empty, the method will consider all the vDataframe numerical columns.
-	<li> <b>skew_kurt_only: </b> &#60;bool&#62;, optional <br>
-		Only compute the skewness and kurtosis.
 </ul>
 
 <b>Returns</b> 
@@ -3484,19 +3511,18 @@ titanic = load_titanic(cur)
 titanic.statistics(columns = ["age", "fare", "pclass"])
 
 #Output
-                          "age"              "fare"              "pclass"  
-count                     997.0              1233.0                1234.0  
-avg            30.1524573721163    33.9637936739659      2.28444084278768  
-stddev         14.4353046299159    52.6460729831293     0.842485636190292  
-min                        0.33                 0.0                   1.0  
-10%                        14.5              7.5892                   1.0  
-25%                        21.0              7.8958                   1.0  
-median                     28.0             14.4542                   3.0  
-75%                        39.0             31.3875                   3.0  
-90%                        50.0               79.13                   3.0  
-max                        80.0            512.3292                   3.0  
-skewness      0.408876460779437    4.30069918891405    -0.576258567091907  
-kurtosis       0.15689691331997    26.2543152552867     -1.34962169484619
+                        skewness             kurtosis     count                 avg   \
+"age"          0.408876460779437     0.15689691331997     997.0    30.1524573721163   
+"fare"          4.30069918891405     26.2543152552867    1233.0    33.9637936739659   
+"pclass"      -0.576258567091907    -1.34962169484619    1234.0    2.28444084278768   
+                         stddev     min       10%       25%     median   \
+"age"          14.4353046299159    0.33      14.5      21.0       28.0   
+"fare"         52.6460729831293     0.0    7.5892    7.8958    14.4542   
+"pclass"      0.842485636190292     1.0       1.0       1.0        3.0   
+                  75%      90%         max  
+"age"            39.0     50.0        80.0  
+"fare"        31.3875    79.13    512.3292  
+"pclass"          3.0      3.0         3.0 
 ```
 
 #### std
