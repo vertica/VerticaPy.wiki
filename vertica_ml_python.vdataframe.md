@@ -2637,7 +2637,7 @@ Aggregate the different columns by computing the cardinality of each one. <br>
 
 <b>Returns</b> 
 
-The <b>tablesample</b> type containing the std (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method.  <br>
+The <b>tablesample</b> type containing the cardinalities (the information will be stored in the <b>values</b> attribute). You can convert this object to pandas using the <b>to_pandas</b> method or to vDataframe using the <b>to_vdf</b> method.  <br>
 
 <b>Example</b> <br>
 
